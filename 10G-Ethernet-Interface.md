@@ -1,6 +1,6 @@
 ## Name
 
-nf_sume_10g_interface
+nf_10g_interface
 
 ## Version
 
@@ -12,7 +12,7 @@ lib:hw:cores
 
 ## Location
 
-lib/hw/cores/nf_sume_10g_interface
+lib/hw/cores/nf_10g_interface
 
 ## Interface Types
 
