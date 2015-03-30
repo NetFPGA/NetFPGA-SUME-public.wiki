@@ -1,5 +1,4 @@
 Community members are encourage to contribute documentation to the NetFPGA-SUME repository.
-
 Contributed documents are placed under the contrib-doc folder in the NetFPGA-SUME-live repository.
 
 We thank all those who contributed documents:
