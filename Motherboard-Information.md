@@ -11,6 +11,13 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td><b>Reported by</b></td>
         <td><b>Notes</b></td>
     </tr>
+    <tr>
+        <td><a href="http://www.asus.com/uk/Motherboards/Z87A/">ASUS 87A</a></td>  
+      <td> </td>
+        <td> University of Cambridge </td>
+        <td> Used Intel i7-4770 Haswell CPU @3.4GHz  </b>
+</td>
+    </tr>
 </table>
 
 
