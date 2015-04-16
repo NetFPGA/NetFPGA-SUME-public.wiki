@@ -37,7 +37,7 @@ These motherboards are known to be **incompatible** or have suffered some other 
     <tr>
         <td><b>Model</b></td>
         <td><b>CPU</b></td>
-        <td><b>Bios/Firmware version</b></td>
+        <td><b>Bios version</b></td>
         <td><b>Reported by</b></td>
         <td><b>Details of failure</b></td>
     </tr>
