@@ -13,7 +13,7 @@ The motherboard selection can be important when using the PCIe interface on the 
     </tr>
     <tr>
         <td><a href="http://www.asus.com/uk/Motherboards/Z87A/">ASUS 87A</a></td>  
-      <td> </td>
+      <td> 1609</td>
         <td> University of Cambridge </td>
         <td> Used Intel i7-4770 Haswell CPU @3.4GHz  </b>
 </td>
@@ -32,7 +32,7 @@ These motherboards are known to be **incompatible** or have suffered some other 
     </tr>
     <tr>
         <td><a href="http://www.intel.com/p/en_US/support/highlights/server/sb-s2600ip">Intel S2600IP</a></td>  
-      <td>1609</td>
+      <td></td>
         <td> University of Cambridge </td>
         <td> Sandy bridge cores will only run as PCIe Gen.2. The tested platform used SandyBridge E5 processor. BIOS update did not eliminate the problem. Refer to <a href="http://www.intel.com/support/motherboards/server/sb/CS-033827.htm">Intel Errata</a> </b>
 </td>
