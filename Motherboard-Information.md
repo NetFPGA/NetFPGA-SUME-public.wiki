@@ -20,14 +20,6 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td> </b>
 </td>
     </tr>
-   <tr>
-        <td><a href="http://www.asus.com/uk/Motherboards/Z87A/">ASUS Z87A</a></td> 
-        <td>Intel i7-4770 Haswell CPU @3.4GHz </td> 
-      <td> 1609</td>
-        <td> University of Cambridge </td>
-        <td> </b>
-</td>
-    </tr>
     <tr>
         <td><a href="http://www.supermicro.co.uk/products/motherboard/Xeon/C600/X10DAi.cfm">Supermicro X10DAi</a></td>  
        <td>Intel E5-2643 v3 (Haswell) </td>     
@@ -50,6 +42,22 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td> </td>
         <td> Technion</td>
         <td>  </b>
+</td>
+    </tr>
+   <tr>
+        <td><a href="http://www.dell.com/uk/business/p/poweredge-r720/pd">Dell R720</a></td> 
+        <td>Intel E5-2630 v2 (Ivy Bridge) @2.6GHz </td> 
+      <td> </td>
+        <td> UCL/University of Cambridge </td>
+        <td> </b>
+</td>
+    </tr>
+   <tr>
+        <td><a href="http://www.dell.com/uk/business/p/poweredge-r730/pd">Dell R730</a></td> 
+        <td>E5-2695 v3 @2.30GHz</td> 
+      <td>A06</td>
+        <td> University of Cambridge </td>
+        <td> </b>
 </td>
     </tr>
 </table>
