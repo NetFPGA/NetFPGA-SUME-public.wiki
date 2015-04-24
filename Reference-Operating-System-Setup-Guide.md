@@ -25,6 +25,9 @@ Here are the list of mandatory packages:
 | minicom | apt-get install minicom | RS-232 link to NetFPGA-SUME card|
 | libusb-devel | apt-get install libusb-dev | Third-party driver for Xilinx JTAG programming cable |
 | glibc.i686 | apt-get install libc6-i386 |32-bit statically-linked Microblaze compiler and binutils |
+| pySerial | apt-get install python-serial | Python access for the serial port |
+| wxpython | apt-get install python-wxgtk2.8 | Python GUI library |
+| scapy | apt-get install python-scapy | Packet generator / receiver |
 
 ## Install Xilinx Vivado Design Suite 2014.4
 
