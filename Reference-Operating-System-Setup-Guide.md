@@ -53,7 +53,7 @@ The following steps are common to all installation modes:
 Read and Accept License Agreements and select **Vivado System Edition** in **Select Edition to Install** page.
 In **Vivado System Edition** page, deselect **Vivado High Level Synthesis** (if you are not going to use it), select **Software Development Kit** and **Install Cable Drivers** as shown in the figure below:
 
-![Vivado Installation Configuration](VivadoInstallation.PNG)
+![Vivado Installation Configuration](VivadoInstallation.png)
 
 The installation may takes several minutes to half an hour to finish depending on your computer performance.
 
@@ -68,7 +68,7 @@ Click *Open Target* on the green bar in the *Hardware Manager* window, and selec
 The *Open New Hardware Target* dialog will appear and click Next until *Sleect Hardware Target* tab.
 In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Targets table, and xc7vx690t and xc2c512 device showed up in Hardware Devices table. If you see both of them available, the driver has been successfully installed.
 
-![NetFPGA-SUME Adept Tools Test](OpenNewHardwareTarget.PNG)
+![NetFPGA-SUME Adept Tools Test](OpenNewHardwareTarget.png)
 
 ## Installation of Digilent Adept Tools
 
@@ -102,5 +102,5 @@ To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME boar
 
 and you should get something like the screen shot below:
 
-![NetFPGA-SUME Adept Tools Test](AdeptToolsCheck.PNG)
+![NetFPGA-SUME Adept Tools Test](AdeptToolsCheck.png)
 
