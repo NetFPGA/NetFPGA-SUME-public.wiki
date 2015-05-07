@@ -60,7 +60,7 @@ The installation may takes several minutes to half an hour to finish depending o
 
 ### Install cable drivers
 
-Once the installer finishes, in a terminal go to <Vivado Install Dir>/data/xicom/cable_drivers/lin64/install_script/install_drivers/install_drivers and execute the script install_drivers as root (see UG973):
+Once the installer finishes, in a terminal go to Vivado_Install_Dir/data/xicom/cable_drivers/lin64/install_script/install_drivers/install_drivers and execute the script install_drivers as root (see UG973):
 
 `$ cd /opt/Xilinx/Vivado/2015.1/data/xicom/cable_drivers/lin64/install_script/install_drivers/install_drivers`
 
