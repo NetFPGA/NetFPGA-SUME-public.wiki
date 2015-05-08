@@ -35,11 +35,17 @@ AXI-Lite
 ## Busses
 
 M_AXIS:  Master AXI4-Stream bus, Variable width
+
 S_AXIS_0:  Slave AXI4-Stream bus, Variable width
+
 S_AXIS_1:  Slave AXI4-Stream bus, Variable width
+
 S_AXIS_2:  Slave AXI4-Stream bus, Variable width
+
 S_AXIS_3:  Slave AXI4-Stream bus, Variable width
+
 S_AXIS_4:  Slave AXI4-Stream bus, Variable width
+
 S_AXI: Slave AXI4-Lite
 
 ## Parameters
