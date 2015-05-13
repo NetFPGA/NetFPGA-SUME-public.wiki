@@ -37,7 +37,7 @@ If you downloaded webinstall, you can use the following commands:
 
 `$ chmod +x Xilinx_Vivado_SDK_2015.1_0428_1_Lin64.bin`
 
-`$ ./Xilinx_Vivado_SDK_2015.1_0428_1_Lin64.bin`
+`$ sudo ./Xilinx_Vivado_SDK_2015.1_0428_1_Lin64.bin`
 
 If you downloaded the full package, follow the next two steps:
 To extract the package, you can use the following command:
