@@ -54,7 +54,7 @@ The following steps are common to all installation modes:
 - Select **Vivado System Edition** in **Select Edition to Install** page.
 - In **Vivado System Edition** page, deselect **Vivado High Level Synthesis** (if you are not going to use it) and select **Software Development Kit** as shown in the figure below:
 
-![Vivado Installation Configuration](VivadoInstallation.png)
+![Vivado Installation Configuration](VivadoInstallation2015_1.png)
 
 The installation may takes several minutes to half an hour to finish depending on your computer performance.
 
