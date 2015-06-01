@@ -1,4 +1,54 @@
-## Introduction
+# Introduction
+
+# 
+
+This page describes how to set up the NetFPGA-SUME board and run the included Acceptance Test software. The Acceptance Test verifies that your board is working correctly. You should **run the Acceptance Test before attempting any development** with NetFPGA-SUME. If the tests indicates a problem with your board, return it immediately to your distributor.
+
+The Acceptance Test is performed by the NetFPGA-SUME’s virtex7 FPGA. The FPGA design simultaneously exercises all of the board-level interfaces. The status of the tests is displayed on the python GUI. The Acceptance Test suite containing the hw design along with supporting software is provided in the NetFPGA-SUME github repository in the projects/acceptance_test/ subdirectory.
+
+
+*Note* - Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide)
+
+# Running the Acceptance Test
+
+The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUME board is installed as PCIe expansion card in a host PC, allowing most major on-board systems to be verified. 
+
+* Clone the SUME development repository using the following command 
+
+`git clone https://github.com/NetFPGA/NetFPGA-SUME-dev.git`
+
+* Source the Xilinx Vivado tools 
+
+`source cd /{installation_directory}/Vivado/2014.4/settings64.sh`
+
+* Edit the `NetFPGA-SUME-dev/tools/settings.sh` files to export paths based on your installation directory.
+
+* Source the updated settings.sh 
+
+`source NetFPGA-SUME-dev/tools/settings.sh`
+
+* Go to the acceptance project folder
+
+`cd NetFPGA-SUME-dev/projects/acceptance_test/`
+
+* Build the IP cores for the acceptance test by running the following command
+
+`make cores`
+
+* Then you can run the Test GUI by running 
+
+`make test`
+
+* The NetFPGA-SUME Acceptance test GUI will pop up. Choose the right serial interface as shown below
+![](choosing_serial_device.png)
+
+* Click the start button (as shown below) and the GUI will show all the tests available 
+![](press_start.png)
+
+* You can click the "Run Auto Test" button to start the bitfile generation for the default test.
+![](run_auto_test.png)  
+
+## Test Introduction
 
 NetFPGA-SUME Acceptance Test is a collection of tests for each interfaces for NetFPGA-SUME board.
 The project is located under projects/acceptance_test folder.
