@@ -52,26 +52,42 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
 * Once the tests are run, the status of the tests can be viewed under the Results section.
 ![](results.png) 
 
-* The default tests include the following:
-  
+* Acceptance tests tree structure
 <pre>
-    ddr3A 
-    ddr3B 
-    qdrA 
-    qdrB 
-    qdrC 
-    10g_loopback 
+Acceptance Test
+    ├── Default Test
+    │   └── DDR3 A/B Tests
+    │   └── QDR A/B/C Tests
+    │   └── 10G Ethernet Loopback Test (SFP+ transceivers and fibers are required)
+    ├── Optional Test
+    │   └── PCI-E Loopback Test   
+    │   └── FMC GTX Loopback Test
+    │   └── QTH GTX Loopback Test
+    │   └── GPIO/IIC/UART General Test
+    │   └── SATA GTX Loopback Test (SATA III Cross-over Cable required)
+
 </pre>
 
-For the `10g_loopback` test, the use of fibers and 10G SFP+ transceivers is required. The ports should be connected in a port to port loopback mode (0-1,2-3).
+*The default tests include testing the following projects:
+
+<pre>  
+
+    ├── Default Test
+    │   └── DDR3 A/B Tests
+    │   └── QDR A/B/C Tests
+    │   └── 10G Ethernet Loopback Test (SFP+ transceivers and fibers are required)
+</pre>
+
+For the `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The test configuration should be connected in a port to port loopback mode (0-1,2-3).
   
 * Optional tests (covered by the Acceptance Test) require dedicated hardware and cables. Some of the hardware required can be easily acquired by users (e.g. SD card or crossed SATA cable), other adapters are currently not widely available, though we hope to make their design available online. Information about cables is provided in the next section.
 <pre>
-    pcie 
-    fmc_gtwizard 
-    qth_gtwizard 
-    gpio (tests the GPIO, SD Card and FMC clock)
-    sata
+    ├── Optional Test
+    │   └── PCI-E Loopback Test   
+    │   └── FMC GTX Loopback Test
+    │   └── QTH GTX Loopback Test
+    │   └── GPIO/IIC/UART General Test
+    │   └── SATA GTX Loopback Test (SATA III Cross-over Cable required)
 </pre>
 
 ## Test Details
@@ -82,17 +98,18 @@ The tests included in the acceptance_test project are shown as follows:
 * [DDR3 A/B Tests](#ddr3-ab-test)
 * [QDR A/B/C Tests](#qdr-abc-test)
 * 10G Ethernet Loopback Test (SFP+ transceivers and fibers are required)
+
 (Additional tests)
-* [PCI-E Gen3 x8 In-box R/W Test (Host driver included)](#pci-e-gen3-x8-in-box-rw-test)
+* [PCI-E Loopback Test (PCI-E Loopback Board required)](PCIE Test)
 * [FMC GTX Loopback Test (FMC Loopback Board required)](#FMC GT-Wizard Test)
 * [QTH GTX Loopback Test (QTH Loopback Board required)](#QTH GT-Wizard Test)
 * GPIO/IIC/UART General Test (FMC Looopback Board, Pmod Loopback Test Fixture required)
 * [SATA GTX Loopback Test (SATA III Cross-over Cable required)](#SATA Test)
 
-(Following tests are not used in the GUI framework)
+*Note:* Following tests are not used in the GUI framework
+* [PCI-E Gen3 x8 In-box R/W Test (Host driver included)](#pci-e-gen3-x8-in-box-rw-test)
 * FMC Aurora Loopback Test (FMC Loopback Board required)
 * [FMC iBert Test (FMC Loopback Board required)](#FMC iBERT Test)
-* [PCI-E Loopback Test (PCI-E Loopback Board required)](PCIE Test)
 * QTH Aurora Loopback Test (QTH Loopback Board required)
 * [QTH iBert Test (QTH Loopback Board required)](#QTH iBERT Test)
 
