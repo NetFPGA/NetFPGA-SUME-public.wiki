@@ -101,7 +101,7 @@ The tests included in the acceptance_test project are shown as follows:
 * 10G Ethernet Loopback Test (SFP+ transceivers and fibers are required)
 
 (Additional tests)
-* [PCI-E Loopback Test (PCI-E Loopback Board required)](PCIE Test)
+* [PCI-E Loopback Test (PCI-E Loopback Board required)](#pcie-test)
 * [FMC GTX Loopback Test (FMC Loopback Board required)](#FMC GT-Wizard Test)
 * [QTH GTX Loopback Test (QTH Loopback Board required)](#QTH GT-Wizard Test)
 * GPIO/IIC/UART General Test (FMC Looopback Board, Pmod Loopback Test Fixture required)
