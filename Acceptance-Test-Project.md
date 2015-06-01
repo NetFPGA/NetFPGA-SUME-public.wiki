@@ -51,36 +51,33 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
 * Once the tests are run, the status of the tests can be viewed under the Results section.
 ![](results.png) 
 
-* There are a set of default tests that include 
+* There are a set of default tests that doesn't require dedicated hardware except `10g_loopback` test (that requires transceivers and fibers). The default test include the following.
+  
+<pre>
     ddr3A 
     ddr3B 
     qdrA 
     qdrB 
     qdrC 
     10g_loopback 
+</pre>
 
-The first 5 tests doesn't require any special hardware. For the `10g_loopback` test, we require transceivers and fibers that are connected in a port to port loopback (0-1,2-3).
+For the `10g_loopback` test, the ports should be connected in a port to port loopback mode (0-1,2-3).
   
 * The optional tests include require dedicated hardware and cables. At this time of writing, this dedicated hardware is not yet available from Digilent. Information about cables in the next section.
-
+<pre>
     pcie 
     fmc_gtwizard 
     qth_gtwizard 
     gpio (tests the GPIO, SD Card and FMC clock)
     sata
+</pre>
 
-## Test Introduction
+## Test Details
 
-NetFPGA-SUME Acceptance Test is a collection of tests for each interfaces for NetFPGA-SUME board.
-The project is located under projects/acceptance_test folder.
-
-The acceptance test project is composed from tests that require no special hardware, and can 
-run "out of the box", and from several tests that require dedicated hardware or cables.
-At this time of writing, this dedicated hardware is not yet available from Digilent. Information
-about cables is provided below.
+This section provides further details (like interface configuration details, board requirements etc) about the acceptance tests. The following section also illustrates how to run the tests in the non-gui mode (by directly calling the make files). 
 
 The tests included in the acceptance_test project are shown as follows:
-(Out of the box tests)
 * [DDR3 A/B Tests](#ddr3-ab-test)
 * [QDR A/B/C Tests](#qdr-abc-test)
 * [PCI-E Gen3 x8 In-box R/W Test (Host driver included)](#pci-e-gen3-x8-in-box-rw-test)
