@@ -102,17 +102,17 @@ The tests included in the acceptance_test project are shown as follows:
 
 (Additional tests)
 * [PCI-E Loopback Test (PCI-E Loopback Board required)](#pcie-test)
-* [FMC GTX Loopback Test (FMC Loopback Board required)](#FMC GT-Wizard Test)
-* [QTH GTX Loopback Test (QTH Loopback Board required)](#QTH GT-Wizard Test)
+* [FMC GTX Loopback Test (FMC Loopback Board required)](#fmc-gt-wizard-test)
+* [QTH GTX Loopback Test (QTH Loopback Board required)](#qth-gt-wizard-test)
 * GPIO/IIC/UART General Test (FMC Looopback Board, Pmod Loopback Test Fixture required)
-* [SATA GTX Loopback Test (SATA III Cross-over Cable required)](#SATA Test)
+* [SATA GTX Loopback Test (SATA III Cross-over Cable required)](#sata-test)
 
 *Note:* Following tests are not used in the GUI framework
 * [PCI-E Gen3 x8 In-box R/W Test (Host driver included)](#pci-e-gen3-x8-in-box-rw-test)
 * FMC Aurora Loopback Test (FMC Loopback Board required)
-* [FMC iBert Test (FMC Loopback Board required)](#FMC iBERT Test)
+* [FMC iBert Test (FMC Loopback Board required)](#fmc-ibert-test)
 * QTH Aurora Loopback Test (QTH Loopback Board required)
-* [QTH iBert Test (QTH Loopback Board required)](#QTH iBERT Test)
+* [QTH iBert Test (QTH Loopback Board required)](#qth-ibert-test)
 
 In this documentation, instructions on how to compile, run and debug each test are provided. 
 The configuration of each interface are listed in each test section.
