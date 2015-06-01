@@ -8,7 +8,7 @@ In this guide, we will provide instructions on setting up Vivado Design Suite, a
 ## Change host name
 
 You can skip this step, if you don't wish to change the host name.
-By modifying the following files based on your desired host name
+Modifying the following files based to get your desired host name.
 
 `vi /etc/hostname`
 
@@ -39,6 +39,7 @@ Then update root password
     {write your password}
 
 source 1 : http://ubuntuforums.org/showthread.php?t=2205637
+
 source 2 : http://jbob.io/wiki/index.php/Ubuntu_14.04
 
 
