@@ -4,7 +4,7 @@
 
 This page describes how to set up the NetFPGA-SUME board and run the initial Acceptance Test. The Acceptance Test verifies that your board is working correctly. You should **run the Acceptance Test before attempting any development** with a new NetFPGA-SUME board. If the tests indicate a problem with your board, return it immediately to your distributor.
 
-The Acceptance Test is performed by the NetFPGA-SUME’s virtex7 FPGA. The status of the tests is displayed using a python-based GUI. An Acceptance Test suite, containing the hw design along with supporting software, is provided in the NetFPGA-SUME github repository under the projects/acceptance_test/ subdirectory.
+The Acceptance Test is performed by the NetFPGA-SUME’s Virtex7 FPGA. The status of the tests is displayed using a python-based GUI. An Acceptance Test suite, containing the hw design along with supporting software, is provided in the NetFPGA-SUME github repository under the projects/acceptance_test/ subdirectory.
 
 By default, the Acceptance Test checks on board interfaces and the SFP+ interfaces. The Acceptance Test provides cover for all interfaces, however some interfaces require additional hardware for testing. We provide more information about this below. 
 
@@ -52,7 +52,9 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
 * Once the tests are run, the status of the tests can be viewed under the Results section.
 ![](results.png) 
 
-* Acceptance tests tree structure
+* Acceptance tests
+The acceptance tests have a set of default tests and some optional tests. 
+
 <pre>
 Acceptance Test
     ├── Default Test
@@ -73,12 +75,13 @@ Acceptance Test
     ├── Default Test
     │   └── DDR3 A/B Tests
     │   └── QDR A/B/C Tests
-    │   └── 10G Ethernet Loopback Test (SFP+ transceivers and fibers are required)
+    │   └── 10G Ethernet Loopback Test
 </pre>
 
 For the `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The test configuration should be connected in a port to port loopback mode (0-1,2-3).
   
 * Optional tests (covered by the Acceptance Test) require dedicated hardware and cables. Some of the hardware required can be easily acquired by users (e.g. SD card or crossed SATA cable), other adapters are currently not widely available, though we hope to make their design available online. Information about cables is provided in the next section.
+
 <pre>
     ├── Optional Test
     │   └── PCI-E Loopback Test   
