@@ -6,6 +6,7 @@ This page describes how to set up the NetFPGA-SUME board and run the initial Acc
 
 The Acceptance Test is performed by the NetFPGA-SUME’s virtex7 FPGA. The status of the tests is displayed using a python-based GUI. An Acceptance Test suite, containing the hw design along with supporting software, is provided in the NetFPGA-SUME github repository under the projects/acceptance_test/ subdirectory.
 
+By default, the Acceptance Test checks on board interfaces and the SFP+ interfaces. The Acceptance Test provides cover for all interfaces, however some interfaces require additional hardware for testing. We provide more information about this below. 
 
 **Note : Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) before running the test**
 
@@ -51,7 +52,7 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
 * Once the tests are run, the status of the tests can be viewed under the Results section.
 ![](results.png) 
 
-* There are a set of default tests that doesn't require dedicated hardware except `10g_loopback` test (that requires transceivers and fibers). The default test include the following.
+* The default tests include the following:
   
 <pre>
     ddr3A 
@@ -62,9 +63,9 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
     10g_loopback 
 </pre>
 
-For the `10g_loopback` test, the ports should be connected in a port to port loopback mode (0-1,2-3).
+For the `10g_loopback` test, the use of fibers and 10G SFP+ transceivers is required. The ports should be connected in a port to port loopback mode (0-1,2-3).
   
-* The optional tests include require dedicated hardware and cables. At this time of writing, this dedicated hardware is not yet available from Digilent. Information about cables in the next section.
+* Optional tests (covered by the Acceptance Test) require dedicated hardware and cables. Some of the hardware required can be easily acquired by users (e.g. SD card or crossed SATA cable), other adapters are currently not widely available, though we hope to make their design available online. Information about cables is provided in the next section.
 <pre>
     pcie 
     fmc_gtwizard 
