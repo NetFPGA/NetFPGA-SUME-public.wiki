@@ -2,18 +2,18 @@
 
 # 
 
-This page describes how to set up the NetFPGA-SUME board and run the included Acceptance Test software. The Acceptance Test verifies that your board is working correctly. You should **run the Acceptance Test before attempting any development** with NetFPGA-SUME. If the tests indicates a problem with your board, return it immediately to your distributor.
+This page describes how to set up the NetFPGA-SUME board and run the initial Acceptance Test. The Acceptance Test verifies that your board is working correctly. You should **run the Acceptance Test before attempting any development** with a new NetFPGA-SUME board. If the tests indicate a problem with your board, return it immediately to your distributor.
 
-The Acceptance Test is performed by the NetFPGA-SUME’s virtex7 FPGA. The FPGA design simultaneously exercises all of the board-level interfaces. The status of the tests is displayed on the python GUI. The Acceptance Test suite containing the hw design along with supporting software is provided in the NetFPGA-SUME github repository in the projects/acceptance_test/ subdirectory.
+The Acceptance Test is performed by the NetFPGA-SUME’s virtex7 FPGA. The status of the tests is displayed using a python-based GUI. An Acceptance Test suite, containing the hw design along with supporting software, is provided in the NetFPGA-SUME github repository under the projects/acceptance_test/ subdirectory.
 
 
-**Note : Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide)**
+**Note : Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) before running the test**
 
 # Running the Acceptance Test
 
 The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUME board is installed as PCIe expansion card in a host PC, allowing most major on-board systems to be verified. 
 
-* Clone the SUME development repository using the following command 
+* Clone the NetFPGA SUME development repository using the following command 
 
 `git clone https://github.com/NetFPGA/NetFPGA-SUME-dev.git`
 
@@ -45,11 +45,12 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
 * Click the start button (as shown below) and the GUI will show all the tests available 
 ![](press_start.png)
 
-* You can click the "Run Auto Test" button to start the bitfile generation for the default test.
+* You can click the "Run Auto Test" button to start the the default test. If any of the bit files are missing, the test will automatically generate them.
 ![](run_auto_test.png)  
 
 * Once the tests are run, the status of the tests can be viewed under the Results section.
 ![](results.png) 
+
 ## Test Introduction
 
 NetFPGA-SUME Acceptance Test is a collection of tests for each interfaces for NetFPGA-SUME board.
