@@ -85,7 +85,7 @@ For the `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. 
     │   └── FMC GTX Loopback Test
     │   └── QTH GTX Loopback Test
     │   └── GPIO/IIC/UART General Test
-    │   └── SATA GTX Loopback Test (SATA III Cross-over Cable required)
+    │   └── SATA GTX Loopback Test
 </pre>
 
 ## Test Details
