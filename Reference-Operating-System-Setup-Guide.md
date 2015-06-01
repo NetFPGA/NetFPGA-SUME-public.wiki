@@ -7,6 +7,7 @@ In this guide, we will provide instructions on setting up Vivado Design Suite, a
 
 ## Change host name
 
+You can skip this step, if you don't wish to change the host name.
 By modifying the following files based on your desired host name
 
 `vi /etc/hostname`
@@ -18,9 +19,7 @@ source : http://ubuntuhandbook.org/index.php/2014/04/change-hostname-ubuntu1404/
 
 ## Enable root login
 
-http://jbob.io/wiki/index.php/Ubuntu_14.04
-
-or
+Running Xilinx tools using root privileges saved us a lot of time by avoiding random errors (due to permissions and path settings). We have noticed that Vivado tools can also be run with user privileges with less hassles. But we are yet to test it.    
 
 Create your own configuration file (in our case 50-neels.conf) 
 
@@ -39,7 +38,9 @@ Then update root password
     passwd root
     {write your password}
 
-source : http://ubuntuforums.org/showthread.php?t=2205637
+source 1 : http://ubuntuforums.org/showthread.php?t=2205637
+source 2 : http://jbob.io/wiki/index.php/Ubuntu_14.04
+
 
 ## Delete other users 
 
@@ -47,14 +48,14 @@ source : http://ubuntuforums.org/showthread.php?t=2205637
 
 ##  Overcoming the error when you login as root.
 
-if you do the above, we get an error due to the problem is in /root/.profile file. 
-At the end of that file you have:
+if we login as root, we get an error due to the problem is in `/root/.profile`.
+This is because in graphical mode "mesg assumes that its standard input is connected to your terminal".
+
+To overcome this problem, replace 
 
     mesg n
 
-But it doesn't works in graphical mode because (taken from man mesg) "mesg assumes that its standard input is connected to your terminal".
-
-Change it to:
+with:
 
     if `tty -s`; then
     mesg n
@@ -64,6 +65,8 @@ source: http://ubuntuforums.org/showthread.php?t=2270923
 
 ## Disable ipv6
 
+We need to disable ipv6 as interferes with our python testing framework.
+ 
 Append the following into `/etc/sysctl.conf`
 
        #disable ipv6
