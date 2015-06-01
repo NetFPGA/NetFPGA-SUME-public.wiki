@@ -58,20 +58,18 @@ Acceptance Test
     ├── Default Test
     │   └── DDR3 A/B Tests
     │   └── QDR A/B/C Tests
-    │   └── 10G Ethernet Loopback Test(requires SFP+ transceivers and fibers)
+    │   └── 10G Ethernet Loopback Test
     ├── Optional Test
     │   └── PCI-E Loopback Test   
     │   └── FMC GTX Loopback Test
     │   └── QTH GTX Loopback Test
     │   └── GPIO/IIC/UART General Test
-    │   └── SATA GTX Loopback Test(requires SATA III Cross-over Cable)
-
+    │   └── SATA GTX Loopback Test
 </pre>
 
-*The default tests include testing the following projects:
+* The default tests include testing the following projects:
 
 <pre>  
-
     ├── Default Test
     │   └── DDR3 A/B Tests
     │   └── QDR A/B/C Tests
