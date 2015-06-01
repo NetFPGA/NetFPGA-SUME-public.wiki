@@ -7,7 +7,7 @@ This page describes how to set up the NetFPGA-SUME board and run the included Ac
 The Acceptance Test is performed by the NetFPGA-SUME’s virtex7 FPGA. The FPGA design simultaneously exercises all of the board-level interfaces. The status of the tests is displayed on the python GUI. The Acceptance Test suite containing the hw design along with supporting software is provided in the NetFPGA-SUME github repository in the projects/acceptance_test/ subdirectory.
 
 
-*Note* - Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide)
+**Note : Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide)**
 
 # Running the Acceptance Test
 
@@ -48,6 +48,8 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
 * You can click the "Run Auto Test" button to start the bitfile generation for the default test.
 ![](run_auto_test.png)  
 
+* Once the tests are run, the status of the tests can be viewed under the Results section.
+![](results.png) 
 ## Test Introduction
 
 NetFPGA-SUME Acceptance Test is a collection of tests for each interfaces for NetFPGA-SUME board.
