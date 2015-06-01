@@ -2,11 +2,82 @@
 
 NetFPGA-SUME development should be possible on any Linux distribution which supports the Xilinx Vivado Design Suite. We are currently using Xilinx Vivado Design Suite 2014.4. Xilinx provides a list of officially-supported Linux distributions for Vivado Design Suite 2014.4 under Architecture Support and Requirements section of [UG973](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_4/ug973-vivado-release-notes-install-license.pdf).
 
-In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on Ubuntu 14.04 LTS. The screen shot are taken from a machine running Ubuntu 14.04 LTS. 
+In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on Ubuntu 14.04.2 LTS. The screen shot are taken from a machine running Ubuntu 14.04 LTS. 
+
+
+## Change host name
+
+By modifying the following files based on your desired host name
+
+`vi /etc/hostname`
+
+`vi /etc/hosts`
+
+
+source : http://ubuntuhandbook.org/index.php/2014/04/change-hostname-ubuntu1404/
+
+## Enable root login
+
+http://jbob.io/wiki/index.php/Ubuntu_14.04
+
+or
+
+Create your own configuration file (in our case 50-neels.conf) 
+
+`vi /usr/share/lightdm/lightdm.conf.d/50-neels.conf`
+
+and write the following contents into it.
+
+    [SeatDefaults]
+    allow-guest=false
+    greeter-show-remote-login=false
+    greeter-show-manual-login=true
+
+Then update root password
+
+    sudo su -
+    passwd root
+    {write your password}
+
+source : http://ubuntuforums.org/showthread.php?t=2205637
+
+## Delete other users 
+
+`deluser username`
+
+##  Overcoming the error when you login as root.
+
+if you do the above, we get an error due to the problem is in /root/.profile file. 
+At the end of that file you have:
+
+    mesg n
+
+But it doesn't works in graphical mode because (taken from man mesg) "mesg assumes that its standard input is connected to your terminal".
+
+Change it to:
+
+    if `tty -s`; then
+    mesg n
+    fi
+
+source: http://ubuntuforums.org/showthread.php?t=2270923
+
+## Disable ipv6
+
+Append the following into `/etc/sysctl.conf`
+
+       #disable ipv6
+       net.ipv6.conf.all.disable_ipv6=1
+       net.ipv6.conf.default.disable_ipv6=1
+       net.ipv6.conf.lo.disable_ipv6=1
 
 ## Additional Required Packages
 
 Depending on how you install the Linux distributions, the operating system can be configured with different set of packages. The following list of packages are needed so that your environment is ready for development for NetFPGA-SUME board. Please install the following packages using package manager that comes with your distribution, e.g. *apt* for Ubuntu.
+
+First update all your packages using the following command.
+
+`$ apt-get update`
 
 To run package installation in Ubuntu:
 
@@ -28,6 +99,24 @@ Here are the list of mandatory packages:
 | pySerial | apt-get install python-serial | Python access for the serial port |
 | wxpython | apt-get install python-wxgtk2.8 | Python GUI library |
 | scapy | apt-get install python-scapy | Packet generator / receiver |
+| Install ia32-libs| apt-get install lib32z1 lib32ncurses5 lib32bz2-1.0|Otherwise, if you run mb-gcc, it will report: mb-gcc file not found error.|
+|Install 32-bit libstdc++|apt-get install lib32stdc++6|Otherwise, if you run mb-gcc, it will report libstdc++ cannot be found|
+|Install development tools |apt-get install linux-headers-$(uname -r) build-essential | linux headers |
+| git | apt-get install git | for git repository |
+| patch | apt-get install patch | for patching files |
+| vim | apt-get install vim | for vim users |
+
+## Patching pySerial
+Open `/usr/lib/python2.7/dist-packages/serial/tools/list_ports_posix.py` 
+
+Insert the following line after line 67:
+
+    dev = popen(['cat', sysfs_path + '/devnum'])
+
+## Serial Port Privilege
+You need change /dev/ttyUSB1 (usually this one) to rw-rw-rw- so that your user will have access to serial port:
+
+    $ sudo chmod 666 /dev/ttyUSB1
 
 ## Install Xilinx Vivado Design Suite 2014.4
 
@@ -103,4 +192,3 @@ To test the installation of Digilent Adept Tools, power on the NetFPGA-SUME boar
 and you should get something like the screen shot below:
 
 ![NetFPGA-SUME Adept Tools Test](AdeptToolsCheck.png)
-
