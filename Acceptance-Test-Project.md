@@ -97,7 +97,7 @@ In this documentation, instructions on how to compile, run and debug each test a
 The configuration of each interface are listed in each test section.
 This project can serve as a guidance on how to configure and test the interface.
 
-(Note: As the project is still under development, the contents of this page will be populated gradually)
+**Note: As the project is still under development, the contents of this page will be populated gradually**
 
 ## DDR3 A/B Test
 
