@@ -49,8 +49,8 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
 * You can click the "Run Auto Test" button to start the the default test. If any of the bit files are missing, the test will automatically generate them.
 ![](run_auto_test.png)  
 
-* Once the tests are run, the status of the tests can be viewed under the Results section.
-![](results.png) 
+* Once the default tests are run, the status of the tests can be viewed under the Results section.
+![](default_test.png) 
 
 * Acceptance tests
 The acceptance tests have a set of default tests and some optional tests. 
