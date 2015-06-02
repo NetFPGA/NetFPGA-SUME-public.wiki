@@ -16,21 +16,21 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
 
 * Clone the NetFPGA SUME development repository using the following command 
 
-`git clone https://github.com/NetFPGA/NetFPGA-SUME-dev.git`
+`git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git`
 
 * Source the Xilinx Vivado tools 
 
 `source cd /{installation_directory}/Vivado/2014.4/settings64.sh`
 
-* Edit the `NetFPGA-SUME-dev/tools/settings.sh` files to export paths based on your installation directory.
+* Edit the `NetFPGA-SUME-live/tools/settings.sh` files to export paths based on your installation directory.
 
 * Source the updated settings.sh 
 
-`source NetFPGA-SUME-dev/tools/settings.sh`
+`source NetFPGA-SUME-live/tools/settings.sh`
 
 * Go to the acceptance project folder
 
-`cd NetFPGA-SUME-dev/projects/acceptance_test/`
+`cd NetFPGA-SUME-live/projects/acceptance_test/`
 
 * Build the IP cores for the acceptance test by running the following command
 
@@ -61,6 +61,7 @@ Acceptance Test
     │   └── DDR3 A/B Tests
     │   └── QDR A/B/C Tests
     │   └── 10G Ethernet Loopback Test
+    │   └── CPLD and Flash Test
     ├── Optional Test
     │   └── PCI-E Loopback Test   
     │   └── FMC GTX Loopback Test
@@ -76,10 +77,13 @@ Acceptance Test
     │   └── DDR3 A/B Tests
     │   └── QDR A/B/C Tests
     │   └── 10G Ethernet Loopback Test
+    │   └── CPLD and Flash Test
 </pre>
 
 For the `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The test configuration should be connected in a port to port loopback mode (0-1,2-3).
   
+**Note: While running the memory tests (DDR's and QDR's), some test may fail at the first instant. Try running another time. **
+
 * Optional tests (covered by the Acceptance Test) require dedicated hardware and cables. Some of the hardware required can be easily acquired by users (e.g. SD card or crossed SATA cable), other adapters are currently not widely available, though we hope to make their design available online. Information about cables is provided in the next section.
 
 <pre>
