@@ -15,3 +15,10 @@ As a starting point, new users may find the [Getting Started Guide](Getting-Star
 We hope you are as excited as we are to have this new addition to our growing family of open-source NetFPGA platforms, and we hope that you will be part of our exciting future.
 
 --- The NetFPGA SUME team. ---
+
+  * [Getting Started Guide](Getting-Started-Guide)
+  * [Frequently Asked Questions](NetFPGA-SUME-FAQ)
+  * [System Setup Guide](Reference-Operating-System-Setup-Guide)
+  * [Motherboard Information](Motherboard-Information)
+  * [Acceptance Test](Acceptance-Test)
+  * [Contributed Documents](Contributed-Documents)
