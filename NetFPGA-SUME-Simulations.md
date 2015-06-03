@@ -9,11 +9,7 @@ Packet stimuli and verification scripts are built upon [scapy](http://www.secdev
 
 In keeping with the light-weight design philosophy of the NetFPGA-SUME effort, individual projects are responsible for their own simulation infrastructure according to need. The Reference NIC project infrastructure is described here.
 
-The workflow is illustrated in the following diagram:
-
-![](sume_sim_actual_workflow_new.png)
-
-An end-user supplied script, run.py, writes out two sets of [AXI Stream files](AXI%20transaction%20grammar): the stimuli, and the expected results. The simulation is run, and the resulting log files are automatically reconciled with the expected output by nf10_sim_reconcile_axi_logs.py.
+An end-user supplied script, run.py, writes out two sets of [AXI Stream files](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI%20transaction%20grammar): the stimuli, and the expected results. The simulation is run, and the resulting log files are automatically reconciled with the expected output by nf10_sim_reconcile_axi_logs.py.
 
 ## Barrier Synchronization
 
@@ -118,7 +114,7 @@ Each packet has several attributes which may be used to control how and when the
 |.tuser_sport|If present, overrides the source port field in .tuser. Integer.|
 |.tuser_dport|If present, overrides the destination port field in .tuser. Integer.|
 
-See [Standard IP Interfaces](Standard%20IP%20Interfaces#DataPathInterface) for the definition of .tuser, in particular the encodings of the source and destination ports. NB: for most designs, setting .tuser_dport is unlikely to have any effect.
+See [Standard IP Interfaces](https://github.com/NetFPGA/NetFPGA-public/wiki/Standard%20IP%20Interfaces#DataPathInterface) for the definition of .tuser, in particular the encodings of the source and destination ports. NB: for most designs, setting .tuser_dport is unlikely to have any effect.
 
 An appropriate sequence of packets should each be written out to a suitably named text file using the function axitools.axis_dump():
 
@@ -138,7 +134,7 @@ NB: Packet arrival time, any bubbles within a packet (_i.e._ cycles where TVALID
 
 **Before running the simulation, Do not forget to:**
 * source the Xilinx tool: <tt>source /{_yourXilinxpath_}/setting64.sh</tt>
-* make sure the ~/NetFPGA-SUME-live/tools/settings.sh is updated in your system. Check if all variables are set in the right path. Try to run <tt>echo $NF_ROOT</tt> and <tt>echo $NF_DESIGN_DIR</tt> and check if your directories are correct.
+* make sure the ~/NetFPGA-SUME-live/tools/settings.sh is updated in your system. Check if all variables are set in the right path. Try to run <tt>echo $SUME_FOLDER</tt> and <tt>echo $NF_DESIGN_DIR</tt> and check if your directories are correct.
 * check if the python files are in the proper modes (executables). If not when you run the simulation tests, it will give you a "permission denied" error (change the permissions with: <tt>chmod +x {_filename_}</tt>).
 
 1. Make sure you clone the latest version of the NetFPGA package. Please ensure that you have the necessary packages installed. The current simulation and hardware testing infrastructure is Python based.
@@ -159,13 +155,13 @@ git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
 </pre>
 For instance: <br />
 <tt>cd ~/NetFPGA-SUME-live/tools/bin</tt><br />
-<tt>./nf_test.py sim --major loopback --minor minsize --isim</tt> <br />
+<tt>./nf_test.py sim --major loopback --minor minsize</tt> <br />
 For a complete list of arguments, call <tt>./nf_test.py --help</tt></div>
 
 4. The simulation includes two simulation targets:
 
-* <tt>./nf_test.py sim --major .... --minor .... --isim</tt> will run a non-interactive simulation, with results checked automatically by nf10_sim_reconcile_axi_logs.py.
-* <tt>./nf_test.py sim --major .... --minor .... --isim --gui</tt> will start an interactive session under the control and inspection of the user. nf10_sim_reconcile_axi_logs.py is still run, but not until after the GUI closes. The user may, of course, manually run this script before then.
+* <tt>./nf_test.py sim --major .... --minor ....</tt> will run a non-interactive simulation, with results checked automatically by nf10_sim_reconcile_axi_logs.py.
+* <tt>./nf_test.py sim --major .... --minor .... --gui</tt> will start an interactive session under the control and inspection of the user. nf10_sim_reconcile_axi_logs.py is still run, but not until after the GUI closes. The user may, of course, manually run this script before then.
 
 * If you want to clean your directory from the simulation results, do a <tt>make simclean</tt> inside the <tt>~/NetFPGA-SUME-live/projects/{your_project}/hw</tt> directory
 
@@ -175,14 +171,14 @@ The pcore nf10_axi_sim_transactor is provided for performing simple register rea
 
 ### Writing stimuli
 
-Its input file, <tt>reg_stim.axi</tt>, written in the same [AXI grammar](AXI%20transaction%20grammar) used for AXI4 Stream simulations, it is written from simLib.py script. A brief summary of its features:
+Its input file, <tt>reg_stim.axi</tt>, written in the same [AXI grammar](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI%20transaction%20grammar) used for AXI4 Stream simulations, it is written from simLib.py script. A brief summary of its features:
 
 * Blank lines are ignored, and comments may be included (demarcated by #)
 * Each line represents a single AXI4 Lite transaction. The exact number of cycles required depends on the configuration of the AXI interconnect and how quickly AXI4 Lite slaves respond to requests.
 * Since it is technically possible to commit a read and a write operation in the same cycle, the grammar reflects this. Whether this is actually possible or not depends on how the AXI Interconnect component is configured. The more usual case is that one or the other (read or write) will be a NO-OP (represented by dashes [-]).
 * The transactor can be asked to wait until an operation completes (indicated by a period [.], the usual case), or it may be allowed to proceed to the next transaction straight away (indicated by a comma [,]).
 
-Be sure to read the [AXI transaction grammar specification](AXI%20transaction%20grammar) for the complete details and limitations.
+Be sure to read the [AXI transaction grammar specification](https://github.com/NetFPGA/NetFPGA-public/wiki/AXI%20transaction%20grammar) for the complete details and limitations.
 
     #  
     # Example AXI4-Lite stimuli - reg_stim.axi  
