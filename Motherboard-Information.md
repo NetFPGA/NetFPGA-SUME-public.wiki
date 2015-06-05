@@ -16,7 +16,7 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td><a href="http://www.asrock.com/mb/AMD/Fatal1ty%20FM2A88X+%20Killer/">Fatal1ty FM2A88X+ Killer</a></td> 
         <td>AMD A10-7850K Kaveri 12 Compute Cores (4C+8G) 3.7GHz Socket FM2+ </td> 
       <td> </td>
-        <td> Chung-Yuan Christian University Taiwan </td>
+        <td> Chung-Yuan Christian University, Taiwan </td>
         <td> </b>
 </td>
     </tr>
@@ -24,7 +24,7 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td><a href="https://www.asus.com/in/Motherboards/H97PRO/">ASUS H97-Pro</a></td> 
         <td>Intel Core i7-4790 Processor (8M Cache @ 3.6 GHz)</td> 
       <td> </td>
-        <td> Chung-Yuan Christian University Taiwan </td>
+        <td> Chung-Yuan Christian University, Taiwan </td>
         <td> </b>
 </td>
     </tr>
