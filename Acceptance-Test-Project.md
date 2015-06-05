@@ -95,6 +95,10 @@ For the `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. 
     │   └── SATA GTX Loopback Test
 </pre>
 
+
+![](acceptance_test_images/stand_alone_test_with_labels.png)
+
+The above figure shows the standalone acceptance test along with the loopback boards and other test interfaces. 
 ## Test Details
 
 This section provides further details (like interface configuration details, board requirements etc) about the acceptance tests. The following section also illustrates how to run the tests in the non-gui mode (by directly calling the make files). 
@@ -238,6 +242,7 @@ Plug NetFPGA-SUME board into a PCI-E slot that is compatible with PCI-Express Ge
 
 QTH iBERT test utilizes Xilinx iBERT 7-series GTH cores that exercise all 8 GTH lanes on QTH connectors at 12.5Gbps with 156.25Mhz Reference Clock. QTH Loopback board is required to run this project.
 
+
 ### iBERT Core Configuration
 
 | Parameter Name | Value | Coment |
@@ -272,7 +277,9 @@ Plug-in QTH Loopback board, start vivado Design Suite and open project nf_sume_q
 
 ## QTH GT-Wizard Test
 
-QTH GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on QTH connectors at 12.5Gbps with 156.25Mhz Reference Clock. QTH Loopback board is required to run this project.
+QTH GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on QTH connectors at 12.5Gbps with 156.25Mhz Reference Clock. QTH Loopback board (shown below) is required to run this project.
+
+![](acceptance_test_images/qth_loopback_board.jpg)
 
 ### GT Wizard Core Configuration
 
@@ -347,8 +354,9 @@ Plug-in FMC Loopback board, start vivado Design Suite and open project nf_sume_f
 
 ## FMC GT-Wizard Test
 
-FMC GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 10 GTH lanes on FMC connectors at 12.5Gbps with 156.25Mhz Reference Clock. FMC Loopback board is required to run this project.
+FMC GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 10 GTH lanes on FMC connectors at 12.5Gbps with 156.25Mhz Reference Clock. FMC Loopback board (shown below) is required to run this project.
 
+![](acceptance_test_images/fmc_loopback_board.jpg)
 ### GT Wizard Core Configuration
 
 | Parameter Name | Value | Coment |
@@ -387,7 +395,9 @@ Plug-in FMC Loopback board, start vivado Design Suite and open project nf_sume_f
 
 ## SATA Test
 
-SATA test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 2 GTH lanes on two SATA connectors at 6Gbps (SATA-III) with 150Mhz Reference Clock. SATA Crossover cable is required to run this project.
+SATA test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 2 GTH lanes on two SATA connectors at 6Gbps (SATA-III) with 150Mhz Reference Clock. SATA Crossover cable (shown below) is required to run this project.
+
+![](acceptance_test_images/sata_loopback_cable.jpg)
 
 ### GT Wizard Core Configuration
 
@@ -426,8 +436,9 @@ The script will generate the hardware of the project under folder hw/project/nf_
 
 ## PCIE Test
 
-PCIE test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on PCIE connectors at 8Gbps (Gen-III) with 100Mhz Reference Clock. PCI-E Loopback board is required to run this project.
+PCIE test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on PCIE connectors at 8Gbps (Gen-III) with 100Mhz Reference Clock. PCI-E Loopback board (shown below) is required to run this project.
 
+![](acceptance_test_images/pcie_loopback_board.jpg)
 ### GT Wizard Core Configuration
 
 | Parameter Name | Value | Coment |
@@ -460,3 +471,29 @@ Under Acceptance Test folder, run
 The script will generate the hardware of the project under folder hw/project/nf_sume_pcie_example. The synthesize and implementation procedure of both projects will start automatically. A compressed bitfile will be generated and copied to bitfiles folder after the compilation.
 
 ### Test
+
+## 10g loopback test
+
+The 10g loopback test uses Xilinx 10g ethernet subsystem core. More technical details regarding the configuration of the core will be added in due course. The loopback configuration for the test is shown below.
+
+![](acceptance_test_images/10g_loopback_configuration.jpg)
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make 10g_loopback`
+
+### Test
+
+## GPIO/IIC/UART General Test
+
+The  GPIO/IIC/UART test the GPIO, IIC and UART peripherals. For the test we require GPIO loopback pins (shown below), micro SD card (not shown).  More technical details regarding the configuration of the design will be added in due course. 
+
+![](acceptance_test_images/gpio.jpg)
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make 10g_loopback`
