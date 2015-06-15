@@ -22,7 +22,7 @@ is require to convert between the two.
 
 ### Part 2 - NetFPGA-SUME Codebase
 
-**Q1:  NetFPGA-SUME Acceptance Test project fails, What should I do?**
+**Q1:  NetFPGA-SUME Acceptance Test fails, What should I do?**
 
 A: The acceptance test can fail due to various reasons (missing packages, wrong setup, board failure :( etc ). So the first step is to make sure that you are working on the same platform with the same tools as suggested in the [Getting Started Guide](Getting-Started-Guide). In that way, we can reproduce the issues, share  results and work towards solving them.
 
