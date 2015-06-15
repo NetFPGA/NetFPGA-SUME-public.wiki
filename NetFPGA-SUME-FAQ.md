@@ -22,6 +22,25 @@ is require to convert between the two.
 
 ### Part 2 - NetFPGA-SUME Codebase
 
+**Q:  NetFPGA-SUME Acceptance Test project fails, What should I do?**
+
+A: The acceptance test can fail due to various reasons (missing packages, wrong setup, board failure :( etc ). So the first step is to make sure that you are working on the same platform with the same tools as suggested in the [Getting Started Guide](Getting-Started-Guide). In that way, we can reproduce the issues, share  results and work towards solving them.
+
+So inorder for us to be helpful in solving issues. Could you please provide us with the following items.
+
+1. Could you please run the the [script](murugan.sh) and please provide us with the resulting log (murugan.log). (Please not that it requires aptitude package.)
+
+2.  This command gives me details about your hardware on which the tools are running for me to compare the tests performance. 
+     It will also be very useful if you can run the following on your command line and provide me with the log (system.log). This command requires root privileges.
+
+user@your-machine: sudo -i 
+root@your-machine:~# for i in {1..39}; do dmidecode -t $i >> system.log; done
+
+3. Could you please provide me with the version of Vivado you are running.
+
+root@your-machine:~# vivado -version
+
+ 
 **Q:  Have all previous NetFPGA-10G projects been ported to the NetFPGA-SUME Project?**
 
 A: We are currently in the process of porting all projects. The following projects are being ported: 
