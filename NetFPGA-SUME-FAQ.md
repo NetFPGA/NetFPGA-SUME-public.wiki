@@ -33,12 +33,13 @@ So inorder for us to be helpful in solving issues. Could you please provide us w
 2.  This command gives me details about your hardware on which the tools are running for me to compare the tests performance. 
      It will also be very useful if you can run the following on your command line and provide me with the log (system.log). This command requires root privileges.
 
-user@your-machine: sudo -i 
-root@your-machine:~# for i in {1..39}; do dmidecode -t $i >> system.log; done
+
+`user@your-machine: sudo -i` 
+`root@your-machine:~# for i in {1..39}; do dmidecode -t $i >> system.log; done`
 
 3. Could you please provide me with the version of Vivado you are running.
 
-root@your-machine:~# vivado -version
+`root@your-machine:~# vivado -version`
 
  
 **Q:  Have all previous NetFPGA-10G projects been ported to the NetFPGA-SUME Project?**
