@@ -44,6 +44,7 @@ So inorder for us to be helpful in solving issues. Could you please provide us w
 
    `root@your-machine:~# vivado -version`
 
+**Note : I have a working machine. All my machine logs can be found [here](cam_log.tar.gz) 
  
 **Q2:  Have all previous NetFPGA-10G projects been ported to the NetFPGA-SUME Project?**
 
