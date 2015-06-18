@@ -24,23 +24,19 @@ is require to convert between the two.
 
 **Q1:  NetFPGA-SUME Acceptance Test fails, What should I do?**
 
-A: The acceptance test can fail due to various reasons (missing packages, wrong setup, board failure :( etc ). So the first step is to make sure that you are working on the same platform with the same tools as suggested in the [Getting Started Guide](Getting-Started-Guide). In that way, we can reproduce the issues, share  results and work towards solving them.
+A: The acceptance test can fail due to various reasons (missing packages, wrong setup, board failure :( etc ). So the first step is to make sure that you are working on the same platform with the same tools as suggested in the [Getting Started Guide](Getting-Started-Guide). In that way, we can reproduce the issues, share results and work towards solving them.
 
-So inorder for us to be helpful in solving issues. Could you please provide us with the following items.
+So in order for us to be helpful in solving issues. Could you please provide us with the following items.
 
-1. Could you please download and run [this script](murugan.sh) and please provide us with the resulting log (murugan.log). (Please not that it requires aptitude package.)
+1. Could you please download and run [this script](murugan.sh) and provide us with the resulting log (murugan.log). (Please note that it requires aptitude package.)
 
-2.  This command gives me details about your hardware on which the tools are running for me to compare the tests performance. 
+2.  The following command gives us details about your hardware on which the tools are running. It will be very useful if you can run the following on your command line and provide us with the log file (system.log). This command requires root privileges.  
 
     `user@your-machine: sudo -i` 
 
     `root@your-machine:~# for i in {1..39}; do dmidecode -t $i >> system.log; done`
-
-
-    It will also be very useful if you can run the following on your command line and provide me  
-    with the log (system.log). This command requires root privileges.
-
-3. Could you please provide me with the version of Vivado you are running.
+   
+3. Finally, could you please provide us with the version of Vivado you are running.
 
    `root@your-machine:~# vivado -version`
 
