@@ -14,7 +14,7 @@ Let's get started...
 
 ### Operating Systems
 
-In principle, any operating system that is supported by the Xilinx Vivado Design Suite should work for composing and synthesizing the IP in the code base. However, please note that the NetFPGA team develops strictly on Linux. While hardware composition and synthesis can be done on any platform which runs the Xilinx tools, software components of the NetFPGA-SUME platform have been and will continue to be developed initially for Linux. The Linux Operating System that NetFPGA team is using for development is Ubuntu 14.04 (x86_64), and releases are tested only on this operating system. Special care is needed for installing the driver on Linux Operating Systems. The [Reference Operating System](../Reference-Operating-System-Setup-Guide-(Vivado-2015)) page will provide you instructions about how to set up the development system.
+In principle, any operating system that is supported by the Xilinx Vivado Design Suite should work for composing and synthesizing the IP in the code base. However, please note that the NetFPGA team develops strictly on Linux. While hardware composition and synthesis can be done on any platform which runs the Xilinx tools, software components of the NetFPGA-SUME platform have been and will continue to be developed initially for Linux. The Linux Operating System that NetFPGA team is using for development is Ubuntu 14.04 (x86_64), and releases are tested only on this operating system. Special care is needed for installing the driver on Linux Operating Systems. The [Reference Operating System](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) page will provide you instructions about how to set up the development system.
 
 ### Xilinx Tools
 
