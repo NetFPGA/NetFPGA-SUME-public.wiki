@@ -14,7 +14,7 @@ Let's get started...
 
 ### Operating Systems
 
-In principle, any operating system that is supported by the Xilinx Vivado Design Suite should work for composing and synthesizing the IP in the code base. However, please note that the NetFPGA team develops strictly on Linux. While hardware composition and synthesis can be done on any platform which runs the Xilinx tools, software components of the NetFPGA-SUME platform have been and will continue to be developed initially for Linux. The Linux Operating System that NetFPGA team is using for development is Ubuntu 14.04 (x86_64), and releases are tested only on this operating system. Special care is needed for installing the driver on Linux Operating Systems. The [Reference Operating System](NetFPGA-SUME-Reference-Operating-System-Setup-Guide) page will provide you instructions about how to set up the development system.
+In principle, any operating system that is supported by the Xilinx Vivado Design Suite should work for composing and synthesizing the IP in the code base. However, please note that the NetFPGA team develops strictly on Linux. While hardware composition and synthesis can be done on any platform which runs the Xilinx tools, software components of the NetFPGA-SUME platform have been and will continue to be developed initially for Linux. The Linux Operating System that NetFPGA team is using for development is Ubuntu 14.04 (x86_64), and releases are tested only on this operating system. Special care is needed for installing the driver on Linux Operating Systems. The [Reference Operating System](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) page will provide you instructions about how to set up the development system.
 
 ### Xilinx Tools
 
@@ -38,7 +38,7 @@ You need a micro-USB cable to access the JTAG chain or serial port of the refere
 
 ## Section II: Register to the Beta Program
 
-Prior to accessing code, we need you to register [here](http://netfpga.org/2014/#SUME_reg_form). We do this to understand who is using NetFPGA-SUME, so please give as complete answers as you can. The better usage we can show, the more support we can motivate our sponsors to provide.
+Prior to accessing code, we need you to register [here](http://netfpga.org/site/#SUME_reg_form). We do this to understand who is using NetFPGA-SUME, so please give as complete answers as you can. The better usage we can show, the more support we can motivate our sponsors to provide.
 Feel free to explore the wiki, it is publicly readable.
 
 Continue on from here once you have registered.

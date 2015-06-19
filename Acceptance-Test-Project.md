@@ -1,35 +1,132 @@
-## Introduction
+# Introduction
 
-NetFPGA-SUME Acceptance Test is a collection of tests for each interfaces for NetFPGA-SUME board.
-The project is located under projects/acceptance_test folder.
+# 
 
-The acceptance test project is composed from tests that require no special hardware, and can 
-run "out of the box", and from several tests that require dedicated hardware or cables.
-At this time of writing, this dedicated hardware is not yet available from Digilent. Information
-about cables is provided below.
+This page describes how to set up the NetFPGA-SUME board and run the initial Acceptance Test. The Acceptance Test verifies that your board is working correctly. You should **run the Acceptance Test before attempting any development** with a new NetFPGA-SUME board. If the tests indicate a problem with your board, return it immediately to your distributor.
+
+The Acceptance Test is performed by the NetFPGA-SUME’s Virtex7 FPGA. The status of the tests is displayed using a python-based GUI. An Acceptance Test suite, containing the hw design along with supporting software, is provided in the NetFPGA-SUME github repository under the projects/acceptance_test/ subdirectory.
+
+By default, the Acceptance Test checks on board interfaces and the SFP+ interfaces. The Acceptance Test provides cover for all interfaces, however some interfaces require additional hardware for testing. We provide more information about this below. 
+
+**Note : Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) before running the test**
+
+# Running the Acceptance Test
+
+The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUME board is installed as PCIe expansion card in a host PC, allowing most major on-board systems to be verified. 
+
+* Clone the NetFPGA SUME development repository using the following command 
+
+`git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git`
+
+* Source the Xilinx Vivado tools 
+
+`source cd /{installation_directory}/Vivado/2014.4/settings64.sh`
+
+* Edit the `NetFPGA-SUME-live/tools/settings.sh` files to export paths based on your installation directory.
+
+* Source the updated settings.sh 
+
+`source NetFPGA-SUME-live/tools/settings.sh`
+
+* Go to the acceptance project folder
+
+`cd NetFPGA-SUME-live/projects/acceptance_test/`
+
+* Build the IP cores for the acceptance test by running the following command
+
+`make cores`
+
+* Then you can run the Test GUI by running 
+
+`make test`
+
+* The NetFPGA-SUME Acceptance test GUI will pop up. Choose the right serial interface as shown below
+![](choosing_serial_device.png)
+
+* Click the start button (as shown below) and the GUI will show all the tests available 
+![](press_start.png)
+
+* You can click the "Run Auto Test" button to start the the default test. If any of the bit files are missing, the test will automatically generate them.
+![](run_auto_test.png)  
+
+* Once the default tests are run, the status of the tests can be viewed under the Results section.
+![](default_test.png) 
+
+* Acceptance tests
+The acceptance tests have a set of default tests and some optional tests. 
+
+<pre>
+Acceptance Test
+    ├── Default Test
+    │   └── DDR3 A/B Tests
+    │   └── QDR A/B/C Tests
+    │   └── 10G Ethernet Loopback Test
+    │   └── CPLD and Flash Test
+    ├── Optional Test
+    │   └── PCI-E Loopback Test   
+    │   └── FMC GTX Loopback Test
+    │   └── QTH GTX Loopback Test
+    │   └── GPIO/IIC/UART General Test
+    │   └── SATA GTX Loopback Test
+</pre>
+
+* The default tests include testing the following projects:
+
+<pre>  
+    ├── Default Test
+    │   └── DDR3 A/B Tests
+    │   └── QDR A/B/C Tests
+    │   └── 10G Ethernet Loopback Test
+    │   └── CPLD and Flash Test
+</pre>
+
+For the `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The test configuration should be connected in a port to port loopback mode (0-1,2-3).
+  
+**Note: While running the memory tests (DDR's and QDR's), some test may fail at the first instant. Try running another time. **
+
+* Optional tests (covered by the Acceptance Test) require dedicated hardware and cables. Some of the hardware required can be easily acquired by users (e.g. SD card or crossed SATA cable), other adapters are currently not widely available, though we hope to make their design available online. Information about cables is provided in the next section.
+
+<pre>
+    ├── Optional Test
+    │   └── PCI-E Loopback Test   
+    │   └── FMC GTX Loopback Test
+    │   └── QTH GTX Loopback Test
+    │   └── GPIO/IIC/UART General Test
+    │   └── SATA GTX Loopback Test
+</pre>
+
+
+![](stand_alone_test_with_labels.png)
+
+The above figure shows the standalone acceptance test along with the loopback boards and other test interfaces. 
+## Test Details
+
+This section provides further details (like interface configuration details, board requirements etc) about the acceptance tests. The following section also illustrates how to run the tests in the non-gui mode (by directly calling the make files). 
 
 The tests included in the acceptance_test project are shown as follows:
-(Out of the box tests)
 * [DDR3 A/B Tests](#ddr3-ab-test)
 * [QDR A/B/C Tests](#qdr-abc-test)
-* [PCI-E Gen3 x8 In-box R/W Test (Host driver included)](#pci-e-gen3-x8-in-box-rw-test)
 * 10G Ethernet Loopback Test (SFP+ transceivers and fibers are required)
+
 (Additional tests)
-* SATA GTX Loopback Test (SATA III Cross-over Cable required)
-* FMC GTX Loopback Test (FMC Loopback Board required)
+* [PCI-E Loopback Test (PCI-E Loopback Board required)](#pcie-test)
+* [FMC GTX Loopback Test (FMC Loopback Board required)](#fmc-gt-wizard-test)
+* [QTH GTX Loopback Test (QTH Loopback Board required)](#qth-gt-wizard-test)
+* GPIO/IIC/UART General Test (FMC Looopback Board, Pmod Loopback Test Fixture required)
+* [SATA GTX Loopback Test (SATA III Cross-over Cable required)](#sata-test)
+
+*Note:* Following tests are not used in the GUI framework
+* [PCI-E Gen3 x8 In-box R/W Test (Host driver included)](#pci-e-gen3-x8-in-box-rw-test)
 * FMC Aurora Loopback Test (FMC Loopback Board required)
-* FMC iBert Test (FMC Loopback Board required)
-* IIC/UART/GPIO General Test (FMC Looopback Board, Pmod Loopback Test Fixture required)
-* PCI-E Loopback Test (PCI-E Loopback Board required)
+* [FMC iBert Test (FMC Loopback Board required)](#fmc-ibert-test)
 * QTH Aurora Loopback Test (QTH Loopback Board required)
-* QTH GTX Loopback Test (QTH Loopback Board required)
-* QTH iBert Test (QTH Loopback Board required)
+* [QTH iBert Test (QTH Loopback Board required)](#qth-ibert-test)
 
 In this documentation, instructions on how to compile, run and debug each test are provided. 
 The configuration of each interface are listed in each test section.
 This project can serve as a guidance on how to configure and test the interface.
 
-(Note: As the project is still under development, the contents of this page will be populated gradually)
+**Note: As the project is still under development, the contents of this page will be populated gradually**
 
 ## DDR3 A/B Test
 
@@ -145,6 +242,7 @@ Plug NetFPGA-SUME board into a PCI-E slot that is compatible with PCI-Express Ge
 
 QTH iBERT test utilizes Xilinx iBERT 7-series GTH cores that exercise all 8 GTH lanes on QTH connectors at 12.5Gbps with 156.25Mhz Reference Clock. QTH Loopback board is required to run this project.
 
+
 ### iBERT Core Configuration
 
 | Parameter Name | Value | Coment |
@@ -179,7 +277,9 @@ Plug-in QTH Loopback board, start vivado Design Suite and open project nf_sume_q
 
 ## QTH GT-Wizard Test
 
-QTH GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on QTH connectors at 12.5Gbps with 156.25Mhz Reference Clock. QTH Loopback board is required to run this project.
+QTH GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on QTH connectors at 12.5Gbps with 156.25Mhz Reference Clock. QTH Loopback board (shown below) is required to run this project.
+
+![](qth_loopback_board.jpg)
 
 ### GT Wizard Core Configuration
 
@@ -254,8 +354,9 @@ Plug-in FMC Loopback board, start vivado Design Suite and open project nf_sume_f
 
 ## FMC GT-Wizard Test
 
-FMC GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 10 GTH lanes on FMC connectors at 12.5Gbps with 156.25Mhz Reference Clock. FMC Loopback board is required to run this project.
+FMC GT-Wizard test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 10 GTH lanes on FMC connectors at 12.5Gbps with 156.25Mhz Reference Clock. FMC Loopback board (shown below) is required to run this project.
 
+![](fmc_loopback_board.jpg)
 ### GT Wizard Core Configuration
 
 | Parameter Name | Value | Coment |
@@ -294,7 +395,9 @@ Plug-in FMC Loopback board, start vivado Design Suite and open project nf_sume_f
 
 ## SATA Test
 
-SATA test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 2 GTH lanes on two SATA connectors at 6Gbps (SATA-III) with 150Mhz Reference Clock. SATA Crossover cable is required to run this project.
+SATA test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 2 GTH lanes on two SATA connectors at 6Gbps (SATA-III) with 150Mhz Reference Clock. SATA Crossover cable (shown below) is required to run this project.
+
+![](sata_loopback_cable.jpg)
 
 ### GT Wizard Core Configuration
 
@@ -333,8 +436,9 @@ The script will generate the hardware of the project under folder hw/project/nf_
 
 ## PCIE Test
 
-PCIE test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on PCIE connectors at 8Gbps (Gen-III) with 100Mhz Reference Clock. PCI-E Loopback board is required to run this project.
+PCIE test utilizes Xilinx 7 series FPGAs Transceiver Wizard that exercise all 8 GTH lanes on PCIE connectors at 8Gbps (Gen-III) with 100Mhz Reference Clock. PCI-E Loopback board (shown below) is required to run this project.
 
+![](pcie_loopback_board.jpg)
 ### GT Wizard Core Configuration
 
 | Parameter Name | Value | Coment |
@@ -367,3 +471,29 @@ Under Acceptance Test folder, run
 The script will generate the hardware of the project under folder hw/project/nf_sume_pcie_example. The synthesize and implementation procedure of both projects will start automatically. A compressed bitfile will be generated and copied to bitfiles folder after the compilation.
 
 ### Test
+
+## 10g loopback test
+
+The 10g loopback test uses Xilinx 10g ethernet subsystem core. More technical details regarding the configuration of the core will be added in due course. The loopback configuration for the test is shown below.
+
+![](10g_loopback_configuration.jpg)
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make 10g_loopback`
+
+### Test
+
+## GPIO/IIC/UART General Test
+
+The  GPIO/IIC/UART test the GPIO, IIC and UART peripherals. For the test we require GPIO loopback pins (shown below), micro SD card (not shown).  More technical details regarding the configuration of the design will be added in due course. 
+
+![](gpio.jpg)
+
+### Compile the project
+
+Under Acceptance Test folder, run
+
+`$ make gpio`
