@@ -9,11 +9,11 @@ projects/reference_nic
 ## IP Cores
 
   * NetFPGA-SUME Specific cores
-    * [nf_10g_interface]()
+    * [nf_10g_interface](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/10G-Ethernet-Interface)
     * [DMA](Dma Engine)
-    * [nic_output_port_lookup]()
-    * [output_queues]()
-    * [input_arbiter]()
+    * [nic_output_port_lookup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NIC-Output-Port-Lookup)
+    * [output_queues](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Output-Queues)
+    * [input_arbiter](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Input-Arbiter)
   * Xilinx AXI Peripheral
     * [axi_lite_ipif] ()
     * [pcie2axilite_bridge]()
