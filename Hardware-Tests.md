@@ -103,7 +103,7 @@ The following shows the tree structure of the test folder.
         └── setup
 </pre>
 
-2.<tt>connections</tt> is the connections folder, where connections file for the project can be placed.
+2. <tt>connections</tt> is the connections folder, where connections file for the project can be placed.
 A connection file specifies how the network interfaces are physically connected. The connection file is formatted with one connection per line, where the connection is specified by <tt>nfX:ethY</tt>, denoting that the interface <tt>nfX</tt> should be physically connected to <tt>ethY</tt>.<tt>nfX</tt> are the interfaces of NetFPGA and <tt>ethY</tt> are the interfaces of 10G NIC. 
 
 <pre>
@@ -128,22 +128,22 @@ nf3:
 
 **Note**: nf0 is the interface of NetFPGA-SUME card closest to the PCIe and nf3 is the farthest from the PCIe. Similarly, eth2 is the interface of 10G-NIC card closest to the PCIe and eth3 is the farthest. Please ensure that you change this according to your system configuration. 
 
-3.<tt>global</tt> is the folder which contains the <tt>setup</tt> script. The script is used to configure the IP address for the interfaces while running the hardware tests. The IP's are hard-coded in this file.
+3. <tt>global</tt> is the folder which contains the <tt>setup</tt> script. The script is used to configure the IP address for the interfaces while running the hardware tests. The IP's are hard-coded in this file.
 But the user has to remain concious that they will have to change the file if their interfaces are different(having a different <tt>X</tt> in <tt>ethX</tt>) or if they want to configure different IP address for the interfaces.
 
-4.All the tests for the project have a specific naming convention. Test directories should be named <tt>both_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run in both simulation and hardware,
+4. All the tests for the project have a specific naming convention. Test directories should be named <tt>both_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run in both simulation and hardware,
 <tt>hw_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run only on hardware and <tt>sim_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run only as simulation. Neither major or minor can have underscores in their name, nor can they be left blank. Inside each specific test folder, there is a <tt>run.py</tt>.
 
-5.<tt>run.py</tt> is the executable scripts which runs the test. The  <tt>run.py</tt> calls other functions in the <tt>NFTest</tt> library. It is important to know what arguments needs to be passed to the  <tt>run.py</tt> along with the tests, so that the system can perform the tests as simulation only, hardware only or both.
+5. <tt>run.py</tt> is the executable scripts which runs the test. The  <tt>run.py</tt> calls other functions in the <tt>NFTest</tt> library. It is important to know what arguments needs to be passed to the  <tt>run.py</tt> along with the tests, so that the system can perform the tests as simulation only, hardware only or both.
 
 Section 3- Running the tests
 =============================
 
-1.Make sure the ~/tools/settings.sh file is updated in your system. 
+1. Make sure the ~/tools/settings.sh file is updated in your system. 
 
-2.Check if the variables like <tt>SUME_FOLDER, NF_DESIGN_DIR </tt> are set in the right path. Try to do an <tt>echo $SUME_FOLDER </tt>, <tt> echo $NF_DESIGN_DIR </tt> refer to the place you want.
+2. Check if the variables like <tt>SUME_FOLDER, NF_DESIGN_DIR </tt> are set in the right path. Try to do an <tt>echo $SUME_FOLDER </tt>, <tt> echo $NF_DESIGN_DIR </tt> refer to the place you want.
 
-3.Running the test
+3. Running the test
 
 The top level file <tt>nf_test.py</tt> file can be found inside <tt>NetFPGA-SUME-live/tools/scripts</tt>.
 
@@ -178,13 +178,13 @@ rres1= nftest_regread_expect(SWITCH_OP_LUT_NUM_HITS_REG(), 0x0)
 rres2= nftest_regread_expect(SWITCH_OP_LUT_NUM_MISSES_REG(), 0xa)
 </pre>
 
-2.In the current implementation if the Hardware Test fails, we can track down if the errors were due to: 
+2. In the current implementation if the Hardware Test fails, we can track down if the errors were due to: 
   - packet loss and barriers related errors
   - reg read errors
 
 Section 4- POINTS TO REMEMBER 
 =============================
-1.Set the design environment variables in ~/tools/settings.sh file. By default variables assume that the NetFPGA package is installed in root.
+1. Set the design environment variables in ~/tools/settings.sh file. By default variables assume that the NetFPGA package is installed in root.
 Following are the default contents of the settings.sh
 <pre>
 export SUME_FOLDER=${HOME}/NetFPGA-SUME-dev
@@ -199,11 +199,11 @@ export NF_WORK_DIR=/tmp/${USER}
 export PYTHONPATH=.:${SUME_FOLDER}/tools/scripts/:${NF_DESIGN_DIR}/lib/Python:${SUME_FOLDER}/tools/scripts/NFTest
 </pre>
 
-2.Ensure the bitfile is loaded properly.
+2. Ensure the bitfile is loaded properly.
 
-3.Modify the <tt>conn</tt> file based on your system interfaces.
+3. Modify the <tt>conn</tt> file based on your system interfaces.
 
-4.Modify <tt>setup</tt> file is available to configure the right IP for your interfaces. Following are the default IP address and the interface names. In my work station there are two RJ-45 interfaces (eth0 and eth1), followed by the interfaces for 10G NICs (eth2 and eth3) that is the reason for the following interface names.
+4. Modify <tt>setup</tt> file is available to configure the right IP for your interfaces. Following are the default IP address and the interface names. In my work station there are two RJ-45 interfaces (eth0 and eth1), followed by the interfaces for 10G NICs (eth2 and eth3) that is the reason for the following interface names.
 If you have different interface names, instead of changing the interface names for all projects, you can edit the interface names in /etc/udev/rules.d/70-persistent-net.rules. Please refer to Ubuntu documentation for more details.
 
 <pre>
@@ -215,15 +215,15 @@ If you have different interface names, instead of changing the interface names f
 "nf3","192.168.203.1"
 </pre>
 
-5.Make sure you do a <tt>make hwtestlib</tt> on the <tt>NetFPGA-SUME-live/</tt> so that the shared library (<tt>nf_lib.so</tt>) is created. This important for running Hardware tests.
+5. Make sure you do a <tt>make hwtestlib</tt> on the <tt>NetFPGA-SUME-live/</tt> so that the shared library (<tt>nf_lib.so</tt>) is created. This important for running Hardware tests.
 
-6.Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the reference_nic project (inside <tt>reference_nic/sw/host/driver</tt>). Do a <tt>make</tt> and you should be able to see the <tt>nf.ko</tt>. Insert the driver by running the following command
+6. Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the reference_nic project (inside <tt>reference_nic/sw/host/driver</tt>). Do a <tt>make</tt> and you should be able to see the <tt>nf.ko</tt>. Insert the driver by running the following command
 
 <pre>
 cd ~/NEtFPGA-SUME-live/projects/reference_nic/sw/host/driver
 insmod nf.ko
 </pre> 
 
-7.Check if your hardware connections are intact.
+7. Check if your hardware connections are intact.
 
-8.Check if the setup and the run.py files are in the proper modes (executables). If not when you run the Hardware tests, it will give you a "permission denied" error and the "interface not UP" errors. 
+8. Check if the setup and the run.py files are in the proper modes (executables). If not when you run the Hardware tests, it will give you a "permission denied" error and the "interface not UP" errors. 
