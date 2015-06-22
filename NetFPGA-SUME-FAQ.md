@@ -26,7 +26,17 @@ is require to convert between the two.
 
 A: The acceptance test can fail due to various reasons (missing packages, wrong setup, board failure :( etc ). So the first step is to make sure that you are working on the same platform with the same tools as suggested in the [Getting Started Guide](Getting-Started-Guide). In that way, we can reproduce the issues, share results and work towards solving them.
 
-So in order for us to be helpful in solving issues. Could you please provide us with the following items:
+First check if the board is working fine. Run the following commands and see if the board is successfully programmed.
+
+`$ djtgcfg init -d NetSUME`
+
+`$ dsumecfg reconfig -d NetSUME -s 0`
+
+You shouldn't get any errors. 
+
+**If you get any errors (like `ERROR: FPGA is NOT configured`) then it is possible that it is a board failure. Try to run the above command multiple times (3 or 4 times) and see if it succeeds. If it doesn't succeed then you should contact your local distributor regarding your board issue and start a RMA process.** 
+
+If it is not a board issue, then we can see if its due to some missing packages or different installation procedure. So in order for us to be helpful in solving issues. Could you please provide us with the following items:
 
 1. Could you please download and run [this script](murugan.sh) and provide us with the resulting log (murugan.log). (Please note that it requires aptitude package.)
 
@@ -40,7 +50,7 @@ So in order for us to be helpful in solving issues. Could you please provide us 
 
    `root@your-machine:~# vivado -version`
 
-**Note : I have a working machine. All my machine logs can be found [here](cam_log.tar.gz). 
+**Note : I have a working machine. All my machine logs can be found [here](cam_log.tar.gz).**
  
 **Q2:  Have all previous NetFPGA-10G projects been ported to the NetFPGA-SUME Project?**
 
