@@ -8,11 +8,11 @@ The Acceptance Test is performed by the NetFPGA-SUME’s Virtex7 FPGA. The statu
 
 By default, the Acceptance Test checks on board interfaces and the SFP+ interfaces. The Acceptance Test provides cover for all interfaces, however some interfaces require additional hardware for testing. We provide more information about this below. 
 
-**Note : Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) before running the test**
+**Note : Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) before running the test, and make sure to have root privileges.**
 
 # Running the Acceptance Test
 
-The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUME board is installed as PCIe expansion card in a host PC, allowing most major on-board systems to be verified. 
+The NetFPGA Production Test is run in _Server Mode_, wherein the NetFPGA-SUME board is installed as PCIe expansion card in a host PC, allowing most major on-board systems to be verified. 
 
 * Clone the NetFPGA SUME development repository using the following command 
 
@@ -20,7 +20,7 @@ The NetFPGA-10G Production Test is run in _Server Mode_, wherein the NetFPGA-SUM
 
 * Source the Xilinx Vivado tools 
 
-`source cd /{installation_directory}/Vivado/2014.4/settings64.sh`
+`source /{installation_directory}/Vivado/2014.4/settings64.sh`
 
 * Edit the `NetFPGA-SUME-live/tools/settings.sh` files to export paths based on your installation directory.
 
