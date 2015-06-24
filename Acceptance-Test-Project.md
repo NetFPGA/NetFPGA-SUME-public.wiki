@@ -49,11 +49,11 @@ The NetFPGA Production Test is run in _Server Mode_, wherein the NetFPGA-SUME bo
 * You can click the "Run Auto Test" button to start the the default test. If any of the bit files are missing, the test will automatically generate them.
 ![](run_auto_test.png)  
 
-* Once the default tests are run, the status of the tests can be viewed under the Results section.
+* Once the default tests are executed, the status of the tests can be viewed under the Results section.
 ![](default_test.png) 
 
 * Acceptance tests
-The acceptance tests have a set of default tests and some optional tests. 
+The acceptance test is composed of a set of default tests and several optional tests. 
 
 <pre>
 Acceptance Test
@@ -62,15 +62,15 @@ Acceptance Test
     │   └── QDR A/B/C Tests
     │   └── 10G Ethernet Loopback Test
     │   └── CPLD and Flash Test
-    ├── Optional Test
+    ├── Optional Tests
     │   └── PCI-E Loopback Test   
-    │   └── FMC GTX Loopback Test
-    │   └── QTH GTX Loopback Test
+    │   └── FMC Loopback Test
+    │   └── QTH Loopback Test
     │   └── GPIO/IIC/UART General Test
-    │   └── SATA GTX Loopback Test
+    │   └── SATA Loopback Test
 </pre>
 
-* The default tests include testing the following projects:
+* The default tests include the following projects:
 
 <pre>  
     ├── Default Test
@@ -80,25 +80,26 @@ Acceptance Test
     │   └── CPLD and Flash Test
 </pre>
 
-For the `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The test configuration should be connected in a port to port loopback mode (0-1,2-3).
+The `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The test requires an external loopback connection, where port 0 is connected to port 1, and port 2 is connected to port 3.
   
-**Note: While running the memory tests (DDR's and QDR's), some test may fail at the first instant. Try running another time. **
+**Note: While running the memory tests (DDR's and QDR's), a test may occasionally fail. Try running the test a second time. **
 
-* Optional tests (covered by the Acceptance Test) require dedicated hardware and cables. Some of the hardware required can be easily acquired by users (e.g. SD card or crossed SATA cable), other adapters are currently not widely available, though we hope to make their design available online. Information about cables is provided in the next section.
+* Optional tests (covered by the Acceptance Test) require dedicated hardware and cables. Some of the hardware required can be easily acquired by users (e.g. a SD card or a crossed SATA cable), other adapters are currently not widely available, though we hope to make their design available online. Information about the cables is provided in the next section.
 
 <pre>
     ├── Optional Test
     │   └── PCI-E Loopback Test   
-    │   └── FMC GTX Loopback Test
-    │   └── QTH GTX Loopback Test
+    │   └── FMC Loopback Test
+    │   └── QTH Loopback Test
     │   └── GPIO/IIC/UART General Test
-    │   └── SATA GTX Loopback Test
+    │   └── SATA Loopback Test
 </pre>
 
 
 ![](stand_alone_test_with_labels.png)
 
-The above figure shows the standalone acceptance test along with the loopback boards and other test interfaces. 
+The above figure shows the standalone acceptance test along with the loopback boards and other test interfaces connected.
+ 
 ## Test Details
 
 This section provides further details (like interface configuration details, board requirements etc) about the acceptance tests. The following section also illustrates how to run the tests in the non-gui mode (by directly calling the make files). 
@@ -110,12 +111,12 @@ The tests included in the acceptance_test project are shown as follows:
 
 (Additional tests)
 * [PCI-E Loopback Test (PCI-E Loopback Board required)](#pcie-test)
-* [FMC GTX Loopback Test (FMC Loopback Board required)](#fmc-gt-wizard-test)
-* [QTH GTX Loopback Test (QTH Loopback Board required)](#qth-gt-wizard-test)
+* [FMC Loopback Test (FMC Loopback Board required)](#fmc-gt-wizard-test)
+* [QTH Loopback Test (QTH Loopback Board required)](#qth-gt-wizard-test)
 * GPIO/IIC/UART General Test (FMC Looopback Board, Pmod Loopback Test Fixture required)
-* [SATA GTX Loopback Test (SATA III Cross-over Cable required)](#sata-test)
+* [SATA Loopback Test (SATA III Cross-over Cable required)](#sata-test)
 
-*Note:* Following tests are not used in the GUI framework
+*Note:*  The following tests are not used in the GUI framework
 * [PCI-E Gen3 x8 In-box R/W Test (Host driver included)](#pci-e-gen3-x8-in-box-rw-test)
 * FMC Aurora Loopback Test (FMC Loopback Board required)
 * [FMC iBert Test (FMC Loopback Board required)](#fmc-ibert-test)
@@ -125,8 +126,6 @@ The tests included in the acceptance_test project are shown as follows:
 In this documentation, instructions on how to compile, run and debug each test are provided. 
 The configuration of each interface are listed in each test section.
 This project can serve as a guidance on how to configure and test the interface.
-
-**Note: As the project is still under development, the contents of this page will be populated gradually**
 
 ## DDR3 A/B Test
 
@@ -159,7 +158,7 @@ Under Acceptance Test folder, run
     
 `$ make ddr3B`
 
-The script will generate the hardware of the project under folder hw/project/nf_sume_ddr3A_example and hw/project/nf_sume_ddr3B_example respectively. The synthesize and implementation procedure of both projects will start automatically. After generating the bitfiles, the hardware profile will be exported to sw/nf_sume_ddr3A, and a SDK project will be created there for microblaze software compilation. The generated elf file will be linked back to the hardware project and a compressed bitfile will be generated and copied to bitfiles folder.
+The script will generate the hardware of the project under folder hw/project/nf_sume_ddr3A_example and hw/project/nf_sume_ddr3B_example respectively. The synthesis and implementation procedure of both projects will start automatically. After generating the bitfiles, the hardware profile will be exported to sw/nf_sume_ddr3A, and a SDK project will be created there for microblaze software compilation. The generated elf file will be linked back to the hardware project and a compressed bitfile will be generated and copied to bitfiles folder.
 
 ### Test and Debug
 
