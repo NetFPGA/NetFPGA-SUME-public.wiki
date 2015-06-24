@@ -1,6 +1,6 @@
 # Simulating NetFPGA SUME designs
 
-The NetFPGA-SUME base package provides limited support for functional subsystem simulations. They are subsystem simulations because, for the sake of performance, the PCI Express and 10G physical layer interfaces are replaced with simulation-only pcore modules that stimulate AXI4-Stream slave ports, record data received from AXI4-Stream master ports, and provide a simple way of performing register reads and writes via an AXI4-Lite master.
+The NetFPGA-SUME base package provides limited support for functional subsystem simulations. They are subsystem simulations because, for the sake of performance, the PCI Express and 10G physical layer interfaces are replaced with simulation-only core modules that stimulate AXI4-Stream slave ports, record data received from AXI4-Stream master ports, and provide a simple way of performing register reads and writes via an AXI4-Lite master.
 
 
 ## AXI4-Stream simulation workflow
@@ -80,7 +80,7 @@ Register operations  <br />
 
 Utilities  <br />
 
-* nftest_barrier - synchronization tool. waits for expected packets to arrive or times out
+* nftest_barrier - synchronization tool, waits for expected packets to arrive or times out
 * isHW - returns true if test is being run as a hardware test, used to enable a test to have hardware only checks which cannot be done in sim while maintaining support for both hardware and sim <br />
 
 PacketLib - generates packets  <br />
@@ -93,7 +93,7 @@ PacketLib - generates packets  <br />
 * make_ARP_request_pkt ( src_MAC, dst_MAC, EtherType)
 * generate_load (length)  <br />
 
-The libraries are located in ~/NetFPGA-SUME-live/lib/python/NFTest/.
+The libraries are located in ~/NetFPGA-SUME-live/tool/scripts/NFTest/NFTest.
 
 ### Writing run.py
 
@@ -120,7 +120,7 @@ An appropriate sequence of packets should each be written out to a suitably name
 
     def axis_dump( packets, f, bus_width, period, tuser_width = 128 ):  
 
-where packets is a list of scapy packets, f is an open, writable file handle, bus_width is the width (in bits) of the design's internal data path (32 and 256 for 1G and 10G interfaces respectively), and period is the period (in seconds) of the datapath clock. The clock period is used to determine how long each packet takes to clock through, and thereby what the inter-frame gap should be. tuser_width should be omitted (left at its default of 128 bits), unless your design uses a different width for TUSER.
+where packets is a list of scapy packets, f is an open, writeable file handle, bus_width is the width (in bits) of the design's internal data path (32 and 256 for 1G and 10G interfaces respectively), and period is the period (in seconds) of the datapath clock. The clock period is used to determine how long each packet takes to clock through, and thereby what the inter-frame gap should be. tuser_width should be omitted (left at its default of 128 bits), unless your design uses a different width for TUSER.
 
 NB: There is currently no way to inject bubbles within a packet (i.e. cycles where TVALID == 0), although this could be hacked by passing a StringIO buffer to axis_dump(), and manually inserting bubbles (* _n_) before writing the text out.
 
@@ -142,19 +142,23 @@ NB: Packet arrival time, any bubbles within a packet (_i.e._ cycles where TVALID
 git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
 </pre>
 
-2. Do a make inside <tt>~/NetfPGA-SUME-live/</tt> directory.
+2. Do a make inside <tt>~/NetfPGA-SUME-live/</tt> directory and then run the "make reg" command inside the <tt>~/NetFPGA-SUME-live/projects/reference_nic/hw</tt> directory.
 <pre>
 # cd $SUME_FOLDER 
 # make 
 </pre>
+<pre>
+# cd projects/reference_nic/hw
+# make reg
+</pre>
 
-3. Tests are run using the nf_test.py command, inside the <tt>~/NetfPGA-SUME-live/tools/bin</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
+3. Tests are run using the nf_test.py command, inside the <tt>~/NetfPGA-SUME-live/tools/scripts</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
 <pre>
 --major &lt;string&gt;
 --minor &lt;string&gt;
 </pre>
 For instance: <br />
-<tt>cd ~/NetFPGA-SUME-live/tools/bin</tt><br />
+<tt>cd ~/NetFPGA-SUME-live/tools/scripts</tt><br />
 <tt>./nf_test.py sim --major loopback --minor minsize</tt> <br />
 For a complete list of arguments, call <tt>./nf_test.py --help</tt></div>
 
@@ -167,7 +171,7 @@ For a complete list of arguments, call <tt>./nf_test.py --help</tt></div>
 
 ## AXI4-Lite stimuli in simulations
 
-The pcore nf10_axi_sim_transactor is provided for performing simple register reads and writes via the AXI interconnect. It is written to be ignored during synthesis, and is therefore safe to include in all designs permanently.
+The core axi_sim_transactor is provided for performing simple register reads and writes via the AXI interconnect. It is written to be ignored during synthesis, and is therefore safe to include in all designs permanently.
 
 ### Writing stimuli
 
