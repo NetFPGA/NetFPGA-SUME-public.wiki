@@ -106,7 +106,7 @@ The implementation page also includes instructions on running the test in non-gu
 
 #Frequently Asked Questions
 
-*Question:* I am trying to run the acceptance test, but it fails, I get a log with an error of the form:
+**Question**: I am trying to run the acceptance test, but it fails, I get a log with an error of the form:
 <pre>
 2015-06-24 18:21:49,264 - NfSumeTest - __init__ [47755026647680] - INFO - Start GUI...
 2015-06-24 18:21:49,325 - NfSumeTest - RefreshSerial [47755026647680] - INFO - refresh Serial Ports
@@ -129,6 +129,27 @@ Traceback (most recent call last):
 OSError: [Errno 2] No such file or directory
 </pre>
 
-*Answer*: The Vivado tool change is not sourced, or you do not have root privileges. Source the Xilinx Vivado tools:
+**Answer**: The Vivado tool change is not sourced, or you do not have root privileges. Source the Xilinx Vivado tools:
 `source /{installation_directory}/Vivado/2014.4/settings64.sh`
+
+**Question**: The DRAM / QDR test has failed, what should I do?
+
+**Answer**: Try running the test again. The failure is typically caused by a failure of the calibration init process, which is part of the Xilinx memory interface generated (MIG) core. If the problem persists - contact the manufacturer.
+
+**Question**: My board consistently fails the acceptance test, what should I do?
+
+**Answer**: You should report the issue back to Digilent, at [support@digilentinc.com](mailto:support@digilentinc.com), and ask for a board replacement.
+
+**Qusetion**: The GUI fails to open / I receive errors regarding the python script / I receive errors regarding Widgets 
+
+**Answer**: Please check that you have installed all the required packages, as instructed on the [Setup Guide](Reference-Operating-System-Setup-Guide). Alternatively, you can run the test in non-GUI mode - Instructions are provided on the [Acceptance Test Project Implementation](Acceptance-Test-Project-Implementation) page.
+
+**Question**: How can I get the loopback cards required to run some of the tests?
+
+**Answers**: Unfortunately, these boards were manufactured by Digilent only for the production of the board and are currently not available for sale. You can contact Digilent directly for further details.
+Note that for some of the tests only simple accessories are required in order to run the test:
+*SD Card* - Any MicroSD card will do
+*SATA* - You will need a cross over SATA cable
+*GPIO* - You will need a few jumpers
+*PCIe* - Several PCIe loopback boards are available from various vendors, we have no special recommendation
  
