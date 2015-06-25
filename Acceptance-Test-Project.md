@@ -148,8 +148,8 @@ OSError: [Errno 2] No such file or directory
 
 **Answers**: Unfortunately, these boards were manufactured by Digilent only for the production of the board and are currently not available for sale. You can contact Digilent directly for further details.
 Note that for some of the tests only simple accessories are required in order to run the test:
-*SD Card* - Any MicroSD card will do
-*SATA* - You will need a cross over SATA cable
-*GPIO* - You will need a few jumpers
-*PCIe* - Several PCIe loopback boards are available from various vendors, we have no special recommendation
+* SD Card - Any MicroSD card will do
+* SATA - You will need a cross over SATA cable
+* GPIO - You will need a few jumpers
+* PCIe - Several PCIe loopback boards are available from various vendors, we have no special recommendation
  
