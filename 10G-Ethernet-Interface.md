@@ -81,7 +81,7 @@ C_BASEADDR: Base address value of the core.
 The 10G Interface block receives incoming serial data from the SFP ports and converts it to a 256-bit AXI Stream interface toward the NetFPGA data path.
 
 The block is based on the Xilinx' AXI 10G Ethernet subsystem IP. This IP includes the PMA, PCS and MAC of the 10G interface, and operates on 156.25MHz clock. 
-The IP used in this module does not include shred logic.
+The IP used in this module **does not** include shared logic.
 
 Data going out from the Xilinx's 10G subsystem, enters a 64-b data FIFO, and from there enters a submodule which adds metadata to every packet. The metadata is written into the TUSER field and includes the source and (default) destination port of a packet. Once the metadata is added, the 64b-wide AXI steam bus, is converter to 256b, matching the NetFPGA internal datapath, and the information is forwarded toward the input arbiter.
 
