@@ -101,4 +101,34 @@ The `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The 
 The above figure shows the standalone acceptance test along with the loopback boards and other test interfaces connected.
 
 # Acceptance Test - Implementation Details
-Implementation details of the acceptance test are provided in [a dedicated page](Acceptance-Test-Project-Implementation)
+Implementation details of the acceptance test are provided in [a dedicated page](Acceptance-Test-Project-Implementation).
+The implementation page also includes instructions on running the test in non-gui mode.
+
+#Frequently Asked Questions
+
+*Question:* I am trying to run the acceptance test, but it fails, I get a log with an error of the form:
+<pre>
+2015-06-24 18:21:49,264 - NfSumeTest - __init__ [47755026647680] - INFO - Start GUI...
+2015-06-24 18:21:49,325 - NfSumeTest - RefreshSerial [47755026647680] - INFO - refresh Serial Ports
+2015-06-24 18:22:00,399 - NfSumeTest - RefreshSerial [47755026647680] - INFO - refresh Serial Ports
+Create Progress
+---------------------------------------------
+[ddr3B]: Running Auto Test
+---------------------------------------------
+Exception in thread Thread-1:
+Traceback (most recent call last):
+  File "/usr/lib/python2.7/threading.py", line 810, in __bootstrap_inner
+    self.run()
+  File "sw/host/script/NfSumeTest.py", line 907, in run
+  File "sw/host/script/NfSumeTest.py", line 436, in TestInterface
+  File "sw/host/script/NfSumeTest.py", line 562, in ProgramFpga
+  File "/usr/lib/python2.7/subprocess.py", line 710, in __init__
+    errread, errwrite)
+  File "/usr/lib/python2.7/subprocess.py", line 1327, in _execute_child
+    raise child_exception
+OSError: [Errno 2] No such file or directory
+</pre>
+
+*Answer*: The Vivado tool change is not sourced, or you do not have root privileges. Source the Xilinx Vivado tools:
+`source /{installation_directory}/Vivado/2014.4/settings64.sh`
+ 
