@@ -71,9 +71,9 @@ C_HIGHADDR: High address value of the core.
 
 0x8 : FLIP - Returns the negative value of a written register
 
-0xC : COUNTERIN - Total number of incoming packets
+0xC : PKTIN - Total number of incoming packets
 
-0x10: COUNTEROUT - Total number of outgoing packets
+0x10: PKTOUT - Total number of outgoing packets
 
 0x14: DEBUG - Debug register, returns the written value plus a preconfigured value
 
