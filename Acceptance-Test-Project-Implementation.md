@@ -1,7 +1,10 @@
- 
-## Test Details
+# Introduction
+This page provides implementation specific details of the acceptance test.
+For general information about the test and running instructions, visit [Acceptance Test Project page](Acceptance-Test-Project).
 
-This section provides further details (like interface configuration details, board requirements etc) about the acceptance tests. The following section also illustrates how to run the tests in the non-gui mode (by directly calling the make files). 
+## Implementation Details
+
+This section provides implementation details (like interface configuration details, board requirements etc) about the acceptance tests. The following section also illustrates how to run the tests in the non-gui mode (by directly calling the make files). 
 
 The tests included in the acceptance_test project are shown as follows:
 * [DDR3 A/B Tests](#ddr3-ab-test)
