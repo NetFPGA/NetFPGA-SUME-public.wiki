@@ -99,3 +99,6 @@ The `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The 
 ![](stand_alone_test_with_labels.png)
 
 The above figure shows the standalone acceptance test along with the loopback boards and other test interfaces connected.
+
+# Acceptance Test - Implementation Details
+Implementation details of the acceptance test are provided in [a dedicated page](Acceptance-Test-Project-Implementation)
