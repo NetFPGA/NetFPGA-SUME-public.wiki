@@ -144,9 +144,9 @@ OSError: [Errno 2] No such file or directory
 
 **Answer**: Please check that you have installed all the required packages, as instructed on the [Setup Guide](Reference-Operating-System-Setup-Guide). Alternatively, you can run the test in non-GUI mode.
 
-`cd NetFPGA-SUME-live/projects/acceptance_test/sw/host/scripts
+`cd NetFPGA-SUME-live/projects/acceptance_test/sw/host/scripts`
 
-python ./NfSumeTest -nogui`
+`python ./NfSumeTest -nogui`
 
 Additional instructions on running the test without GUI or python are provided on the [Acceptance Test Project Implementation](Acceptance-Test-Project-Implementation) page.
 
