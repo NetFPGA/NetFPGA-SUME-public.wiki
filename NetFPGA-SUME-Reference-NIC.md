@@ -10,7 +10,7 @@ projects/reference_nic
 
   * NetFPGA-SUME Specific cores
     * [nf_10g_interface](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/10G-Ethernet-Interface)
-    * [DMA](Dma Engine)
+    * [DMA](RIFFA-DMA-Engine)
     * [nic_output_port_lookup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NIC-Output-Port-Lookup)
     * [output_queues](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Output-Queues)
     * [input_arbiter](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Input-Arbiter)
