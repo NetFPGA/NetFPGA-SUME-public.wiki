@@ -142,10 +142,14 @@ NB: Packet arrival time, any bubbles within a packet (_i.e._ cycles where TVALID
 git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
 </pre>
 
-2. Do a make inside <tt>~/NetfPGA-SUME-live/</tt> directory and then run the "make reg" command inside the <tt>~/NetFPGA-SUME-live/projects/reference_nic/hw</tt> directory.
+2. Do a make inside <tt>~/NetfPGA-SUME-live/</tt> directory. Then run the "make" command inside the <tt>~/NetFPGA-SUME-live/tools/lib</tt> directory and "make reg" inside the <tt>~/NetFPGA-SUME-live/projects/reference_nic/hw</tt> directory.
 <pre>
 # cd $SUME_FOLDER 
 # make 
+</pre>
+<pre>
+# cd tools/lib
+# make
 </pre>
 <pre>
 # cd projects/reference_nic/hw
