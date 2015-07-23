@@ -6,7 +6,6 @@ Section 1 - System Requirements
 **Hardware requirements**
 
 * You should have a fully functional NetFPGA-SUME machine. Please refer to the [Getting started guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Getting-Started-Guide) and [acceptance test project] (https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Acceptance-Test-Project) for more help. 
-* Please enable the NetFPGA board for [programming through PCIe](), this will save a lot of time and makes things easy while running Hardware tests for different reference projects.
 
 The following are the components required for doing the Hardware tests:
 
@@ -31,6 +30,7 @@ The current Hardware testing infrastructure is Python based.
 git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
 </pre>
 **Note**: Update your settings with the ~/tools/settings.sh file provided in your clone.
+You will also need to disable the following: ([Avahi daemon](https://ubuntuusertips.wordpress.com/2012/09/13/get-rid-of-avahi-service/) and [ipv6](http://www.binarytides.com/disable-ipv6-ubuntu/)) to stop the interference of traffic from the above application with the test traffic generated through scapy. 
 
 2. Do a make cores.
 <pre>
@@ -38,64 +38,63 @@ git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
 [root@nf-test109 NetFPGA-SUME-live]# make 
 </pre>
 
-3. Do a Make on the HW Test library that creates a shared library which is used by the python infrastructure to access the registers.
+3. Do a Make on the python Test library that creates an executable which is used by the python infrastructure to access the registers.
 <pre>
-[root@nf-test109 NetFPGA-10G-live]# make hwtestlib
+[root@nf-test109 NetFPGA-SUME-live]# make pylib
 </pre>
-You can remove the files by doing <tt>make hwtestlibclean</tt> 
+You can remove the files by doing <tt>make pylibclean</tt> 
 
-4. Build the driver for the NetFPGA SUME board.
+4. Do a <tt>make</tt> on the project folder.You can do a <tt>make reg</tt> on the project if it has register infrastructure.
+<pre>
+[root@nf-test109 driver]# cd $NF_DESIGN_DIR 
+[root@nf-test109 reference_nic]# cd hw
+[root@nf-test109 hw]# make reg
+</pre>
+This will create the necessary python reg_defines file that will be used for the test infrastructure to access registers. You can remove the files by doing <tt>make regsclean</tt> (TBD).
+If you want the run the Hardware tests with the pre-existing bitfile provided in the base repo.
+When you do `make reg` the xparameters.h file will give a register map of the design (contains the base address and the offset).
+This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offset for each register). 
+This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the Hardware tests can reference the register by name instead of hard-coding address values.
+
+5. Program the FPGA with the right bitfile using XMD (Xilinx tool).
+<pre>
+[root@nf-test109 reference_nic]# cd bitfiles
+[root@nf-test109 bitfiles]# xmd
+</pre>
+On the xmd console, use `fpga -f reference_nic.bit` to program the FPGA with the bitfile.
+Reboot the machine. 
+
+6. Check if the bit file is loaded using the following command. 
+<pre>
+[root@nf-test109 scripts]# lspci –vxx | grep Xilinx
+</pre>
+If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as mentioned earlier.
+
+7. Build the driver for the NetFPGA SUME board.
 <pre>
 [root@nf-test109 ~]# cd $SUME_FOLDER
 [root@nf-test109 NetFPGA-SUME-live]# cd projects/reference_nic/sw/host/driver/
-[root@nf-test109 driver]# make
+[root@nf-test109 driver]# make all
+[root@nf-test109 driver]# make install
+[root@nf-test109 driver]# insmod sume.ko
 </pre>
 
-5. Do a <tt>make</tt> on the project of your interest.You can do a <tt>make regs</tt> after the <tt>make</tt> on the project if it has register infrastructure.
-<pre>
-[root@nf-test109 driver]# cd $NF_DESIGN_DIR 
-[root@nf-test109 reference_switch_lite]# make
-[root@nf-test109 reference_switch_lite]# cd hw
-[root@nf-test109 hw]# make regs
-</pre>
-You can remove the files by doing <tt>make regsclean</tt>.
-If you want the run the Hardware tests with the pre-existing bitfile provided in the base repo.
-<pre>
-[root@nf-test109 driver]# cd $NF_DESIGN_DIR 
-[root@nf-test109 reference_switch_lite]# make regs
-</pre>
-When you do make regs the xparameters.h file will give a register map of the design (contains the base address and the offset).
-This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offfset for each register). This reg_defines.h is used by the register monitoring sowtware system. 
-This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the Hardware tests can reference the register by name instead of hard-coding address values.
-
-6. Check if the bit file is loaded
-<pre>
-[root@nf-test109 scripts]# lspci –d *:4244 –vxx
-</pre>
-If you don't see the device, you need to reprogram the FPGA.
-
-7. If the driver is not already loaded. Then you need to follow the following steps
-<pre>
-[root@nf-test109 scripts]# cd $NF_DESIGN_DIR
-[root@nf-test109 reference_nic]# cd sw/host/driver
-[root@nf-test109 driver]# make
-</pre> 
-
-8. Run <tt>dmesg</tt> to confirm if the driver is properly loaded. If properly loaded, you should see nf10 device ready. 
+Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces. 
+ 
  
 Section 2 - Test directory file structure
 ==========================================
 
 1. All the tests for the project should be inside the specific project folder. For example all the tests inside the reference_switch_lite project can be seen by going inside the test folder.
 
-<pre> cd NetFPGA-SUME-live/projects/reference_switch_lite/test </pre>
+<pre> cd NetFPGA-SUME-live/projects/reference_nic/test </pre>
 
 The following shows the tree structure of the test folder.
 <pre>
  test
-    ├── both_learning_sw
+    ├── both_loopback_minsize
     │   └── run.py
-    ├── both_simple_broadcast
+    ├── both_loopback_maxsize
     │   └── run.py
     ├── connections
     │   └── conn
@@ -126,7 +125,7 @@ nf3:
 
 ![](hw_crossover.jpg)
 
-**Note**: nf0 is the interface of NetFPGA-SUME card closest to the PCIe and nf3 is the farthest from the PCIe. Similarly, eth2 is the interface of 10G-NIC card closest to the PCIe and eth3 is the farthest. Please ensure that you change this according to your system configuration. 
+**Note**: `nf3` is the interface of NetFPGA-SUME card closest to the PCIe and `nf0` is the farthest from the PCIe. `eth2` is the interface of 10G-NIC card closest to the PCIe and `eth3` is the farthest. Please ensure that you change this according to your system configuration. 
 
 3. <tt>global</tt> is the folder which contains the <tt>setup</tt> script. The script is used to configure the IP address for the interfaces while running the hardware tests. The IP's are hard-coded in this file.
 But the user has to remain concious that they will have to change the file if their interfaces are different(having a different <tt>X</tt> in <tt>ethX</tt>) or if they want to configure different IP address for the interfaces.
@@ -152,30 +151,16 @@ Tests are run using the <tt>nf_test.py</tt> command followed by the arguments in
 * -- major &lt;string&gt;
 * -- minor &lt;string&gt;
 
-For instance : <tt>./nf_test.py hw --major loopback --minor maxsize</tt> .
+For instance : <tt>./nf_test.py hw --major loopback --minor minsize</tt> .
 For a complete list of arguments type <tt>nf_test.py --help</tt>
 
-You can also use the [register monitoring system]() to view the contents of the register and how it is affected by running a specific test.
+You can also use the [register_read script](https://github.com/NetFPGA/NetFPGA-SUME-dev/blob/master/projects/reference_nic/sw/host/apps/register_read.sh) to view the contents of the register and how it is affected by running a specific test.
 
-The Hardware tests have been updated to include the regread_expect functionality. 
-
-1. We have nf_lib.c which has the following functions regread, regwrite and regread_expect. This can be found inside <tt>NetFPGA-SUME-live/tools/scripts</tt> . There is a Makefile which creates a shared library (<tt>nf_lib.so</tt>) of nf_lib.c and import them using ctypes in python
+1. We have sume_reg.c which has the following functions regread, regwrite and regread_expect. This can be found inside <tt>NetFPGA-SUME-live/tools/lib</tt> . There is a Makefile which creates a shared library (<tt>libsume.so</tt>) of sume_reg.c. This shared library is used in the python infrastructure for register operations.
 Following are the use case for the functions in python inside the <tt>run.py</tt>
-
-For asserting the reset_counter to 1 for clearing the registers
-<pre>     
-nftest_regwrite(RESET_CNTRS(), 0x1)
-</pre>
-
-For asseting the reset_counter to 0 for enable the counters to increment
 <pre>
-nftest_regwrite(RESET_CNTRS(), 0x0)
-</pre>
-
-For regread_expect value of 0 in lut_hit and 10 in lut_miss registers
-<pre>
-rres1= nftest_regread_expect(SWITCH_OP_LUT_NUM_HITS_REG(), 0x0)
-rres2= nftest_regread_expect(SWITCH_OP_LUT_NUM_MISSES_REG(), 0xa)
+rres1= nftest_regread_expect(SUME_INPUT_ARBITER_PKTIN_0(), 0x28)
+rres2= nftest_regread_expect(SUME_OUTPUT_PORT_LOOKUP_PKTIN_0(), 0x28)
 </pre>
 
 2. In the current implementation if the Hardware Test fails, we can track down if the errors were due to: 
@@ -197,6 +182,9 @@ export XILINX_IP_FOLDER=${SUME_FOLDER}/lib/hw/xilinx/cores
 export NF_DESIGN_DIR=${SUME_FOLDER}/projects/reference_nic
 export NF_WORK_DIR=/tmp/${USER}
 export PYTHONPATH=.:${SUME_FOLDER}/tools/scripts/:${NF_DESIGN_DIR}/lib/Python:${SUME_FOLDER}/tools/scripts/NFTest
+export DRIVER_NAME=sume_riffa_v1_0_0
+export DRIVER_FOLDER=${SUME_FOLDER}/lib/sw/std/driver/${DRIVER_NAME}
+export APPS_FOLDER=${SUME_FOLDER}/lib/sw/std/apps/${DRIVER_NAME}
 </pre>
 
 2. Ensure the bitfile is loaded properly.
@@ -215,13 +203,13 @@ If you have different interface names, instead of changing the interface names f
 "nf3","192.168.203.1"
 </pre>
 
-5. Make sure you do a <tt>make hwtestlib</tt> on the <tt>NetFPGA-SUME-live/</tt> so that the shared library (<tt>nf_lib.so</tt>) is created. This important for running Hardware tests.
+5. Make sure you do a <tt>make pylib</tt> on the <tt>NetFPGA-SUME-live/</tt> so that the shared library (<tt>libsume.so</tt>) is created. This important for running Hardware tests.
 
-6. Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the reference_nic project (inside <tt>reference_nic/sw/host/driver</tt>). Do a <tt>make</tt> and you should be able to see the <tt>nf.ko</tt>. Insert the driver by running the following command
+6. Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the reference_nic project (inside <tt>NetFPGA-SUME-dev/lib/sw/std/driver/sume_riffa_v1_0_0/</tt>). Do a <tt>make all</tt> and <tt>make install</tt>and you should be able to see the <tt>sume.ko</tt>. Insert the driver by running the following command
 
 <pre>
-cd ~/NEtFPGA-SUME-live/projects/reference_nic/sw/host/driver
-insmod nf.ko
+cd $DRIVER_FOLDER
+insmod sume.ko
 </pre> 
 
 7. Check if your hardware connections are intact.
