@@ -72,11 +72,10 @@ If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as
 
 7. Build the driver for the NetFPGA SUME board.
 <pre>
-[root@nf-test109 ~]# cd $SUME_FOLDER
-[root@nf-test109 NetFPGA-SUME-live]# cd projects/reference_nic/sw/host/driver/
-[root@nf-test109 driver]# make all
-[root@nf-test109 driver]# make install
-[root@nf-test109 driver]# insmod sume.ko
+[root@nf-test109 ~]# cd $DRIVER_FOLDER
+[root@nf-test109 sume_riffa_v1_0_0]# make all
+[root@nf-test109 sume_riffa_v1_0_0]# make install
+[root@nf-test109 sume_riffa_v1_0_0]# insmod sume.ko
 </pre>
 
 Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces. 
