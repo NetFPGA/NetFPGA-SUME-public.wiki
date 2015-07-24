@@ -142,7 +142,8 @@ NB: Packet arrival time, any bubbles within a packet (_i.e._ cycles where TVALID
 git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
 </pre>
 
-2. Do a make inside <tt>~/NetfPGA-SUME-live/</tt> directory. Then run the "make reg" command inside the <tt>~/NetFPGA-SUME-live/projects/reference_nic/hw</tt> directory and "make" inside the <tt>~/NetFPGA-SUME-live/tools/lib</tt> directory.
+2. Do a make inside <tt>~/NetfPGA-SUME-live/</tt> directory. Then run the "make reg" command inside the <tt>~/NetFPGA-SUME-live/projects/reference_nic/hw</tt> directory.
+
 <pre>
 # cd $SUME_FOLDER 
 # make 
@@ -150,10 +151,6 @@ git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
 <pre>
 # cd projects/reference_nic/hw
 # make reg
-</pre>
-<pre>
-# cd tools/lib
-# make
 </pre>
 
 3. Tests are run using the nf_test.py command, inside the <tt>~/NetfPGA-SUME-live/tools/scripts</tt> directory. When running a test, the test mode (sim or hw) must be specified. Optional parameters include
