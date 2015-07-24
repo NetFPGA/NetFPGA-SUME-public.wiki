@@ -40,9 +40,9 @@ You will also need to disable the following: ([Avahi daemon](https://ubuntuusert
 
 3. Do a Make on the python Test library that creates an executable which is used by the python infrastructure to access the registers.
 <pre>
-[root@nf-test109 NetFPGA-SUME-live]# make pylib
+[root@nf-test109 NetFPGA-SUME-live]# make hwtestlib
 </pre>
-You can remove the files by doing <tt>make pylibclean</tt> 
+You can remove the files by doing <tt>make hwtestlibclean</tt> 
 
 4. Do a <tt>make</tt> on the project folder.You can do a <tt>make reg</tt> on the project if it has register infrastructure.
 <pre>
