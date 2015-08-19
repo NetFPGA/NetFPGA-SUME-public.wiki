@@ -1,6 +1,6 @@
 [![](https://github.com/NetFPGA/NetFPGA-public/blob/master/netfpga.png)](http://www.netfpga.org)
 
-We are excited to announce that new hardware will be joining the NetFPGA family of open-source networking platforms.
+We are very excited to announce that new hardware will be joining the NetFPGA family of open-source networking platforms.
 
 The new board, NetFPGA SUME, is an FPGA-based PCI Express board with I/O capabilities for 10 and 100 Gbps operation, an x8 Gen3 PCIe adapter card incorporating Xilinx’s Virtex-7 690T FPGA.
 
