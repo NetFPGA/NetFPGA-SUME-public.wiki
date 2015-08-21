@@ -32,6 +32,12 @@ git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
 **Note**: Update your settings with the ~/tools/settings.sh file provided in your clone.
 You will also need to disable the following: ([Avahi daemon](https://ubuntuusertips.wordpress.com/2012/09/13/get-rid-of-avahi-service/) and [ipv6](http://www.binarytides.com/disable-ipv6-ubuntu/)) to stop the interference of traffic from the above application with the test traffic generated through scapy. 
 
+To set up the environment variables, source both relevant settings files, e.g.:
+<pre>
+source ~NetFPGA-SUME-live/tools/settings.sh
+source /opt/Xilinx/Vivado/2014.4/settings64.sh
+</pre>
+
 2. Do a make cores.
 <pre>
 [root@nf-test109 ~]# cd $SUME_FOLDER 
