@@ -203,11 +203,17 @@ export DRIVER_FOLDER=${SUME_FOLDER}/lib/sw/std/driver/${DRIVER_NAME}
 export APPS_FOLDER=${SUME_FOLDER}/lib/sw/std/apps/${DRIVER_NAME}
 </pre>
 
-2. Ensure the bitfile is loaded properly.
+2. Errors like:
+<pre>
+ERROR: [Common 17-69] Command failed: Run 'impl_1' has not been launched. Unable to open
+</pre>
+may be caused due to missing licenses in Vivado.
 
-3. Modify the <tt>conn</tt> file based on your system interfaces.
+3. Ensure the bitfile is loaded properly.
 
-4. Modify <tt>setup</tt> file is available to configure the right IP for your interfaces. Following are the default IP address and the interface names. In my work station there are two RJ-45 interfaces (eth0 and eth1), followed by the interfaces for 10G NICs (eth2 and eth3) that is the reason for the following interface names.
+4. Modify the <tt>conn</tt> file based on your system interfaces.
+
+5. Modify <tt>setup</tt> file is available to configure the right IP for your interfaces. Following are the default IP address and the interface names. In my work station there are two RJ-45 interfaces (eth0 and eth1), followed by the interfaces for 10G NICs (eth2 and eth3) that is the reason for the following interface names.
 If you have different interface names, instead of changing the interface names for all projects, you can edit the interface names in /etc/udev/rules.d/70-persistent-net.rules. Please refer to Ubuntu documentation for more details.
 
 <pre>
@@ -219,15 +225,15 @@ If you have different interface names, instead of changing the interface names f
 "nf3","192.168.203.1"
 </pre>
 
-5. Make sure you do a <tt>make pylib</tt> on the <tt>NetFPGA-SUME-live/</tt> so that the shared library (<tt>libsume.so</tt>) is created. This important for running Hardware tests.
+6. Make sure you do a <tt>make pylib</tt> on the <tt>NetFPGA-SUME-live/</tt> so that the shared library (<tt>libsume.so</tt>) is created. This important for running Hardware tests.
 
-6. Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the reference_nic project (inside <tt>NetFPGA-SUME-dev/lib/sw/std/driver/sume_riffa_v1_0_0/</tt>). Do a <tt>make all</tt> and <tt>make install</tt>and you should be able to see the <tt>sume.ko</tt>. Insert the driver by running the following command
+7. Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the reference_nic project (inside <tt>NetFPGA-SUME-dev/lib/sw/std/driver/sume_riffa_v1_0_0/</tt>). Do a <tt>make all</tt> and <tt>make install</tt>and you should be able to see the <tt>sume.ko</tt>. Insert the driver by running the following command
 
 <pre>
 cd $DRIVER_FOLDER
 insmod sume.ko
 </pre> 
 
-7. Check if your hardware connections are intact.
+8. Check if your hardware connections are intact.
 
-8. Check if the setup and the run.py files are in the proper modes (executables). If not when you run the Hardware tests, it will give you a "permission denied" error and the "interface not UP" errors. 
+9. Check if the setup and the run.py files are in the proper modes (executables). If not when you run the Hardware tests, it will give you a "permission denied" error and the "interface not UP" errors. 
