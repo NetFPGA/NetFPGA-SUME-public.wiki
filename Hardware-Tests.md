@@ -227,7 +227,6 @@ If you have different interface names, instead of changing the interface names f
 6. Make sure you do a <tt>make pylib</tt> on the <tt>NetFPGA-SUME-live/</tt> so that the shared library (<tt>libsume.so</tt>) is created. This important for running Hardware tests.
 
 7. Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the reference_nic project (inside <tt>NetFPGA-SUME-dev/lib/sw/std/driver/sume_riffa_v1_0_0/</tt>). Do a <tt>make all</tt> and <tt>make install</tt>and you should be able to see the <tt>sume.ko</tt>. Insert the driver by running the following command
-
 <pre>
 cd $DRIVER_FOLDER
 insmod sume.ko
