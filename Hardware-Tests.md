@@ -56,13 +56,25 @@ You can remove the files by doing <tt>make hwtestlibclean</tt>
 [root@nf-test109 hw]# make reg
 </pre>
 This will create the necessary python reg_defines file that will be used for the test infrastructure to access registers. You can remove the files by doing <tt>make regsclean</tt> (TBD).
-If you want the run the Hardware tests with the pre-existing bitfile provided in the base repo.
 When you do `make reg` the xparameters.h file will give a register map of the design (contains the base address and the offset).
 This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offset for each register). 
 This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the Hardware tests can reference the register by name instead of hard-coding address values.
 
 5. Program the FPGA with the right bitfile using XMD (Xilinx tool).
+
+a. If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
+
 <pre>
+[root@nf-test109 reference_nic]# cd bitfiles
+[root@nf-test109 bitfiles]# xmd
+</pre>
+On the xmd console, use `fpga -f reference_nic.bit` to program the FPGA with the bitfile.
+Reboot the machine. 
+
+b. If you want to create your own bitfile and run the Hardware tests:
+
+<pre>
+[root@nf-test109 reference_nic]# make
 [root@nf-test109 reference_nic]# cd bitfiles
 [root@nf-test109 bitfiles]# xmd
 </pre>
