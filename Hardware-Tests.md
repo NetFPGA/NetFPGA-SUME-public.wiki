@@ -49,7 +49,7 @@ source /opt/Xilinx/Vivado/2014.4/settings64.sh
 </pre>
 You can remove the files by doing <tt>make hwtestlibclean</tt> 
 
-4. Do a <tt>make</tt> on the project folder.You can do a <tt>make reg</tt> on the project if it has register infrastructure.
+4. You can do a <tt>make reg</tt> on the project if it has register infrastructure.
 <pre>
 [root@nf-test109 driver]# cd $NF_DESIGN_DIR 
 [root@nf-test109 reference_nic]# cd hw
@@ -62,8 +62,7 @@ This reg_defines.h is parsed by the python_parser.py to create reg_defines_{proj
 
 5. Program the FPGA with the right bitfile using XMD (Xilinx tool).
 
-a. If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
-
+- If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
 <pre>
 [root@nf-test109 reference_nic]# cd bitfiles
 [root@nf-test109 bitfiles]# xmd
@@ -71,8 +70,7 @@ a. If you want to run the Hardware tests with the pre-existing bitfile provided 
 On the xmd console, use `fpga -f reference_nic.bit` to program the FPGA with the bitfile.
 Reboot the machine. 
 
-b. If you want to create your own bitfile and run the Hardware tests:
-
+- If you want to create your own bitfile and run the Hardware tests:
 <pre>
 [root@nf-test109 reference_nic]# make
 [root@nf-test109 reference_nic]# cd bitfiles
@@ -141,7 +139,9 @@ nf3:
 
 ![](hw_crossover.jpg)
 
-**Note**: `nf3` is the interface of NetFPGA-SUME card closest to the PCIe and `nf0` is the farthest from the PCIe. `eth2` is the interface of 10G-NIC card closest to the PCIe and `eth3` is the farthest. Please ensure that you change this according to your system configuration. 
+**Note**: `nf3` is the interface of NetFPGA-SUME card closest to the PCIe and `nf0` is the farthest from the PCIe. `eth2` is the interface of 10G-NIC card closest to the PCIe and `eth3` is the farthest. Please ensure that you change this according to your system configuration.
+
+You can check the interfaces' configuration of your system using the following script: <pre>~/NetFPGA-SUME-live/tools/scripts/interface_config/nf_interface_config.py</pre> This is used to create customized <tt>conn</tt> and <tt>setup</tt> configuration files based on your interfaces. The generated <tt>conn</tt> and <tt>setup</tt> files need to be placed in the projects's test folder, replacing the existing <tt>conn</tt> and <tt>setup</tt> files. 
 
 3. <tt>global</tt> is the folder which contains the <tt>setup</tt> script. The script is used to configure the IP address for the interfaces while running the hardware tests. The IP's are hard-coded in this file.
 But the user has to remain concious that they will have to change the file if their interfaces are different(having a different <tt>X</tt> in <tt>ethX</tt>) or if they want to configure different IP address for the interfaces.
