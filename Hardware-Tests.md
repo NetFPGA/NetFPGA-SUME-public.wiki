@@ -90,7 +90,7 @@ If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as
 [root@nf-test109 ~]# cd $DRIVER_FOLDER
 [root@nf-test109 sume_riffa_v1_0_0]# make all
 [root@nf-test109 sume_riffa_v1_0_0]# make install
-[root@nf-test109 sume_riffa_v1_0_0]# insmod sume.ko
+[root@nf-test109 sume_riffa_v1_0_0]# modprobe sume_riffa
 </pre>
 
 Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces. 
@@ -99,7 +99,7 @@ Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces.
 Section 2 - Test directory file structure
 ==========================================
 
-1. All the tests for the project should be inside the specific project folder. For example all the tests inside the reference_switch_lite project can be seen by going inside the test folder.
+1. All the tests for the project should be inside the specific project folder. For example all the tests inside the reference_nic project can be seen by going inside the test folder.
 
 <pre> cd NetFPGA-SUME-live/projects/reference_nic/test </pre>
 
@@ -128,7 +128,7 @@ nf3:nf3
 
 ![](hw_loopback.jpg)
 
-For tests in reference_switch, reference_switch_lite and reference_router, <tt>nfX</tt> are connnected to <tt>ethX</tt> interfaces, the corresponding <tt>conn</tt> file will have the following configuration.
+For tests in reference_nic and reference_switch <tt>nfX</tt> are connnected to <tt>ethX</tt> interfaces, the corresponding <tt>conn</tt> file will have the following configuration.
 
 <pre>
 nf0:eth2
@@ -170,7 +170,7 @@ Tests are run using the <tt>nf_test.py</tt> command followed by the arguments in
 For instance : <tt>./nf_test.py hw --major loopback --minor minsize</tt> .
 For a complete list of arguments type <tt>nf_test.py --help</tt>
 
-You can also use the [register_read script](https://github.com/NetFPGA/NetFPGA-SUME-dev/blob/master/projects/reference_nic/sw/host/apps/register_read.sh) to view the contents of the register and how it is affected by running a specific test.
+You can also use the [register_read script](https://github.com/NetFPGA/NetFPGA-SUME-public/blob/master/projects/reference_nic/sw/host/apps/register_read.sh) to view the contents of the register and how it is affected by running a specific test.
 
 1. We have sume_reg.c which has the following functions regread, regwrite and regread_expect. This can be found inside <tt>NetFPGA-SUME-live/tools/lib</tt> . There is a Makefile which creates a shared library (<tt>libsume.so</tt>) of sume_reg.c. This shared library is used in the python infrastructure for register operations.
 Following are the use case for the functions in python inside the <tt>run.py</tt>
@@ -226,10 +226,11 @@ If you have different interface names, instead of changing the interface names f
 
 6. Make sure you do a <tt>make pylib</tt> on the <tt>NetFPGA-SUME-live/</tt> so that the shared library (<tt>libsume.so</tt>) is created. This important for running Hardware tests.
 
-7. Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the reference_nic project (inside <tt>NetFPGA-SUME-dev/lib/sw/std/driver/sume_riffa_v1_0_0/</tt>). Do a <tt>make all</tt> and <tt>make install</tt>and you should be able to see the <tt>sume.ko</tt>. Insert the driver by running the following command
+7. Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the library directory (inside <tt>NetFPGA-SUME-public/lib/sw/std/driver/sume_riffa_v1_0_0/</tt>). Do a <tt>make all</tt> and you should be able to see the <tt>sume_riffa.ko</tt>. Install and load the driver by running the following commands
 <pre>
 cd $DRIVER_FOLDER
-insmod sume.ko
+sudo make install
+sudo modprobe sume_riffa
 </pre> 
 
 8. Check if your hardware connections are intact.
