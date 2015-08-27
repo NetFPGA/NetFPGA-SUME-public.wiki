@@ -68,10 +68,10 @@ installed into a host PCIe slot.  See the [Reference Manual](https://reference.d
 **Q2: Does the PCIe mode require a specific PCIe driver?**
 
 A: Yes.  The specific Linux driver to access the card while in PCIe mode is
-located at `projects/reference_nic/sw/host/driver`.  Run the
-Makefile while in that directory `make`.  The Makefile will create a <driver_name>.ko
-file. The <driver_name>.ko can be installed by running the following command `sudo
-insmod <driver_name>.ko`.
+located at `lib/sw/std/driver/sume_riffa_v1_0_0/`.  Compile the
+driver while in that directory by running `make`.  The Makefile will create a sume_riffa.ko
+file. The sume_riffa.ko can be loaded by running the following command `sudo
+insmod ./sume_riffa.ko` or installed using `sudo make install` and then loaded using `sudo modprobe sume_riffa`.
 
 Note: The NetFPGA card must be loaded with correct bit stream to operate in
 PCIe mode.  
