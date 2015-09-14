@@ -2,7 +2,7 @@
 
 
 
-* Occasional packet corruption
+* Reference NIC only - Occasional packet corruption
 
 It was observed inconsistent lengths between RIFFA and the plan from the the 128b meta-information. The real reason for that was that the 128b meta-information was not actually that, the "magic" 0xcafe wasn't there either.
 This suggests that it's a flow-control and/ or RIFFA DMA block issue.
