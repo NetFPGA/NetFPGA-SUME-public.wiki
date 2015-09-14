@@ -66,7 +66,8 @@ The symptom shows the following:
 1. Reading for DMA register only will not return a proper value until several times later.
 2. Then the hardware stacks, and register reading is not working at all.
 
-e.g. Try to read 0x44080000 which is the ID using rwaxi.
+e.g. Try to read 0x44080000 which is the ID using rwaxi:
+
 1. First time returns 0x0000.
 2. Second time it returns 0x1ffa.
 3. Try other address reading, shows random things, sometimes 0x1ffa and sometimes 0x0000.
