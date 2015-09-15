@@ -1,6 +1,43 @@
 ## Known Issues
 
 
+**Title: Design Flow**
+
+**Type:** Information
+
+**Affected Projects/Modules:** Reference projects
+
+**Description:** Some of the reference projects are currently designed using the block design hierarchies,
+while others are using verilog based hierarchies (some of these embed block designs as modules, rather than top). 
+
+**Status:** A single design flow is expected to be adopted in the future.
+
+***
+
+**Title: Reference Router is Missing**
+
+**Type:** Information
+
+**Affected Projects/Modules:** Reference Router project
+
+**Description:** The reference router project is not included in this release
+
+**Status:** Expected to be added in future releases.
+
+***
+
+**Title: Vivado 2014.4**
+
+**Type: Information**
+
+**Affected Projects/Modules:** All
+
+**Description:** The first release is using Vivado 2014.4, which is now outdated.
+
+**Status:** Vivado release is expected to be updated in the future.
+
+***
+
 **Title: Occasional packet corruption in Reference NIC**
 
 **Type:** Bug
@@ -40,6 +77,19 @@ e.g. which packet had an error, type of error etc.
 
 **Status:**Open
 
+
+***
+
+
+**Title: Unified Synthesis and Simulation Environment**
+
+**Type:** Enhancement
+
+**Affected Projects/Modules:** Reference NIC/Switch
+
+**Description:** The reference projects currently have separate environments (top hierarchy, tcl script) for simulation and synthesis. The simulation covers only the datapath and not interfaces.
+
+**Status:** Future enhancement
 
 ***
 
@@ -98,6 +148,30 @@ e.g. Try to read 0x44080000 which is the ID using rwaxi:
 
 **Status:**Open
 
+***
+
+**Title: No access to registers using UART in Reference Switch**
+
+**Type:** Enhancement
+
+**Affected Projects/Modules:** Reference Switch Lite
+
+**Description:** When using UART, only the microblaze can be accessed but not the modules' registers. This is currently not supported by the design.
+
+**Status:** Future Enhancement
+
+***
+
+
+**Title: Reference Switch does not support DMA packets** 
+
+**Type:** Enhancement
+
+**Affected Projects/Modules:** Reference Switch Lite
+
+**Description:** The reference switch currently uses only 4 ports (nf0-nf3), and the DMA is not used as part of the switch (i.e. to send/receive packets). The DMA is used only for registers access.
+
+**Status:** Future Enahancement
 
 ***
 
