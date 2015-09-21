@@ -221,8 +221,11 @@ sudo modprobe sume_riffa
 9. Check if the setup and the run.py files are in the proper modes (executables). If not when you run the Hardware tests, it will give you a "permission denied" error and the "interface not UP" errors. 
 
 10. When you run the <tt>nf_test.py</tt> file, you call the <tt>make reg</tt> on the project if it has register infrastructure.
-
-This will create the necessary python reg_defines file that will be used for the test infrastructure to access registers. When you do `make reg` the xparameters.h file will give a register map of the design (contains the base address and the offset). This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offset for each register). This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the Hardware tests can reference the register by name instead of hard-coding address values.
+This will create the necessary python reg_defines file that will be used for the test infrastructure to access registers. 
+When you do `make reg` the xparameters.h file will give a register map of the design (contains the base address and the offset). 
+This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offset for each register). 
+This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. 
+So that the Hardware tests can reference the register by name instead of hard-coding address values.
 
 
 
