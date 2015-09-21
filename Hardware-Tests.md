@@ -153,9 +153,9 @@ Tests are run using the <tt>nf_test.py</tt> command followed by the arguments in
 For instance : <tt>./nf_test.py hw --major loopback --minor minsize</tt> .
 For a complete list of arguments type <tt>nf_test.py --help</tt>
 
-You can also use the [register_read script](https://github.com/NetFPGA/NetFPGA-SUME-public/blob/master/projects/reference_nic/sw/host/apps/register_read.sh) to view the contents of the register and how it is affected by running a specific test.
+You can also use the [register_read script](https://github.com/NetFPGA/NetFPGA-SUME-live/blob/master/projects/reference_nic/sw/host/apps/register_read.sh) to view the contents of the register and how it is affected by running a specific test.
 
-1. We have sume_reg.c which has the following functions regread, regwrite and regread_expect. This can be found inside <tt>NetFPGA-SUME-live/tools/lib</tt> . There is a Makefile which creates a shared library (<tt>libsume.so</tt>) of sume_reg.c. This shared library is used in the python infrastructure for register operations.
+1. We have sume_reg.c which has the following functions regread, regwrite and regread_expect. This can be found inside <tt>NetFPGA-SUME-live/lib/sw/std/hwtestlib</tt>. There is a Makefile which creates a shared library (<tt>libsume.so</tt>) of sume_reg.c. This shared library is used in the python infrastructure for register operations.
 Following are the use case for the functions in python inside the <tt>run.py</tt>
 <pre>
 rres1= nftest_regread_expect(SUME_INPUT_ARBITER_PKTIN_0(), 0x28)
@@ -171,14 +171,15 @@ Section 4- POINTS TO REMEMBER
 1. Set the design environment variables in ~/tools/settings.sh file. By default variables assume that the NetFPGA package is installed in root.
 Following are the default contents of the settings.sh
 <pre>
-export SUME_FOLDER=${HOME}/NetFPGA-SUME-dev
+export SUME_FOLDER=${HOME}/NetFPGA-SUME-live
 export XILINX_PATH=/opt/Xilinx/Vivado/2014.4
+export NF_PROJECT_NAME=reference_nic
 export PROJECTS=${SUME_FOLDER}/projects
 export DEV_PROJECTS=${SUME_FOLDER}/dev-projects
 export IP_FOLDER=${SUME_FOLDER}/lib/hw/std/cores
 export CONSTRAINTS=${SUME_FOLDER}/lib/hw/std/constraints
 export XILINX_IP_FOLDER=${SUME_FOLDER}/lib/hw/xilinx/cores
-export NF_DESIGN_DIR=${SUME_FOLDER}/projects/reference_nic
+export NF_DESIGN_DIR=${SUME_FOLDER}/projects/${NF_PROJECT_NAME}
 export NF_WORK_DIR=/tmp/${USER}
 export PYTHONPATH=.:${SUME_FOLDER}/tools/scripts/:${NF_DESIGN_DIR}/lib/Python:${SUME_FOLDER}/tools/scripts/NFTest
 export DRIVER_NAME=sume_riffa_v1_0_0
@@ -207,25 +208,22 @@ If you have different interface names, instead of changing the interface names f
 "nf3","192.168.203.1"
 </pre>
 
-6. Make sure you do a <tt>make pylib</tt> on the <tt>NetFPGA-SUME-live/</tt> so that the shared library (<tt>libsume.so</tt>) is created. This important for running Hardware tests.
-
-7. Ensure that the nf driver is loaded. For the NetFPGA, the generic driver can be found inside the library directory (inside <tt>NetFPGA-SUME-public/lib/sw/std/driver/sume_riffa_v1_0_0/</tt>). Do a <tt>make all</tt> and you should be able to see the <tt>sume_riffa.ko</tt>. Install and load the driver by running the following commands
+6. Ensure that the sume driver is loaded. For the NetFPGA, the generic driver can be found inside the library directory (inside <tt>NetFPGA-SUME-live/lib/sw/std/driver/sume_riffa_v1_0_0/</tt>). Do a <tt>make all</tt> and you should be able to see the <tt>sume_riffa.ko</tt>. Install and load the driver by running the following commands
 <pre>
 cd $DRIVER_FOLDER
 sudo make install
 sudo modprobe sume_riffa
 </pre> 
 
-8. Check if your hardware connections are intact.
+7. Check if your hardware connections are intact.
 
-9. Check if the setup and the run.py files are in the proper modes (executables). If not when you run the Hardware tests, it will give you a "permission denied" error and the "interface not UP" errors. 
+8. Check if the setup and the run.py files are in the proper modes (executables). If not when you run the Hardware tests, it will give you a "permission denied" error and the "interface not UP" errors. 
 
-10. When you run the <tt>nf_test.py</tt> file, you call the <tt>make reg</tt> on the project if it has register infrastructure.
+9. When you run the <tt>nf_test.py</tt> file, you call the <tt>make reg</tt> on the project if it has register infrastructure.
 This will create the necessary python reg_defines file that will be used for the test infrastructure to access registers. 
 When you do `make reg` the xparameters.h file will give a register map of the design (contains the base address and the offset). 
 This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offset for each register). 
 This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. 
 So that the Hardware tests can reference the register by name instead of hard-coding address values.
-
 
 
