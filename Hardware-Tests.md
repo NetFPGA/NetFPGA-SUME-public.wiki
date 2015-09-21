@@ -43,13 +43,7 @@ source /opt/Xilinx/Vivado/2014.4/settings64.sh
 [root@nf-test109 NetFPGA-SUME-live]# make 
 </pre>
 
-3. Do a Make on the python Test library that creates an executable which is used by the python infrastructure to access the registers.
-<pre>
-[root@nf-test109 NetFPGA-SUME-live]# make hwtestlib
-</pre>
-You can remove the files by doing <tt>make hwtestlibclean</tt> 
-
-4. You can do a <tt>make reg</tt> on the project if it has register infrastructure.
+3. You can do a <tt>make reg</tt> on the project if it has register infrastructure.
 <pre>
 [root@nf-test109 driver]# cd $NF_DESIGN_DIR 
 [root@nf-test109 reference_nic]# cd hw
@@ -60,7 +54,7 @@ When you do `make reg` the xparameters.h file will give a register map of the de
 This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offset for each register). 
 This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the Hardware tests can reference the register by name instead of hard-coding address values.
 
-5. Program the FPGA with the right bitfile using XMD (Xilinx tool).
+4. Program the FPGA with the right bitfile using XMD (Xilinx tool).
 
 - If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
 <pre>
@@ -79,13 +73,13 @@ Reboot the machine.
 On the xmd console, use `fpga -f reference_nic.bit` to program the FPGA with the bitfile.
 Reboot the machine. 
 
-6. Check if the bit file is loaded using the following command. 
+5. Check if the bit file is loaded using the following command. 
 <pre>
 [root@nf-test109 scripts]# lspci –vxx | grep Xilinx
 </pre>
 If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as mentioned earlier.
 
-7. Build the driver for the NetFPGA SUME board.
+6. Build the driver for the NetFPGA SUME board.
 <pre>
 [root@nf-test109 ~]# cd $DRIVER_FOLDER
 [root@nf-test109 sume_riffa_v1_0_0]# make all
