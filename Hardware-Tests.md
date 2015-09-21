@@ -43,18 +43,7 @@ source /opt/Xilinx/Vivado/2014.4/settings64.sh
 [root@nf-test109 NetFPGA-SUME-live]# make 
 </pre>
 
-3. You can do a <tt>make reg</tt> on the project if it has register infrastructure.
-<pre>
-[root@nf-test109 driver]# cd $NF_DESIGN_DIR 
-[root@nf-test109 reference_nic]# cd hw
-[root@nf-test109 hw]# make reg
-</pre>
-This will create the necessary python reg_defines file that will be used for the test infrastructure to access registers. You can remove the files by doing <tt>make regsclean</tt> (TBD).
-When you do `make reg` the xparameters.h file will give a register map of the design (contains the base address and the offset).
-This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offset for each register). 
-This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the Hardware tests can reference the register by name instead of hard-coding address values.
-
-4. Program the FPGA with the right bitfile using XMD (Xilinx tool).
+3. Program the FPGA with the right bitfile using XMD (Xilinx tool).
 
 - If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
 <pre>
@@ -73,13 +62,13 @@ Reboot the machine.
 On the xmd console, use `fpga -f reference_nic.bit` to program the FPGA with the bitfile.
 Reboot the machine. 
 
-5. Check if the bit file is loaded using the following command. 
+4. Check if the bit file is loaded using the following command. 
 <pre>
 [root@nf-test109 scripts]# lspci –vxx | grep Xilinx
 </pre>
 If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as mentioned earlier.
 
-6. Build the driver for the NetFPGA SUME board.
+5. Build the driver for the NetFPGA SUME board.
 <pre>
 [root@nf-test109 ~]# cd $DRIVER_FOLDER
 [root@nf-test109 sume_riffa_v1_0_0]# make all
@@ -230,3 +219,10 @@ sudo modprobe sume_riffa
 8. Check if your hardware connections are intact.
 
 9. Check if the setup and the run.py files are in the proper modes (executables). If not when you run the Hardware tests, it will give you a "permission denied" error and the "interface not UP" errors. 
+
+10. When you run the <tt>nf_test.py</tt> file, you call the <tt>make reg</tt> on the project if it has register infrastructure.
+
+This will create the necessary python reg_defines file that will be used for the test infrastructure to access registers. When you do `make reg` the xparameters.h file will give a register map of the design (contains the base address and the offset). This xparameters.h is fed as input to the python file xparameters2regdefines.py, that generates reg_defines.h file which has the complete address map (baseaddress+offset for each register). This reg_defines.h is parsed by the python_parser.py to create reg_defines_{project_name}.py, which is a project specific python library containing the register map. So that the Hardware tests can reference the register by name instead of hard-coding address values.
+
+
+
