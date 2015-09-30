@@ -27,7 +27,7 @@ At this stage, bitfiles can not be part of the repository. We are happy to host 
 
 ## How to contribute?
 
-Start by sending an email to the NetFPGA SUME mailing list, providing information on what you'd like to contribute. The NetFPGA can then consult you on the contents of the contribution, location of the code within the repository etc. 
+Start by sending an email to the NetFPGA SUME mailing list, providing information on what you'd like to contribute. The NetFPGA community/team can then consult you on the contents of the contribution, location of the code within the repository etc. 
 
 You will next need to create a pull request from a fork of the NetFPGA-SUME-live repository (with your code in it) to the master repository. If the code complies with the instructions above it will be merged.
 
