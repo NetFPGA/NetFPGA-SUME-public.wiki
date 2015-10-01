@@ -38,21 +38,6 @@ while others are using verilog based hierarchies (some of these embed block desi
 
 ***
 
-**Title: Occasional packet corruption in Reference NIC**
-
-**Type:** Bug
-
-**Affected Projects/Modules:** Reference NIC
-
-**Description:**
-It was observed inconsistent lengths between RIFFA and the plan from the the 128b meta-information. The real reason for that was that the 128b meta-information was not actually that, the "magic" 0xcafe wasn't there either.
-This suggests that it's a flow-control and/ or RIFFA DMA block issue.
-
-**Status:** Under Investigation
-
-
-***
-
 **Title: Insufficient HW test indications**
 
 **Type:** Enhancement
