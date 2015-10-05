@@ -173,6 +173,18 @@ This happens only with iperf and not with other tools achieving similar bandwidt
 
 ***
 
+**Title:**Reduced Throughput
+
+**Type:**Open Issue
+
+**Affected Projects/Modules:**All
+
+**Description:**Reference projects experience throughput that is less than optimal. For the reference_NIC this is
+largely caused by DMA. For the switch this is caused by 10G port flow control, and the basic pipeline design.
+
+**Status:**Future enhancements 
+***
+
 **Title:**
 
 **Type:**
