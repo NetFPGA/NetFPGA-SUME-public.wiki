@@ -52,20 +52,6 @@ e.g. which packet had an error, type of error etc.
 
 ***
 
-**Title: HW test freezes**
-
-**Type:** Enhancement
-
-**Affected Projects/Modules:**All projects
-
-**Description:**HW test freezes indefinitely if expected packets are not received.
-
-**Status:**Open
-
-
-***
-
-
 **Title: Unified Synthesis and Simulation Environment**
 
 **Type:** Enhancement
@@ -160,6 +146,33 @@ e.g. Try to read 0x44080000 which is the ID using rwaxi:
 
 ***
 
+**Title:**Registers read may continuously fail
+
+**Type:** Bug
+
+**Affected Projects/Modules:** Reference Switch, possibly other projects
+
+**Description:** Registers access may fail for a newly synthesized design (not the released code).
+This can be triggered by minor changes to the design, such as changing an AXIS FIFO depth.
+Timing may pass, but access to the registers will fail, returning 0x0000 and then ioctl error. 
+
+**Status:** Open
+
+***
+
+**Title:**iperf Test crashes the machine
+
+**Type:**Open issue
+
+**Affected Projects/Modules:** All projects
+
+**Description:** For all projects, but mostly switch, when using iperf (2 or 3) and pushing enough traffic to trigger flow control, iperf may crash and crash the device with it (i.e. require reconfiguration).
+This happens only with iperf and not with other tools achieving similar bandwidth (e.g. mz, tcpreplay)
+
+**Status:** Not intended to be further pursued 
+
+***
+
 **Title:**
 
 **Type:**
@@ -169,4 +182,3 @@ e.g. Try to read 0x44080000 which is the ID using rwaxi:
 **Description:**
 
 **Status:**
-
