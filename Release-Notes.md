@@ -30,7 +30,7 @@
 * DMA
     - RIFFA DMA Engine: Operates over PCIe gen.2 x8 
 
-    wiki: https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/RIFFA-DMA-Engine
+     wiki: https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/RIFFA-DMA-Engine
     
     - SUME-RIFFA DMA driver v1.0.0
     - rwaxi - application for registers access using SUME-RIFFA DMA driver
