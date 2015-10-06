@@ -1,7 +1,5 @@
 ## _NetFPGA SUME v1.0.0_
 
-This release contains:
-
 * Documents
     - NetFPGA SUME Schematics
     - REference Manual
