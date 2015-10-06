@@ -28,7 +28,10 @@
     - switch_lite_output_port_lookup_v1_0_0: learning switch output port lookup, with registers-based lookup table, with registers
 
 * DMA
-    - RIFFA DMA Engine: Operates over PCIe gen.2 x8 - wiki: https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/RIFFA-DMA-Engine
+    - RIFFA DMA Engine: Operates over PCIe gen.2 x8 
+
+    wiki: https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/RIFFA-DMA-Engine
+    
     - SUME-RIFFA DMA driver v1.0.0
     - rwaxi - application for registers access using SUME-RIFFA DMA driver
     - generate_register_read - application for testing a project's registers read access using rwaxi
