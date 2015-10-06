@@ -45,5 +45,4 @@
 * Contributed documents:
     - SUME VC709 FMC - FMC pinout of NetFPGA SUME vs. Xilinx VC709 
 
-* For known issues please visit the following link:
-    https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues
+* For known issues please visit the following link: https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues
