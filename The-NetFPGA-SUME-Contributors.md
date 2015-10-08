@@ -20,6 +20,8 @@ These are the people who have contributed code that is part of the NetFPGA SUME 
 
 * Adam Covington (while at Stanford University)
 
+* Sam D'Amico (while at Stanford University)
+
 * Lisa Donatini (University of Pisa)
 
 * Jonathan Ellithorpe (while at Stanford University)
