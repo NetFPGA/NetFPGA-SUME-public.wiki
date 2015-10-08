@@ -4,6 +4,8 @@ These are the people who have contributed code that is part of the NetFPGA SUME 
 
 * Gianni Antichi (University of Cambridge)
 
+* Billal Anwer (Georgia Institute of Technology)
+
 * Murat Arslan (University of Bristol)
 
 * Yury Audzevich (University of Cambridge)
@@ -19,6 +21,8 @@ These are the people who have contributed code that is part of the NetFPGA SUME 
 * Sergio Lopez Buedo (Universidad Autónoma de Madrid)
 
 * Adam Covington (while at Stanford University)
+
+* Ed Cree (while at University of Cambridge)
 
 * Sam D'Amico (while at Stanford University)
 
@@ -36,7 +40,11 @@ These are the people who have contributed code that is part of the NetFPGA SUME 
 
 * Salvator Galea (University of Cambridge)
 
+* Yahsar Ganjali (while at University of Toronto)
+
 * Glen Gibb (while at Stanford University)
+
+* Andriy Gordiychuk (while at University of Cambridge)
 
 * Matthew Grosvenor (University of Cambridge)
 
@@ -50,13 +58,21 @@ These are the people who have contributed code that is part of the NetFPGA SUME 
 
 * Georgina Kalogeridou (University of Cambridge)
 
+* Eric Keller (while at Princeton University)
+
 * Hwanju Kim (while at University of Cambridge)
+
+* Wojciech A. Koszek (while at Xilinx/ FreeBSD)
+
+* Martin Labrecque (University of Toronto)
 
 * Eric Lo (while at Stanford University)
 
 * John Lockwood (while at Stanford University)
 
 * Jianying Luo (while at Stanford University)
+
+* Cathal McCabe (Xilinx)
 
 * Nick McKeown (Stanford University)
 
@@ -76,13 +92,25 @@ These are the people who have contributed code that is part of the NetFPGA SUME 
 
 * Ramanan Raghuraman (while at Stanford University)
 
+* Paul Rodman (while at Google)
+
 * Charalampos Rotsos (while at University of Cambridge)
 
 * Sachidanandan Sambandan (while at Stanford University)
 
-* Muhammad Shahbaz (University of Priceton)
+* Kumar Sanghvi
+
+* Jeff Shafer (while at Rice University)
+
+* Muhammad Shahbaz (Princeton University)
 
 * Shepard Siegel
+
+* James Snee (University of Cambridge)
+
+* Ram Subramanian (Xilinx)
+
+* Kees Vissers (Xilinx)
 
 * Steve Wang (Digilent)
 
@@ -91,6 +119,8 @@ These are the people who have contributed code that is part of the NetFPGA SUME 
 * Jim Weaver (while at Stanford University)
 
 * Marcin Wojcik (University of Cambridge)
+
+* Tatsuya Yabe (while at NEC/ Stanford University)
 
 * Martin Zadnik (Brno University of Technology)
 
