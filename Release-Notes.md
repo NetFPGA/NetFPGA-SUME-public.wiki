@@ -53,4 +53,4 @@ This release contains:
 
 * For known issues please visit the following link:
 
-https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issueses
+https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues
