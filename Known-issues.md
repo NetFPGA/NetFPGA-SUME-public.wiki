@@ -207,6 +207,16 @@ largely caused by DMA. For the switch this is caused by 10G port flow control, a
 **Status:** Future enhancement
 ***
 
+**Title:** Refreshing the acceptance GUI
+
+**Type:** Information
+
+**Affected Projects/Modules:**Acceptance test
+
+**Description:** Sometimes the results of the acceptance tests are not updated in the result column. This is because of issues relating to object updates in  wxpython. This also prevents the refresh button in the GUI from being functional. This is currently being looked into. One way to get around this situation is to close the GUI and reopen it.  
+
+**Status:** Future enhancement
+***
 **Title:**
 
 **Type:**
