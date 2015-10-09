@@ -196,6 +196,17 @@ largely caused by DMA. For the switch this is caused by 10G port flow control, a
 **Status:** Future enhancement
 ***
 
+**Title: "Failed" acceptance tests**
+
+**Type:** Information
+
+**Affected Projects/Modules:**Acceptance test
+
+**Description:** Some of the tests (especially memory tests) may occasionally appear to fail. Usually this is due to the initialization of the memory calibration signals, not due to the malfunctioning of the components. Try repeating the tests and if tests repeatedly fail, then it might be a component failure. In this case, you should contact the supplier. 
+
+**Status:** Future enhancement
+***
+
 **Title:**
 
 **Type:**
