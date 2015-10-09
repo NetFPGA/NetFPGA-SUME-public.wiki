@@ -185,6 +185,17 @@ largely caused by DMA. For the switch this is caused by 10G port flow control, a
 **Status:**Future enhancements 
 ***
 
+**Title: Log file for acceptance test**
+
+**Type:** Information
+
+**Affected Projects/Modules:**Acceptance test
+
+**Description:** When you perform the acceptance test, if you close the testing GUI and reopen it, the file NfSumeTest.log is overwritten with the new tests.
+
+**Status:** Future enhancement
+***
+
 **Title:**
 
 **Type:**
