@@ -1,26 +1,28 @@
 ## _NetFPGA SUME v1.0.0_
 
+This release contains:
+
 * Documents
     - NetFPGA SUME Schematics
-    - REference Manual
+    - Reference Manual
 
 * Projects
     - Acceptance Test
     - Reference NIC
-    - Reference Switch
+- Reference Switch
 
 * Cores
     - axi_sim_transactor_v1_0_0: drives an AXI Stream slave using stimuli from an AXI grammar formatted text file
     - axis_sim_pkg_v1_0_0: stream simulation I/O support package
-    - axis_sim_record_v1_0_0: records traffic received from an AXI Stream master to an AXI grammar formatted text file
+- axis_sim_record_v1_0_0: records traffic received from an AXI Stream master to an AXI grammar formatted text file
     - axis_sim_stim_v1_0_0: drives an AXI Stream slave using stimuli from an AXI grammar formatted text file
     - barrier_gluelogic_v1_0_0/ barrier_v1_0_0: aggregates barrier good notifications from individual modules and pushes out a global barrier good notification when all modules are ready
     - fallthrough_small_fifo_v1_0_0: small fifo with fallthrough i.e. data valid when rd is high
     - identifier_v1_0_0: used to identify the bitfile loaded in the FPGA (the time it was created and github version)
     - input_arbiter_v1_0_0: input arbiter with registers
-    - nf_10g_interface_shared_v1_0_0: contains the shared logic per quad of ports
-    - nf_10g_interface_v1_0_0: nf10_10g interface with registers
-    - nf_10g_metadata_v1_0_0: tuser field according to the NetFPGA data path  
+    - nf_10ge_attachment_v1_0_0: clock and data conversion between 10GE port and NetFPGA data path
+    - nf_10ge_interface_shared_v1_0_0: 10GE SFP+ interface, contains the shared logic per quad of ports
+    - nf_10ge_interface_v1_0_0: 10GE SFP+ interface, without shared logic 
     - nf_axis_converter_v1_0_0: convert AXI4-Streams to different data width
     - nf_riffa_dma_v1_0_0: NetFPGA-SUME adapted RIFFA DMA Engine
     - nic_output_port_lookup_v1_0_0: nic output port lookup with registers
@@ -28,24 +30,27 @@
     - switch_lite_output_port_lookup_v1_0_0: learning switch output port lookup, with registers-based lookup table, with registers
 
 * DMA
-    - RIFFA DMA Engine: Operates over PCIe gen.2 x8 
-
-     wiki: https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/RIFFA-DMA-Engine
-    
+    - RIFFA DMA Engine: https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/RIFFA-DMA-Engine
+  Operates over PCIe gen.2 x8
     - SUME-RIFFA DMA driver v1.0.0
-    - rwaxi - application for registers access using SUME-RIFFA DMA driver
-    - generate_register_read - application for testing a project's registers read access using rwaxi
-    - generate_register_write - application for testing a project's registers write access using rwaxi
+    - rwaxi: application for registers access using SUME-RIFFA DMA driver
+    - generate_register_read: application for testing a project's registers read access using rwaxi
+    - generate_register_write: application for testing a project's registers write access using rwaxi
 
 * Tools
     - Registers generation infrastructure 
-    - NFTest - Simulation and hardware test harness 
-    - pci_rescan_run - PCI bus rescan script, following FPGA reconfiguration 
-    - load_bitfile - FPGA configuration script
-    - interface_reconfig - generate configuration files for hardware tests
-    - settings - local machine path and project settings
+    - NFTest: Simulation and hardware test harness 
+    - pci_rescan_run: PCI bus rescan script, following FPGA reconfiguration 
+    - load_bitfile: FPGA configuration script
+    - interface_reconfig: generate configuration files for hardware tests
+    - settings: local machine path and project settings
 
 * Contributed documents:
-    - SUME VC709 FMC - FMC pinout of NetFPGA SUME vs. Xilinx VC709 
+    - SUME VC709 FMC: FMC pinout of NetFPGA SUME vs. Xilinx VC709 
 
-* For known issues please visit the following link: https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues
+* Contributed cores:
+    - nf_sume_sfp_clk_init: Clock init for the SUME SFP clock (SI5324)
+
+* For known issues please visit the following link:
+
+https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issueses
