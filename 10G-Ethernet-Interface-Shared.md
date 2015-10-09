@@ -1,6 +1,6 @@
 ## Name
 
-nf_10g_interface_shared
+nf_10ge_interface_shared
 
 ## Version
 
@@ -20,7 +20,7 @@ IP core (HW)
 
 ## Location
 
-lib/hw/std/cores/nf_10g_interface_shared_v1_0_0
+lib/hw/std/cores/nf_10ge_interface_shared_v1_0_0
 
 ## Interface Types
 
