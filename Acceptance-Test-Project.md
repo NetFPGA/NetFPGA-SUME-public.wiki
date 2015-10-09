@@ -46,7 +46,7 @@ The NetFPGA Production Test is run in _Server Mode_, wherein the NetFPGA-SUME bo
 * Click the start button (as shown below) and the GUI will show all the tests available 
 ![](press_start.png)
 
-* You can click the "Run Auto Test" button to start the the default test. If any of the bit files are missing, the test will automatically generate them.
+* You can click the "Run Auto Test" button to start the the default test. If any of the bit files are missing, the test will automatically generate them. Note: When starting with a clean repository w/o any bitfiles, this will open a bunch of new windows where you can see the generation one at a time.
 ![](run_auto_test.png)  
 
 * Once the default tests are executed, the status of the tests can be viewed under the Results section.
