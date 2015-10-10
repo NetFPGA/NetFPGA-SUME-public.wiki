@@ -5,7 +5,7 @@ This release contains:
 * Projects
     - Acceptance Test
     - Reference NIC
-- Reference Switch
+    - Reference Switch
 
 * Cores
     - axi_sim_transactor_v1_0_0: drives an AXI Stream slave using stimuli from an AXI grammar formatted text file
