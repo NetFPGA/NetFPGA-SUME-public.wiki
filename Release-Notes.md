@@ -41,6 +41,8 @@ This release contains:
     - interface_reconfig: generate configuration files for hardware tests
     - settings: local machine path and project settings
 
+* Documentation
+
 * Contributed documents:
     - SUME VC709 FMC: FMC pinout of NetFPGA SUME vs. Xilinx VC709 
 
