@@ -75,6 +75,14 @@ Append the following into `/etc/sysctl.conf`
        net.ipv6.conf.default.disable_ipv6=1
        net.ipv6.conf.lo.disable_ipv6=1
 
+## Disable Avahi daemon
+
+Please follow the suggestions in the following link to disable avahi daemon.
+As it interferes with the test infrastructure.
+
+https://ubuntuusertips.wordpress.com/2012/09/13/get-rid-of-avahi-service/
+
+
 ## Additional Required Packages
 
 Depending on how you install the Linux distributions, the operating system can be configured with different set of packages. The following list of packages are needed so that your environment is ready for development for NetFPGA-SUME board. Please install the following packages using package manager that comes with your distribution, e.g. *apt* for Ubuntu.
