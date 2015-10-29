@@ -7,7 +7,7 @@ Follow the instruction below to create a TCAM IP for NetFPGA SUME platform step 
 
 3) Run 'make update' to decompress and update the xapp1151 libraries.
 
-4) Run 'make sim' and find what is the simulation result.
+4) Run 'make sim' and find what is the simulation result. Before run 'make sim', source Vivodo license to run the tool commands.
 
 5) Run 'make' to create IP.
 
