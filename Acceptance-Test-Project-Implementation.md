@@ -172,6 +172,21 @@ The script will generate the hardware of the project under folder hw/project/nf_
 
 Plug-in QTH Loopback board, start vivado Design Suite and open project nf_sume_qth_ibert_example under folder hw/project/nf_sume_qth_ibert_example. Open Hardware Manager and start QTH iBERT Test.
 
+## Host Compatible PCIe Test
+
+The host compatible PCIe test is a simple PCIe test to check if packets 
+can be send form the host to NetFPGA SUME card and vice-versa.
+
+For now, we use the [hardware tests of Reference NIC](Hardware-Tests) project to do the 
+host compatible PCIe Test. Packets are generated at the host using the 
+test infrastructure (that uses scapy). The generated packets at the host 
+are then send to the SUME card using the PCIe interface, 
+reference_pipeline and back to the host.
+ 
+The packets then pass through the Reference NIC pipeline 
+(host -> dma -> input arbiter -> opl -> OQs -> nf_interface -> external loopback-> nf_interface -> arbiter -> opl -> OQs-> dma -> host) 
+
+
 ## FMC iBERT Test
 
 FMC iBERT test utilizes Xilinx iBERT 7-series GTH cores that exercise all 10 GTH lanes on FMC connectors at 12.5Gbps with 156.25Mhz Reference Clock. FMC Loopback board is required to run this project.
@@ -353,17 +368,3 @@ The  GPIO/IIC/UART test the GPIO, IIC and UART peripherals. For the test we requ
 Under Acceptance Test folder, run
 
 `$ make gpio`
-
-### Host Compatible PCIe Test
-
-The host compatible PCIe test is a simple PCIe test to check if packets 
-can be send form the host to NetFPGA SUME card and vice-versa.
-
-For now, we use the [hardware tests of Reference NIC](Hardware-Tests) project to do the 
-host compatible PCIe Test. Packets are generated at the host using the 
-test infrastructure (that uses scapy). The generated packets at the host 
-are then send to the SUME card using the PCIe interface, 
-reference_pipeline and back to the host.
- 
-The packets then pass through the Reference NIC pipeline 
-(host -> dma -> input arbiter -> opl -> OQs -> nf_interface -> external loopback-> nf_interface -> arbiter -> opl -> OQs-> dma -> host) 
