@@ -19,6 +19,7 @@ The tests included in the acceptance_test project are shown as follows:
 * [SATA Loopback Test (SATA III Cross-over Cable required)](#sata-test)
 
 *Note:*  The following tests are not used in the GUI framework
+* [Host Compatible PCIe Test] (#host-compatible-pcie-test)
 * FMC Aurora Loopback Test (FMC Loopback Board required)
 * [FMC iBert Test (FMC Loopback Board required)](#fmc-ibert-test)
 * QTH Aurora Loopback Test (QTH Loopback Board required)
@@ -352,3 +353,17 @@ The  GPIO/IIC/UART test the GPIO, IIC and UART peripherals. For the test we requ
 Under Acceptance Test folder, run
 
 `$ make gpio`
+
+### Host Compatible PCIe Test
+
+The host compatible PCIe test is a simple PCIe test to check if packets 
+can be send form the host to NetFPGA SUME card and vice-versa.
+
+For now, we use the [hardware tests of Reference NIC](Hardware-Tests) project to do the 
+host compatible PCIe Test. Packets are generated at the host using the 
+test infrastructure (that uses scapy). The generated packets at the host 
+are then send to the SUME card using the PCIe interface, 
+reference_pipeline and back to the host.
+ 
+The packets then pass through the Reference NIC pipeline 
+(host -> dma -> input arbiter -> opl -> OQs -> nf_interface -> external loopback-> nf_interface -> arbiter -> opl -> OQs-> dma -> host) 
