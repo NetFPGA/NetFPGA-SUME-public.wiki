@@ -134,7 +134,7 @@ OSError: [Errno 2] No such file or directory
 
 **Question**: The DRAM / QDR test has failed, what should I do?
 
-**Answer**: Try running the test again. The failure is typically caused by a failure of the calibration init process, which is part of the Xilinx memory interface generated (MIG) core. If the problem persists - contact the manufacturer.
+**Answer**: Try running the test again ( refer to [this](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues#title-failed-acceptance-tests) ). The failure is typically caused by a failure of the calibration init process, which is part of the Xilinx memory interface generated (MIG) core. If the problem persists - contact the manufacturer.
 
 **Question**: My board consistently fails the acceptance test, what should I do?
 
