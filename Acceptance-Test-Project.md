@@ -80,9 +80,9 @@ Acceptance Test
     │   └── CPLD and Flash Test
 </pre>
 
-The `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The test requires an external loopback connection, where port 0 is connected to port 1, and port 2 is connected to port 3.
+The `10G Ethernet Loopback Test` requires fibers and 10G SFP+ transceivers. The test **requires an external loopback connection**, where port 0 is connected to port 1, and port 2 is connected to port 3.
   
-**Note: While running the memory tests (DDR's and QDR's), a test may occasionally fail. Try running the test a second time. **
+**Note: While running the memory tests (DDR's and QDR's), a test may occasionally fail ([known issue](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues#title-failed-acceptance-tests)). Try running the test a second time. **
 
 * Optional tests (covered by the Acceptance Test) require dedicated hardware and cables. Some of the hardware required can be easily acquired by users (e.g. a SD card or a crossed SATA cable), other adapters are currently not widely available, though we hope to make their design available online. Information about the cables is provided in the next section.
 
@@ -134,7 +134,7 @@ OSError: [Errno 2] No such file or directory
 
 **Question**: The DRAM / QDR test has failed, what should I do?
 
-**Answer**: Try running the test again ( refer to [this](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues#title-failed-acceptance-tests) ). The failure is typically caused by a failure of the calibration init process, which is part of the Xilinx memory interface generated (MIG) core. If the problem persists - contact the manufacturer.
+**Answer**: Try running the test again (refer to [this](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues#title-failed-acceptance-tests)). The failure is typically caused by a failure of the calibration init process, which is part of the Xilinx memory interface generated (MIG) core. If the problem persists - contact the manufacturer.
 
 **Question**: My board consistently fails the acceptance test, what should I do?
 
