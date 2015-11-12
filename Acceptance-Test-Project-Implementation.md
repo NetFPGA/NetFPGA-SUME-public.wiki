@@ -175,17 +175,16 @@ Plug-in QTH Loopback board, start vivado Design Suite and open project nf_sume_q
 ## Host Compatible PCIe Test
 
 The host compatible PCIe test is a simple PCIe test to check if packets 
-can be send form the host to NetFPGA SUME card and vice-versa.
+can be sent form the host to NetFPGA SUME card and vice-versa.
 
-For now, we use the [hardware tests of Reference NIC](Hardware-Tests) project to do the 
-host compatible PCIe Test. Packets are generated at the host using the 
-test infrastructure (that uses scapy). The generated packets at the host 
-are then send to the SUME card using the PCIe interface, 
-reference_pipeline and back to the host.
+For mean time, use the [hardware tests of Reference NIC](Hardware-Tests) project to conduct the 
+host compatible PCIe Test. 
+Packets are generated at the host using the test infrastructure (that uses scapy). The generated packets at the host are then sent to the SUME card using the PCIe interface, reference_pipeline and back to the host.
  
-The packets then pass through the Reference NIC pipeline 
+The packets pass through the Reference NIC pipeline 
 (host -> dma -> input arbiter -> opl -> OQs -> nf_interface -> external loopback-> nf_interface -> arbiter -> opl -> OQs-> dma -> host) 
 
+Follow the instructions for the [hardware tests of Reference NIC](Hardware-Tests) to test the PCIe interface within the host.
 
 ## FMC iBERT Test
 
