@@ -8,7 +8,7 @@ The Acceptance Test is performed by the NetFPGA-SUME’s Virtex7 FPGA. The statu
 
 By default, the Acceptance Test checks on board interfaces and the SFP+ interfaces. The Acceptance Test provides cover for all interfaces, however some interfaces require additional hardware for testing. We provide more information about this below. 
 
-**Note : Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) before running the test, and make sure to have root privileges.**
+**Note : Please make sure that you have followed the installation procedure as mentioned in the [Reference Operating System Setup Guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) before running the test (e.g. sufficient privileges to access serial ports and a patched [pySerial](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide#patching-pyserial)), and make sure to have root privileges.**
 
 # Running the Acceptance Test
 
