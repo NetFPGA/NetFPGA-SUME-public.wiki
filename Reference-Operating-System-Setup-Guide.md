@@ -171,6 +171,9 @@ In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Tar
 
 ![NetFPGA-SUME Adept Tools Test](OpenNewHardwareTarget.png)
 
+## Access Xilinx Documentation with DocNav (optional)
+see corresponding section in [Reference Operating System Setup Guide for Vivado 2015](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide-(Vivado-2015)#access-xilinx-documentation-with-docnav-optional), method should also work for DocNav as part of Vivado 2014.
+
 ## Installation of Digilent Adept Tools
 
 You need to install Digilent Adept Tools to write bitfiles to the Flash. The on-board Flash is divided into 4 sections and you can configure which section to load the bitfile from when the board is powered up (please refer to the FPGA configuration section of [NetFPGA-SUME Reference Manual](https://reference.digilentinc.com/sume:refmanual#fpga_configuration)). Digilent Adept Tools can be downloaded from Software->Adept2 section on [Digilent Website](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2). You need to download and install both Adept 2.16.1 Runtime and Adept 2.2.1 Utilities. Both of them are distributed in three format: DEB package, RPM package or compressed file with installation scripts. You can use DEB package for Ubuntu distribution.
