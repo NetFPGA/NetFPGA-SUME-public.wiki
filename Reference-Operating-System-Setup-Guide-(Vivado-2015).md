@@ -58,6 +58,26 @@ The following steps are common to all installation modes:
 
 The installation may takes several minutes to half an hour to finish depending on your computer performance.
 
+### Access Xilinx Documentation with DocNav (optional)
+When installing Vivado, at least for Version 2015.4, probably for earlier versions too, you are presented to also install the “DocNav” utility used to access and navigate Xilinx documantation. However on some operating systems (tested with Ubuntu 14.04 LTS 64bit) you cannot simply run DocNav because of missing libraries.
+
+#### Install missing i386 libraries on Ubuntu 14.04 LTS 64bit
+In general to run a 32-bit executable file on a 64-bit multi-architecture Ubuntu system, you have to add the ```i386``` architecture and install the three library packages ```libc6:i386 libncurses5:i386 libstdc++6:i386```.  [source link](http://askubuntu.com/questions/454253/how-to-run-32-bit-app-in-ubuntu-64-bit)  
+To install run `sudo dpkg --add-architecture i386`, run ` sudo apt-get update` and `sudo apt-get install libc6:i386 libncurses5:i386 libstdc++6:i386`
+
+To debug cases of missing libraries it is useful to run ```ldd <failing executable>``` to identify missing libraries and list library paths of present libraries that are loaded for the execution of the program , [source](http://www.mikelachaine.ca/?p=151).  
+To find corresponding packages for the missing libraries, run `dpkg -S libxxx*`, replace the ":amd64" with ":i386" and `sudo apt-get install <packagename>`. Repeat this over and over until ldd said had no "not found" entires.
+
+#### Solution for Ubuntu 14.04.03 LTS 64bit and DocNav from Vivado 2015.4
+the missing packages are  
+```
+sudo apt-get install libstdc++6:i386 libfontconfig1:i386 \
+libXext6:i386 libxext6:i386 libice6:i386 libXrender1:i386 \
+ libglib2.0-0:i386 libsm6:i386 libsm6:i386
+```
+However for other OS and other package managers than dpkg you have to identify the corresponding packages on your own using the above technique.
+
+
 ### Install cable drivers
 
 Once the installer finishes, in a terminal go to Vivado_Install_Dir/data/xicom/cable_drivers/lin64/install_script/install_drivers/install_drivers and execute the script install_drivers as root (see UG973):
