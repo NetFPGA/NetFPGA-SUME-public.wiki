@@ -89,3 +89,10 @@ C_S_AXIS_TUSER_WIDTH: Data width of the slave TUSER bus.
 ## Description
 
 A BRAM based output queues block. It stores per-port (4x SFP+ and 1x PCIe) the outgoing packets and hands over the (per port) packets to the (relevant) 10G interface.
+
+### Note
+
+The output queues have been implemented with no back pressure. Possible drops to the pipeline can happen either to the interfaces core or to the output queues. With implemented back pressure to this core, drops should happen only to the interfaces.
+
+
+
