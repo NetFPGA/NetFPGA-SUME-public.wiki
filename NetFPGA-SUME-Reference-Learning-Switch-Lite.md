@@ -1,10 +1,10 @@
 ## Name
 
-reference_switch
+reference_switch_lite
 
 ## Location
 
-projects/reference_switch
+projects/reference_switch_lite
 
 ## IP Cores
 
@@ -23,7 +23,7 @@ projects/reference_switch
 
 ## Description
 
-The division of the hardware into modules was hinted at in the previous section. Understanding these modules is essential in making the most of the available designs. The reference projects in NetFPGA platform, including the Switch, all follow the same modular structure. This design is a pipeline where each stage is a separate module. 
+The division of the hardware into modules was hinted at in the previous section. Understanding these modules is essential in making the most of the available designs. The reference projects in NetFPGA platform, including the Switch Lite, all follow the same modular structure. This design is a pipeline where each stage is a separate module. 
 
 Packets first enter the device through the **nf_10g_interface** module, which is an IP that combines Xilinx AXI 10G Ethernet subsystem, in addition to an AXI4-Stream adapter. There are 4 such module instances in the design, one per port. The packets arriving from the external SFP ports are processed by the PMA and PCS parts of the 10G Ethernet core, are next read in by Xilinx 10G MAC (within the same core).
 Every incoming packet is annotated with metadata and is finally transformed into 256-bit AXI4-Stream. The TX side follows the exact same path but in the opposite direction.
@@ -41,7 +41,7 @@ be dropped if its output queue is full or almost full. When a packet reaches the
 The **DMA** module serves as a DMA engine for the reference switch design. It  includes Xilinx' PCIe core, a DMA engine and AXI4 Interconnect  module. To the other NetFPGA modules it exposes AXIS (master+slave) interfaces for sending/receiving packets, as well as a AXI4-LITE master interface through which all AXI registers can be accessed from the host (over PCIe). To this end it connects to the axi_interconnect module. 
 *In the Reference Switch Lite design the DMA module is used only for register access*.
 
-The reference Switch design implements a Xilinx Microblaze subsystem, including also a BRAM memory block
+The reference Switch Lite design implements a Xilinx Microblaze subsystem, including also a BRAM memory block
 and its controller. This module is currently used only for clock configuration. For more information, please refer to the Microblaze reference links provided above.
 
 
@@ -53,7 +53,7 @@ Each projects has some features that are verified by doing [Simulation tests](ht
 ### Testing hardware using two or more machines
 To run the test, you need two machines, A and B. Let's say Machine A is equipped with NetFPGA and Machine B is equipped with a third-party 10G dual-port NIC.
 
-Download the reference_switch bitfile from projects/reference_switch/bitfiles/reference_switch.bit. (Refer to Acceptance Test Manual if you don't know how to download the bitfile and/or not setup JTAG cable yet.)
+Download the reference_switch_lite bitfile from projects/reference_switch_lite/bitfiles/reference_switch_lite.bit. (Refer to Acceptance Test Manual if you don't know how to download the bitfile and/or not setup JTAG cable yet.)
 
 Connect Machine A and Machine B using two 10G cables. Assume we use nf0 (the port farthest from the PCI Express) and nf1 on Machine A and eth1 and eth2 on Machine B. Generate packets from eth1 with given MAC addresses (let's say, dest-MAC = x and src-MAC = y). Check that all the NetFPGA physical ports send back the packet. Then, generate from eth2 packets with dest-MAC = y and src-MAC = x. You will be able to see that only nf0 will forward back packets.
 
@@ -61,7 +61,7 @@ Connect Machine A and Machine B using two 10G cables. Assume we use nf0 (the por
 * Critical messages of the following type should be ignored, as this is handles outside the block design: [BD 41-1348] Reset pin /dma_sub/axi_interconnect_0/M00_ARESETN (associated clock /dma_sub/axi_interconnect_0/M00_ACLK) is connected to asynchronous reset source /axis_datapath_aresetn.
 This may prevent design from meeting timing. Please add Processor System Reset module to create a reset that is synchronous to the associated clock source /axis_datapath_aclk.
 
-* Warnings of the following type should currently be ignored, it is a known issue with the block design which does not affect the functionality: [Synth 8-689] width (12) of port connection 'M00_AXI_araddr' does not match port width (32) of module 'control_sub' ["/root/NetFPGA-SUME-dev/projects/reference_switch/hw/hdl/top.v":674]
+* Warnings of the following type should currently be ignored, it is a known issue with the block design which does not affect the functionality: [Synth 8-689] width (12) of port connection 'M00_AXI_araddr' does not match port width (32) of module 'control_sub' ["/root/NetFPGA-SUME-dev/projects/reference_switch_lite/hw/hdl/top.v":674]
 
 * Any questions regarding RIFFA DMA and associated warnings should be referred to the RIFFA development team. 
 Note that the design currently uses the DMA only for register access. 
