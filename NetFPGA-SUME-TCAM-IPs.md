@@ -11,6 +11,6 @@ Follow the instruction below to create a TCAM IP for NetFPGA SUME platform step 
 
 5) Run 'make' to create IP.
 
-If it is succeeded, now users can call the TCMP IP in the project for block design and ip creation.
+If it is succeeded, now users can call the TCAM IP in the project for block design and ip creation.
 
 To create a CAM IP for SUME platform, go to NetFPGA-SUME-live/lib/hw/xilinx/cores/cam_v1_0_0/. And, repeat 1) to 5) as above.
