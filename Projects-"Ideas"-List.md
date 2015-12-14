@@ -6,16 +6,6 @@ Please do contact us before starting on it though - sometimes items remain on th
 
 ## Ideas List
 
-### TCAM based Reference Switch design
-
-**Decription**: Xilinx does not provide a TCAM IP for Virtex-7.  Using hacked modules, such as the TCAM used for NetFPGA-10G creates a licensing issue (for distribution as open source).
-The goal of this project is to design an open source TCAM for NetFPGA-SUME and to implement it in the reference-switch design. 
-
-**Technical contact**: NetFPGA Dev team, Cambridge
-
-**Requirements:**
-
-* Verilog knowledge
 
 ### Open source CPLD design
 
