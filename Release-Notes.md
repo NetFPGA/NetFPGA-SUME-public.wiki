@@ -1,3 +1,33 @@
+## _NetFPGA SUME v1.1.0_
+
+This release contains:
+
+
+* Projects
+
+ - reference_switch          ( uses a CAM based output port lookup) -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Reference-Learning-Switch)
+
+ - reference_switch_lite     ( uses register based output port lookup) -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Reference-Learning-Switch-Lite)
+
+     (**Note :** *The reference_switch_lite was the reference_switch project in release 1.0.0* )
+    
+* Cores
+ - cam_v1_0_0 : a CAM core based on Xilinx's xapp1151 core -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-TCAM-IPs) 
+
+ - tcam_v1_0_0 : a TCAM core based on Xilinx's xapp1151 core -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-TCAM-IPs)
+ 
+ - switch_output_port_lookup_v1_0_0: learning switch output port lookup, with CAM based lookup table, with registers
+
+* Bug Fix
+ - Fixing a typo error in multiple cores, where "+ +" appears instead of "+" in various counters.
+
+* For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).
+
+  The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).
+
+  The procedure to open new issue tickets can be viewed [here] (https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).
+
+
 ## _NetFPGA SUME v1.0.0_
 
 This release contains:
