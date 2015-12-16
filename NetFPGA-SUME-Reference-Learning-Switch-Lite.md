@@ -48,7 +48,81 @@ and its controller. This module is currently used only for clock configuration. 
 
 ### Testing
 
-Each projects has some features that are verified by doing [Simulation tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Simulations) and [HW tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Hardware-Tests). The test infrastructure is based on the python. You can find the tests inside the <tt>projects/{project_name}/test</tt> folder.
+1. Make sure you clone the latest version of the NetFPGA package. Please ensure that you have the necessary packages installed. The current testing infrastructure is Python based.
+<pre>
+git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
+</pre>
+
+2. Make sure the ~/tools/settings.sh file is updated in your system. 
+
+ Check if the variables like <tt>SUME_FOLDER, NF_DESIGN_DIR </tt> are set in the right path, e.g.:
+<pre>
+export NF_PROJECT_NAME=reference_switch_lite
+</pre> 
+ Try to do an <tt>echo $SUME_FOLDER </tt>, <tt> echo $NF_DESIGN_DIR </tt> refer to the path you want.
+
+ To set up the environment variables, source both relevant settings files, e.g.:
+<pre>
+source ~/NetFPGA-SUME-live/tools/settings.sh
+source /opt/Xilinx/Vivado/2014.4/settings64.sh
+</pre>
+
+3. Do a make cores.
+<pre>
+[root@nf-test109 ~]# cd $SUME_FOLDER 
+[root@nf-test109 NetFPGA-SUME-live]# make 
+</pre>
+
+4. Program the FPGA with the right bitfile using XMD (Xilinx tool).
+
+ * If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
+<pre>
+[root@nf-test109 reference_switch_lite]# cd bitfiles
+[root@nf-test109 bitfiles]# xmd
+</pre>
+ On the xmd console, use `fpga -f reference_switch_lite.bit` to program the FPGA with the bitfile. Reboot the machine. 
+
+ * If you want to create your own bitfile and run the Hardware tests:
+<pre>
+[root@nf-test109 reference_switch_lite]# make
+[root@nf-test109 reference_switch_lite]# cd bitfiles
+[root@nf-test109 bitfiles]# xmd
+</pre>
+ On the xmd console, use `fpga -f reference_switch_lite.bit` to program the FPGA with the bitfile. Reboot the machine. 
+
+5. Check if the bit file is loaded using the following command. 
+<pre>
+[root@nf-test109 scripts]# lspci –vxx | grep Xilinx
+</pre>
+ If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as mentioned earlier.
+
+6. Build the driver for the NetFPGA SUME board.
+<pre>
+[root@nf-test109 ~]# cd $DRIVER_FOLDER
+[root@nf-test109 sume_riffa_v1_0_0]# make all
+[root@nf-test109 sume_riffa_v1_0_0]# make install
+[root@nf-test109 sume_riffa_v1_0_0]# modprobe sume_riffa
+</pre>
+
+ Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces. 
+
+7. Running the test
+
+ The top level file <tt>nf_test.py</tt> file can be found inside <tt>NetFPGA-SUME-live/tools/scripts</tt>. Tests are run using the <tt>nf_test.py</tt> command followed by the arguments indicating if it is a hardware or simulation test and what is the specific test that we would like to run. So when running the test, test mode should be specified (<tt>sim</tt> or <tt>hw</tt>). For instance:
+<pre>
+[root@nf-test109 scripts]#./nf_test.py hw --major learning --minor sw 
+</pre>
+or
+<pre>
+[root@nf-test109 scripts]#./nf_test.py sim --major learning --minor sw 
+</pre>
+ For a complete list of arguments type <tt>./nf_test.py --help</tt>.
+
+You can find more information related to hardware and simulation tests here: 
+* [Simulation tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Simulations)
+* [HW tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Hardware-Tests). 
+
+The test infrastructure is based on the python. You can find the tests inside the <tt>projects/{project_name}/test</tt> folder.
 
 ### Testing hardware using two or more machines
 To run the test, you need two machines, A and B. Let's say Machine A is equipped with NetFPGA and Machine B is equipped with a third-party 10G dual-port NIC.
