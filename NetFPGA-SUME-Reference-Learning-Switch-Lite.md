@@ -67,7 +67,7 @@ source ~/NetFPGA-SUME-live/tools/settings.sh
 source /opt/Xilinx/Vivado/2014.4/settings64.sh
 </pre>
 
-3. Do a make cores.
+3. Do a `make` only the first time when you have a fresh repository. It is not necessary to repeat this `make` every time you want to build a new project unless you have made any changes to the IP cores. 
 <pre>
 [root@nf-test109 ~]# cd $SUME_FOLDER 
 [root@nf-test109 NetFPGA-SUME-live]# make 
