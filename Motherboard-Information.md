@@ -8,6 +8,7 @@ The motherboard selection can be important when using the PCIe interface on the 
     <tr>
         <td><b>Model</b></td>
         <td><b>CPU</b></td>
+        <td><b>Chipset</b></td>
         <td><b>BIOS version</b></td>
         <td><b>Reported by</b></td>
         <td><b>Notes</b></td>
@@ -15,6 +16,7 @@ The motherboard selection can be important when using the PCIe interface on the 
     <tr>
         <td><a href="http://www.asus.com/uk/Motherboards/Z87A/">ASUS Z87A</a></td> 
         <td>Intel i7-4770 Haswell CPU @3.4GHz </td> 
+         <td> </td>
       <td> 1609</td>
         <td> University of Cambridge </td>
         <td> </b>
@@ -22,7 +24,8 @@ The motherboard selection can be important when using the PCIe interface on the 
     </tr>
     <tr>
         <td><a href="http://www.supermicro.co.uk/products/motherboard/Xeon/C600/X10DAi.cfm">Supermicro X10DAi</a></td>  
-       <td>Intel E5-2643 v3 (Haswell) </td>     
+       <td>Intel E5-2643 v3 (Haswell) </td> 
+         <td> </td>    
         <td> </td>
         <td> University of Cambridge </td>
         <td>  </b>
@@ -31,6 +34,7 @@ The motherboard selection can be important when using the PCIe interface on the 
     <tr>
         <td><a href="http://www.supermicro.co.uk/products/motherboard/Xeon/C600/X10DRG-Q.cfm">Supermicro X10DRG-Q</a></td>  
        <td>Intel E5-2667 v3 (Haswell) </td>     
+         <td> </td>
         <td> </td>
         <td> University of Cambridge </td>
         <td>  </b>
@@ -38,32 +42,45 @@ The motherboard selection can be important when using the PCIe interface on the 
     </tr>
     <tr>
         <td><a href="http://www.supermicro.co.uk/products/motherboard/Xeon/C600/X9DRG-QF.cfm">Supermicro X9DRG-QF</a></td>  
-       <td>Intel E5-2620 v3 (Haswell) @2.0GHz </td>     
+       <td>Intel E5-2620 v3 (Haswell) @2.0GHz </td>   
+         <td> </td>
         <td> </td>
         <td> Technion</td>
         <td>  </b>
 </td>
     </tr>
    <tr>
+        <td><a href="http://www.dell.com/us/business/p/poweredge-r630/pd">Dell R630</a></td> 
+        <td>Intel(R) Xeon(R) CPU E5-2630 v3 @ 2.40GHz</td> 
+        <td> Intel Corporation Haswell-E PCI Express Root Port </td>
+        <td> </td>
+        <td> Cornell University </td>
+        <td> </b>
+</td>
+    </tr>
+   <tr>
         <td><a href="http://www.dell.com/uk/business/p/poweredge-r720/pd">Dell R720</a></td> 
-        <td>Intel E5-2630 v2 (Ivy Bridge) @2.6GHz </td> 
-      <td> </td>
+        <td>Intel E5-2630 v2 (Ivy Bridge) @2.6GHz </td>
+        <td> </td>
+        <td> </td>
         <td> UCL/University of Cambridge </td>
         <td> </b>
 </td>
     </tr>
    <tr>
         <td><a href="http://www.dell.com/uk/business/p/poweredge-r730/pd">Dell R730</a></td> 
-        <td>E5-2695 v3 @2.30GHz</td> 
-      <td>A06</td>
+        <td>E5-2695 v3 @2.30GHz</td>
+        <td> </td> 
+        <td>A06</td>
         <td> University of Cambridge </td>
         <td> </b>
 </td>
     </tr>
 <tr>
         <td><a href="http://www.asrock.com/mb/AMD/Fatal1ty%20FM2A88X+%20Killer/">Fatal1ty FM2A88X+ Killer</a></td> 
-        <td>AMD A10-7850K Kaveri 12 Compute Cores (4C+8G) 3.7GHz Socket FM2+ </td> 
-      <td> </td>
+        <td>AMD A10-7850K Kaveri 12 Compute Cores (4C+8G) 3.7GHz Socket FM2+ </td>
+        <td> </td> 
+        <td> </td>
         <td> Chung-Yuan Christian University, Taiwan </td>
         <td> </b>
 </td>
@@ -71,7 +88,8 @@ The motherboard selection can be important when using the PCIe interface on the 
 <tr>
         <td><a href="https://www.asus.com/in/Motherboards/H97PRO/">ASUS H97-Pro</a></td> 
         <td>Intel Core i7-4790 Processor (8M Cache @ 3.6 GHz)</td> 
-      <td> </td>
+        <td> </td>
+        <td> </td>
         <td> Chung-Yuan Christian University, Taiwan </td>
         <td> </b>
 </td>
@@ -85,6 +103,7 @@ These motherboards are known to be **incompatible** or have suffered some other 
     <tr>
         <td><b>Model</b></td>
         <td><b>CPU</b></td>
+        <td><b>Chipset</b></td>
         <td><b>Bios version</b></td>
         <td><b>Reported by</b></td>
         <td><b>Details of failure</b></td>
@@ -92,6 +111,7 @@ These motherboards are known to be **incompatible** or have suffered some other 
     <tr>
         <td><a href="http://www.intel.com/p/en_US/support/highlights/server/sb-s2600ip">Intel S2600IP</a></td>  
       <td>Intel E5 Sandy Bridge</td>
+       <td></td>
        <td></td>
         <td> University of Cambridge </td>
         <td> Sandy bridge cores will only run as PCIe Gen.2. BIOS update did not eliminate the problem. Refer to <a href="http://www.intel.com/support/motherboards/server/sb/CS-033827.htm">Intel Errata</a> </b>
