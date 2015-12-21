@@ -1,7 +1,7 @@
 Follow the instruction below to create a **TCAM IP** for NetFPGA SUME platform step by step. The TCAM IPs created by the instruction is based on SRL only to support Ternary mode. More detailed information of the TCAM can be found on [xapp1151_Param_CAM.pdf](http://www.xilinx.com/support/documentation/application_notes/xapp1151_Param_CAM.pdf). TCAM IPs on SUME platform are separated into TCAM and CAM, but they are almost same and share the libraries.
 
 
-1. At first, users need to find and download _xapp1151_ module on [Xilinx web site](http://www.xilinx.com/). After searching _xapp1151_, **xapp1151_Param_CAM.zip** and related documents can be downloaded from the web site.
+1. At first, users need to find and download _xapp1151_ module on [Xilinx web site](http://www.xilinx.com/). After searching _xapp1151_, **xapp1151_Param_CAM.zip** (version with date 05/30/2015 has MD5 Hash: 6be01d037f11f906863c07366ca2bbe8) and related documents can be downloaded from the web site.
 
 2. Copy **xapp1151_Param_CAM.zip** into the `NetFPGA-SUME-live/lib/hw/xilinx/cores/tcam_v1_0_0/` and go to the `tcam_v1_0_0/` directory.
 
