@@ -101,12 +101,14 @@ source /opt/Xilinx/Vivado/2014.4/settings64.sh
 </pre>
  If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as mentioned earlier.
 
-6. Build the driver for the NetFPGA SUME board.
+6. Build the driver for the NetFPGA SUME board and check if the built kernel module is loaded.
+When building as non-root user you need to append `sudo` to all commands of the `modules_install` target. 
 <pre>
 [root@nf-test109 ~]# cd $DRIVER_FOLDER
 [root@nf-test109 sume_riffa_v1_0_0]# make all
 [root@nf-test109 sume_riffa_v1_0_0]# make install
 [root@nf-test109 sume_riffa_v1_0_0]# modprobe sume_riffa
+[root@nf-test109 sume_riffa_v1_0_0]# lsmod sume_riffa
 </pre>
 
  Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces. 
