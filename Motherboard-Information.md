@@ -113,7 +113,7 @@ These motherboards are known to be **incompatible** or have suffered some other 
         <td>Intel E5-2630 v2 (Ivy Bridge) @2.6GHz </td>
         <td> </td>
         <td> </td>
-        <td> UCL/University of Cambridge </td>
+        <td> UCL/University of Cambridge/Cornell </td>
         <td> This platform was tested at UCL by members of the Cambridge team, and was ok. However, other members of the community (e.g. Cornell), experienced problems working with this platform, with regards to PCIe. The problem manifests as a (BIOS) link training failure.</b>
 </td>
     </tr>
