@@ -59,15 +59,6 @@ The motherboard selection can be important when using the PCIe interface on the 
 </td>
     </tr>
    <tr>
-        <td><a href="http://www.dell.com/uk/business/p/poweredge-r720/pd">Dell R720</a></td> 
-        <td>Intel E5-2630 v2 (Ivy Bridge) @2.6GHz </td>
-        <td> </td>
-        <td> </td>
-        <td> UCL/University of Cambridge </td>
-        <td> </b>
-</td>
-    </tr>
-   <tr>
         <td><a href="http://www.dell.com/uk/business/p/poweredge-r730/pd">Dell R730</a></td> 
         <td>E5-2695 v3 @2.30GHz</td>
         <td> </td> 
@@ -115,6 +106,15 @@ These motherboards are known to be **incompatible** or have suffered some other 
        <td></td>
         <td> University of Cambridge </td>
         <td> Sandy bridge cores will only run as PCIe Gen.2. BIOS update did not eliminate the problem. Refer to <a href="http://www.intel.com/support/motherboards/server/sb/CS-033827.htm">Intel Errata</a> </b>
+</td>
+    </tr>
+  <tr>
+        <td><a href="http://www.dell.com/uk/business/p/poweredge-r720/pd">Dell R720</a></td> 
+        <td>Intel E5-2630 v2 (Ivy Bridge) @2.6GHz </td>
+        <td> </td>
+        <td> </td>
+        <td> UCL/University of Cambridge </td>
+        <td> This platform was tested at UCL by members of the Cambridge team, and was ok. However, other members of the community (e.g. Cornell), experienced problems working with this platform, with regards to PCIe. The problem manifests as a (BIOS) link training failure.</b>
 </td>
     </tr>
 </table>
