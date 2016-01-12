@@ -1,4 +1,4 @@
-These are the people who have contributed code that is part of the NetFPGA SUME source tree. We thank them for their efforts in the service of the NetFPGA project.
+These are the people who have helped the NetFPGA project in the last years. We thank them for their efforts in the service of this project.
 
 (in alphabetical order by last name):
 
