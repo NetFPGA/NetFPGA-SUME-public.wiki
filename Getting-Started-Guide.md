@@ -23,6 +23,7 @@ To do any development you will need the Xilinx Vivado Design Suite. Please note 
 ### Xilinx IP Core License
 
 In order to build bitstreams, you must have a valid license for Xilinx 10G MAC.
+For more information on how to acquire and install, see [Licensing Page](Licensing)
 
 ### Network Cables
 
