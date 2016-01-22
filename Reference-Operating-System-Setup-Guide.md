@@ -171,6 +171,9 @@ In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Tar
 
 ![NetFPGA-SUME Adept Tools Test](OpenNewHardwareTarget.png)
 
+## Install / Check Xilinx Licenses
+see [Licensing](licensing) page.
+
 ## Access Xilinx Documentation with DocNav (optional)
 see corresponding section in [Reference Operating System Setup Guide for Vivado 2015](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide-(Vivado-2015)#access-xilinx-documentation-with-docnav-optional), method should also work for DocNav as part of Vivado 2014.
 
