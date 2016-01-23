@@ -22,7 +22,7 @@ As a general remark when debugging licensing issues: The core affected by the li
 The 10GEMAC IP contains the PCS PMA IP and no separate license is necessary. However this was different for very early versions of Vivado.
 
 ## Change NIC interface name
-This guide is was tested on Ubuntu 14.04 LTS.
+This guide is was tested on Ubuntu 14.04 LTS. Adapted from [this](http://askubuntu.com/questions/217635/how-to-rename-an-ethernet-interface) post on askubuntu.com.
 If missing create `/etc/udev/rules.d/70-persistent-net.rules` and add a line similar to  
 `SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="xx:xx:xx:xx:xx:xx", NAME="eth0"` and reboot your system.
 If this is your only NIC, change your network configuration accordingly i.e. edit `/etc/network/interfaces` or use network manager to do so.
