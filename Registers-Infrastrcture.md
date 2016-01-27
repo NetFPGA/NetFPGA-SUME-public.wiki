@@ -43,6 +43,9 @@ The registers generation is conducted by using these 2 files. To use the generat
         - RWA - Read/Write by HW and SW
         - RWCR - Read/Write clear on read
         - RWCW - Read/Write clear on write
+        - ROI - Read Only, Indirect
+        - RWSI - Read/Write by SW only, Indirect
+        - RWI - Read/Write by HW and SW, Indirect
 
     - Valid for sub-modules (Col I) - To be used when multiple sub-modules are included within the same top module (e.g. Rx queue, Tx queue under 10G Interface module). Reserved for Future Use (RFU).
 
@@ -53,6 +56,61 @@ The registers generation is conducted by using these 2 files. To use the generat
     - Each register may have multiple fields, i.e. each bit or a range of bit may serve a different function. An example is a counter register, where bits [30:0] indicate the counter value and bit 31 is an overflow bit. Registers are marked in blue and fields in white. Fields are not generated as separate buses to the user's logic, rather they are part of their register's bus, thus (currently) the use is in the spreadsheet is for documentation only.
 
 - Last: Press "Generate Registers" (B2)
+
+### Indirect Access
+
+Indirect access to memories is defined by two parts of the spreadsheet: indirect registers and indirect memories.
+
+Indirect registers should not be altered (though their address may be changed). They should be used as follows:
+ 
+* IndirectAddress - Address of an indirect access. Bits [31:28] are the base address of the selected memory.
+
+* IndirectWrData - Data to be written in an indirect write access. 
+ 
+* IndirectReply - Data returned from an indirect read access.
+
+* IndirectConfig - Configures the indirect command, including: 
+
+   - IndirectAddressIncrement - If multiple write commands are required, this is the address increment between each access   
+
+   - IndirectWriteType - Type of write access: wait states (wait a certain number of cycles before the next action) or transfer acknowledge (wait to an acknowledgement signal, indicated by <mem_name>_reply_valid)
+        
+   -  IndirectTimeout - For a read transaction or a write transaction using transfer acknowledge, this is the command timeout. For a write transaction using wait states, this is the number of wait states.
+       
+   - IndirectRepeatCount - Number of time a write command is executed. A read command is always executed only once.
+
+* IndirectCommand - Sets the indirect command, including:
+
+   - IndirectTrigger - Starts (triggers) the indirect command. The field is set back to 0 when the command is completed.
+
+   - IndirectType - Read or Write command type.
+
+   - IndirectCommandStatus - Indicates whether the last command succeeded (0) or failed on timeout (1). Valid only when IndirectTrigger is 0.
+
+
+The list of memories that require indirect access from within the module is defined at the bottom of the spreadsheet. **The list of memories must always come after the last register**. It is possible to omit the list of memories, if no indirect access is required.
+
+The fields used for memories definition are as follows:
+
+* Block name (Col A) - the name of the module/core (where the registers are instantiated)
+
+* Memory name (Col B) - must be a single word. These will be used to generate memory-specific signals.
+
+* Address offset (Col C) - Not required, leave blank.
+
+* Description (Col D) - Memory description. Needs to be informative (for documentation purposes).
+
+* Type (Col E) - Type of the entry : Must be "Mem"
+
+* Bits (Col F) - which data bits are used by the memory (by default can set to 31:0). 
+
+* Endian type (Col G) - choose the endianness type for your register, i.e Little or Big.
+
+* Address Bits (Col H) - which address bits are used by the memory (by default can set to 31:0). 
+
+* Valid for sub-modules (Col I) - To be used when multiple sub-modules are included within the same top module. Reserved for Future Use (RFU).
+
+* Base Address (Col J) - Memory base address. Bits [31:28] are used to distinguish between different memories.
 
 ## Step 2: generate python script
 
@@ -95,8 +153,12 @@ Please refer to the example reference cores to see how these files are placed an
 
 - Synchronization stage is not implemented under current infrastructure. User need to eliminate asynchronous clock within the register interface if there is any. This decision offers the user the feasibility of been avoid using unnecessary synchronization stage if required.
 
+- Indirect access was tested under a limited number of scenarios, and is not fully verified.
+
+- Indirect access currently supports up to 32-bit address access. To access over 32 bit, it is currently recommended
+to manually change the _cpu_regs.v file. This is as most memories currently require less than 32-bit address, thus saving logic (extra registers etc.)
+
 - Unsupported Features:
-    - Indirect access and tables are currently not supported
     - Generation of RTF/documentation file is currently unsupported
     - Generation of a simulation testbench for the registers is currently not supported.
     - Configurable file names and folders are not supported
