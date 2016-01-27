@@ -85,6 +85,15 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td> </b>
 </td>
     </tr>
+<tr>
+        <td><a href="https://www.asus.com/Motherboards/MAXIMUS-VIII-GENE/">ASUS MAXIMUS VIII GENE</a></td> 
+        <td>Intel Core™ i7-6700K Processor @ 4.00GHz x8</td> 
+        <td>Intel® Z170</td>
+        <td>1202</td>
+        <td>University of Cambridge</td>
+        <td> </b>
+</td>
+    </tr>
 </table>
 
 
