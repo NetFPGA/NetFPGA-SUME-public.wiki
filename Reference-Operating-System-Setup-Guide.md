@@ -118,7 +118,10 @@ Here are the list of mandatory packages:
 | patch | apt-get install patch | for patching files |
 | vim | apt-get install vim | for vim users |
 
-## Patching pySerial
+## Patching pySerial 
+
+#### Note : (Please skip this step if you are using release 1.2.0 or newer)
+
 Open `/usr/lib/python2.7/dist-packages/serial/tools/list_ports_posix.py` 
 
 Insert the following line after line 67:
