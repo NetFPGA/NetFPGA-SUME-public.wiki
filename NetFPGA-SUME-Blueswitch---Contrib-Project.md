@@ -28,7 +28,7 @@ The Blueswitch has been implemented with three rules, destination mac address, d
 4. Run `make sim_port`.
 
 
-## HW Implementation
+## FPGA Implementation
 
 The Blueswitch HW implementation tool chain is almost same with the reference projects. To create a bit of the Blueswitch HW, go to [the Blueswitch contrib-project directory](https://github.com/NetFPGA-SUME-live/blob/master/contrib-projects/blueswitch/sim/Makefile) `$SUME_FOLDER/contrib-projects/blueswitch`.
 
@@ -43,7 +43,12 @@ Run `make` will create a bit file to program the FPGA. If a user want to know th
 
 ## HW Test
 
-For the Blueswitch HW test, we set up two host PC machines, PC A and PC B. 
+For the Blueswitch HW test, we set up two host PC machines, PC A and PC B. PC A installs a commodity two-port 10G-NIC card and a NetFPGA-SUME board and PC B installs a commodity two-port 10G-NIC card. For the HW test, the NIC cards and the SUME-NetFPGA board are connected through fiber optical cables. In this case, one port of the NIC in PC A is connected to the port 0 of the SUME-NetFPGA board and one port of the NIC in PC B is connected to the port 1 of the SUME-NetFPGA board (*The SUME-NetFPGA port closest to the mother board is port 3.*). Useful information about general SUME-NetFPGA HW Test can be found in [the wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Hardware-Tests). 
+
+After creating the Blueswitch bit file in previous step, FPGA Implementation, go to [the test directory](https://github.com/NetFPGA-SUME-live/blob/master/contrib-projects/blueswitch/test) and run 
+
+`# bash run_loag_image.sh ../bitfiles/system.bit`
+
 
 
 *[1] [Blueswitch: Enabling Provably Consistent Configuration of Network Switches](http://dl.acm.org/citation.cfm?id=2772728), ANCS '15 Proceedings of the Eleventh ACM/IEEE Symposium on Architectures for networking and communications systems.*
