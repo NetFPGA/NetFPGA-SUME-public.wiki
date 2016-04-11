@@ -1,3 +1,5 @@
+## *Note that this page is under construction. All the links and description may not work as expected.*
+
 ## Blueswitch - Contribute Project
 Blueswitch is a [contrib-project](https://github.com/NetFPGA/NetFPGA-SUME-live/tree/master/contrib-projects) implemented on the NetFPGA-SUME platform. The Blueswitch is a switch implementing multi-table to make it compliant  with an OpenFlow switch of OpenFlow protocol version 1.1 or later. It also implements with shadow tables to address inconsistent problems in the per-packet forwarding process. The Blueswitch works were originally presented in 2015 ANCS conference[1]. More detailed architecture and experiment results can be found in [1].
 
@@ -15,12 +17,33 @@ Before users start the Blueswitch project, they need to setup the basic configur
 
 ## Simulation
 
+The Blueswitch has been implemented with three rules, destination mac address, destination IP address, and destination IP port number. The project simulation environment provides simple four test cases for each of the rules and one rule-miss case. To run the simulation, go to [the simulation directory](https://github.com/NetFPGA-SUME-live/tree/master/contrib-projects/blueswitch) `$SUME_FOLDER/contrib-projects/blueswitch/sim`. In the [`Makefile`](https://github.com/NetFPGA-SUME-live/blob/master/contrib-projects/blueswitch/sim/Makefile), you can file four simulation cases. [The test vector directory](https://github.com/NetFPGA-SUME-live/blob/master/contrib-projects/blueswitch/sim/tv) includes all test vectors to run the simulation. More simulation cases and vectors can be created by following [NetFPGA SUME Simulations](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Simulations).
+
+1. Run `make sim_miss`.
+
+2. Run `make sim_ip`.
+
+3. Run `make sim_mac`.
+
+4. Run `make sim_port`.
+
 
 ## HW Implementation
+
+The Blueswitch HW implementation tool chain is almost same with the reference projects. To create a bit of the Blueswitch HW, go to [the Blueswitch contrib-project directory](https://github.com/NetFPGA-SUME-live/blob/master/contrib-projects/blueswitch/sim/Makefile) `$SUME_FOLDER/contrib-projects/blueswitch`.
+
+Run `make` will create a bit file to program the FPGA. If a user want to know the architecture of the Blueswitch HW, open the Vivado project file system.xpr after completing the implementation, which will take around an hour depending on a PC machine where you run the tool chain. 
+
+1. Go to the Blueswitch project directory. Run `make'.
+
+2. After completing the implementation, run `vivado` in GUI mode. Open the created project `system.xpr` in $SUME_FOLDER/contrib-projects/blueswitch/hw/project/.
+
+3. Also, after completing the implementation process, a bit file for the Blueswitch HW test should be found in the [`$SUME_FOLDER/contrib-projects/blueswitch/bitfile`](https://github.com/jhhan/NetFPGA-SUME-live/blob/master/contrib-projects/blueswitch/bitfile/).
 
 
 ## HW Test
 
+For the Blueswitch HW test, we set up two host PC machines, PC A and PC B. 
 
 
-[1] [Blueswitch: Enabling Provably Consistent Configuration of Network Switches](http://dl.acm.org/citation.cfm?id=2772728), ANCS '15 Proceedings of the Eleventh ACM/IEEE Symposium on Architectures for networking and communications systems.
+*[1] [Blueswitch: Enabling Provably Consistent Configuration of Network Switches](http://dl.acm.org/citation.cfm?id=2772728), ANCS '15 Proceedings of the Eleventh ACM/IEEE Symposium on Architectures for networking and communications systems.*
