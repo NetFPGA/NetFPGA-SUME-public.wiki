@@ -44,6 +44,9 @@ The **DMA** module serves as a DMA engine for the reference switch design. It  i
 The reference Switch Lite design implements a Xilinx Microblaze subsystem, including also a BRAM memory block
 and its controller. This module is currently used only for clock configuration. For more information, please refer to the Microblaze reference links provided above.
 
+### Latency
+
+The average port-to-port latency of the switch is 823ns. Most of the latency is contributed by the 10GE Ethernet port. Refer to [Xilinx PG157](http://www.xilinx.com/support/documentation/ip_documentation/axi_10g_ethernet/v3_0/pg157-axi-10g-ethernet.pdf) for more details on 10GE port IP.
 
 
 ### Testing
