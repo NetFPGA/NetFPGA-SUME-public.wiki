@@ -99,9 +99,10 @@ The following shows the tree structure of the test folder.
         └── setup
 </pre>
 
-2. <tt>connections</tt> is the connections folder, where connections file for the project can be placed.
-A connection file specifies how the network interfaces are physically connected. The connection file is formatted with one connection per line, where the connection is specified by <tt>nfX:ethY</tt>, denoting that the interface <tt>nfX</tt> should be physically connected to <tt>ethY</tt>.<tt>nfX</tt> are the interfaces of NetFPGA and <tt>ethY</tt> are the interfaces of 10G NIC. 
-
+2. `connections` is the connections folder, where connections file for the project can be placed.
+A connection file specifies how the network interfaces are physically connected. The connection file is formatted with one connection per line, where the connection is specified by <tt>nfX:ethY</tt>, denoting that the interface <tt>nfX</tt> should be physically connected to <tt>ethY</tt>.<tt>nfX</tt> are the interfaces of NetFPGA and <tt>ethY</tt> are the interfaces of 10G NIC.  
+   
+ie. For hw tests in reference_nic, the <tt>nfX</tt> are connected to <tt>ethX</tt> interfaces, the corresponding <tt>conn</tt> file will have the following configuration.   
 <pre>
 nf0:nf0
 nf1:nf1
@@ -111,7 +112,7 @@ nf3:nf3
 
 ![](hw_loopback.jpg)
 
-For tests in reference_nic, reference_switch, reference_switch_lite, reference_router <tt>nfX</tt> are connnected to <tt>ethX</tt> interfaces, the corresponding <tt>conn</tt> file will have the following configuration.
+For hw tests in reference_switch, reference_switch_lite, reference_router, the <tt>nfX</tt> are connnected to <tt>ethX</tt> interfaces, the corresponding <tt>conn</tt> file will have the following configuration.
 
 <pre>
 nf0:eth2
@@ -126,13 +127,13 @@ nf3:
 
 You can check the interfaces' configuration of your system using the following script: <pre>~/NetFPGA-SUME-live/tools/scripts/interface_config/nf_interface_config.py</pre> This is used to create customized <tt>conn</tt> and <tt>setup</tt> configuration files based on your interfaces. The generated <tt>conn</tt> and <tt>setup</tt> files need to be placed in the projects's test folder, replacing the existing <tt>conn</tt> and <tt>setup</tt> files. 
 
-3. <tt>global</tt> is the folder which contains the <tt>setup</tt> script. The script is used to configure the IP address for the interfaces while running the hardware tests. The IP's are hard-coded in this file.
+3. `global` is the folder which contains the <tt>setup</tt> script. The script is used to configure the IP address for the interfaces while running the hardware tests. The IP's are hard-coded in this file.
 But the user has to remain concious that they will have to change the file if their interfaces are different(having a different <tt>X</tt> in <tt>ethX</tt>) or if they want to configure different IP address for the interfaces.
 
 4. All the tests for the project have a specific naming convention. Test directories should be named <tt>both_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run in both simulation and hardware,
 <tt>hw_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run only on hardware and <tt>sim_&lt;major&gt;_&lt;minor&gt;</tt> if they can be run only as simulation. Neither major or minor can have underscores in their name, nor can they be left blank. Inside each specific test folder, there is a <tt>run.py</tt>.
 
-5. <tt>run.py</tt> is the executable scripts which runs the test. The  <tt>run.py</tt> calls other functions in the <tt>NFTest</tt> library. It is important to know what arguments needs to be passed to the  <tt>run.py</tt> along with the tests, so that the system can perform the tests as simulation only, hardware only or both.
+5. `run.py` is the executable scripts which runs the test. The  <tt>run.py</tt> calls other functions in the <tt>NFTest</tt> library. It is important to know what arguments needs to be passed to the  <tt>run.py</tt> along with the tests, so that the system can perform the tests as simulation only, hardware only or both.
 
 Section 3- Running the tests
 =============================
