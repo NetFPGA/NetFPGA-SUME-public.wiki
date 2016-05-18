@@ -111,7 +111,7 @@ nf3:nf3
 
 ![](hw_loopback.jpg)
 
-For tests in reference_nic and reference_switch <tt>nfX</tt> are connnected to <tt>ethX</tt> interfaces, the corresponding <tt>conn</tt> file will have the following configuration.
+For tests in reference_nic, reference_switch, reference_switch_lite, reference_router <tt>nfX</tt> are connnected to <tt>ethX</tt> interfaces, the corresponding <tt>conn</tt> file will have the following configuration.
 
 <pre>
 nf0:eth2
