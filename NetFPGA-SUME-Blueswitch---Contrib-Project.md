@@ -84,7 +84,7 @@ IP Address : An example of IP address rule is in the ip_table.txt. In the table,
 
 Try to send packets to Blueswitch on your host machine where SUME board is installed. You can use tcpreplay on below.
 
-`tcpreplay --intf1=&#60;your NIC interface&#62; packet_stim_rx_0.pcap`
+`tcpreplay --intf1= <your NIC interface> packet_stim_rx_0.pcap`
 
 Before your run the tcpreplay, you should monitor the ethernet interface on the other machine by using tcpdump for example. This rule drops all packets so that there is no packets on the interface. Modify 'rule 00' in the ip_table.txt into 'rule 04'. This action will forward packets to PORT 1 of SUME. Repeat the steps above to update the new modified rule.
 
