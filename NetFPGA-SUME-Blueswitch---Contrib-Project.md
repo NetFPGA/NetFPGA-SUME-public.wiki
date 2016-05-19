@@ -45,6 +45,8 @@ Run `make` will create a bit file to program the FPGA. If a user want to know th
 
 For the Blueswitch HW test, we set up two host PC machines, PC A and PC B. PC A installs a commodity two-port 10G-NIC card and a NetFPGA-SUME board and PC B installs a commodity two-port 10G-NIC card. For the HW test, the NIC cards and the SUME-NetFPGA board are connected through fiber optical cables. In this case, one port of the NIC in PC A is connected to the port 0 of the SUME-NetFPGA board and one port of the NIC in PC B is connected to the port 1 of the SUME-NetFPGA board (*The SUME-NetFPGA port closest to the mother board is port 3.*). Useful information about general SUME-NetFPGA HW Test can be found in [the wiki page] (https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Hardware-Tests).
 
+![](sume_blueswitch.png)
+
 After creating the Blueswitch bit file in previous step, FPGA Implementation, go to [the test directory](https://github.com/NetFPGA-SUME-live/blob/master/contrib-projects/blueswitch/test) and run 
 
 `# bash run_loag_image.sh ../bitfiles/system.bit`
