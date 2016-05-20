@@ -9,7 +9,7 @@ This release contains:
   - BlueSwitch
 
 * Cores
-  - reference_router_v1_0_0  :  Implmentation of IPv4 reference Router -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Reference-Router)   
+  - router_output_port_lookup_v1_0_0  :  Implmentation of IPv4 Reference Router -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Reference-Router)   
    
 * Contributed cores
   - nf_endianess_manager_v1_0_0 :  Data conversion between Little <-> Big endianess
@@ -20,12 +20,14 @@ This release contains:
   - Registers generation infrastructure: Updated version 2, support of indirect register access -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Registers-Infrastrcture)
    
 * Patch
-  - reference_switch_v1_0_1  :  Fix a typo in cam instantiation, update the implementation run, to more aggressive timing closure mode
- - switch_output_port_lookup_v1_0_1: Add new CAM paramaters (ADDR_TYPE, MATCH_ADDR_WIDTH)     
- - xparam2regdefines.py     :  Fix bug which produced multiple hashes
+  - switch_output_port_lookup_v1_0_1  :  
+    - Fix a typo in cam instantiation 
+    - Update the implementation run, to more aggressive timing closure mode
+    - Add new CAM parameters (ADDR_TYPE, MATCH_ADDR_WIDTH)     
+  - xparam2regdefines.py     :  Fix bug which produced multiple hashes
    
 * Xilinx cores
-  - cam_v1_1_0/tcam_v1_1_0   :  Added two parameters in the wrappers to support the ADDR_TYPE and MATCH_ADDR_WIDTH  
+  - cam_v1_1_0/tcam_v1_1_0   : Add new CAM parameters in the wrappers to support the ADDR_TYPE and MATCH_ADDR_WIDTH  
 
 * For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
   The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
