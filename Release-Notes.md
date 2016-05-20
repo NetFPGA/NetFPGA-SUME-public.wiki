@@ -21,7 +21,8 @@ This release contains:
    
 * Patch
   - reference_switch_v1_0_1  :  Fix a typo in cam instantiation, update the implementation run, to more aggressive timing closure mode
-  - xparam2regdefines.py     :  Fix bug which produced multiple hashes
+ - switch_output_port_lookup_v1_0_1: Add new CAM paramaters (ADDR_TYPE, MATCH_ADDR_WIDTH)     
+ - xparam2regdefines.py     :  Fix bug which produced multiple hashes
    
 * Xilinx cores
   - cam_v1_1_0/tcam_v1_1_0   :  Added two parameters in the wrappers to support the ADDR_TYPE and MATCH_ADDR_WIDTH  
