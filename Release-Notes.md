@@ -1,3 +1,36 @@
+## _NetFPGA SUME v1.3.0_
+
+This release contains:
+
+* Projects
+  - Reference router
+
+* Contributed projects
+  - BlueSwitch
+
+* Cores
+  - reference_router_v1_0_0  :  Implmentation of IPv4 reference Router -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Reference-Router)   
+   
+* Contributed cores
+  - nf_endianess_manager_v1_0_0 :  Data conversion between Little <-> Big endianess
+  - nf_sume_blueswitch_v1_0_0   :  Switch implementing multi-table, compliant with OpenFlow protocol -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Blueswitch---Contrib-Project)
+  - nf_sume_crossbar_v1_0_0     :  Part of the BlueSwitch project -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Blueswitch---Contrib-Project)
+
+* Tools
+  - Registers generation infrastructure: Updated version 2, support of indirect register access -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Registers-Infrastrcture)
+   
+* Patch
+  - reference_switch_v1_0_1  :  Fix a typo in cam instantiation, update the implementation run, to more aggressive timing closure mode
+  - xparam2regdefines.py     :  Fix bug which produced multiple hashes
+   
+* Xilinx cores
+  - cam_v1_1_0/tcam_v1_1_0   :  Added two parameters in the wrappers to support the ADDR_TYPE and MATCH_ADDR_WIDTH  
+
+* For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
+  The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
+  The procedure to open new issue tickets can be viewed [here] (https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).   
+
+
 ## _NetFPGA SUME v1.2.0_
 
 This release contains:
