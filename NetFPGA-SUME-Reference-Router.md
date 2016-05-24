@@ -17,9 +17,9 @@ projects/reference_router
   * Microblaze Subsystem
 
 ## Software  
-
+---
 ### CLI
-
+---
 A standalone CLI (**C**ommand **L**ine **I**nterpreter) that allows you to change routing table entries, ARP cache entries, and other settings is also provided in case the user doesn't want to run SCONE. The CLI is under NetFPGA-SUME-live/projects/reference_router/sw/host/cli. To build it, type make in that directory. You should see output similar to the following:
 <pre>
 gcc -g    -c -o cli.o cli.c
@@ -30,12 +30,13 @@ gcc -lncurses  regdump.o ../common/nf2util.o ../common/reg_defines.h   -o regdum
 gcc -g    -c -o show_stats.o show_stats.c
 gcc -lncurses  show_stats.o ../common/nf2util.o ../common/util.o ../common/reg_defines.h   -o show_stats</pre>
 
-For help on using the CLI, start it by typing `./cli` and then type `help` in the CLI.
+For help on using the CLI, start it by typing `./cli` and then type `help` in the CLI.   
 
-We invite you to extend this CLI and any of our software tools and contribute them back so we can expand our library and make it easier for anybody to use NetFPGA.
+We invite you to extend this CLI and any of our software tools and contribute them back so we can expand our library and make it easier for anybody to use NetFPGA.   
 
+---
 ### SCONE
-
+---
 #### What is SCONE?
 
 The router SCONE ( **S**oftware **C**omponent **O**f **Ne**tFPGA) is a user level router that performs IPv4 forwarding, handles ARPs and various ICMP messages, has telnet (port 23) and web (port 8080) interfaces to handle router control, and also implements a subset of OSPF named PW-OSPF. SCONE mirrors a copy of its MAC addresses, IP addresses, routing table, and ARP table to the NetFPGA card which hardware accelerates the forwarding path.
@@ -127,7 +128,43 @@ writeReg(sume, SUME_OUTPUT_PORT_LOOKUP_0_INDIRECTWRDATA_B_LOW, ntohl(ip.s_addr))
 writeReg(sume, SUME_OUTPUT_PORT_LOOKUP_0_INDIRECTADDRESS, SUME_OUTPUT_PORT_LOOKUP_0_MEM_IP_ARP_CAM_ADDRESS | i);
 /* write command */
 writeReg(sume, SUME_OUTPUT_PORT_LOOKUP_0_INDIRECTCOMMAND, 0x01);
+```   
+---
+### Router Kit 
+---
+#### Overview
+
+Router Kit is a simple approach to providing hardware acceleration to an unmodified Linux system. It is comprised of a single program, _rkd_ (**r**outer **k**it **d**aemon), which monitors the Linux routing table and ARP cache and mirrors it down to the NetFPGA IPv4 reference router implementation.
+
+#### Running Router Kit
+
+```   
+rkd [-h||--help} [-d||--daemon} [-i||--interval] 
 ```
+
+_rkd_ should work from the command line without any external configuration options. Simply run (`./rkd`). To run the process in the background use -d. You may specify the polling time in milliseconds using the -i option.
+
+#### Using Router Kit 
+
+Router Kit is only useful on a Linux host with NetFPGA installed, and the ipv4 reference router bitfile loaded. Given this setup each port on the NetFPGA card is available to Linux via a nf* interface (i.e. nf0, nf1, nf2, and nf3 assuming a single card is installed).
+
+_rkd_ will attempt to mirror all ARP cache and routing table entries associate with a NetFPGA interface into hardware. This provides a very simple (and familiar) method of adding entries to the hardware. For example, to add a static ARP entry, simply use the `arp(8)` command. The following command will add a static ARP entry.
+
+```    
+arp -s 1.2.3.4 ca:fe:de:ad:d0:d0 -i nf0 
+```
+
+To add an entry into the routing table, use `route(8)` (or `ip(8)`). For example, adding a default entry with a next hop of 10.0.0.1 out of the first port would look something like:
+
+```    
+route add default gw 10.0.0.1 dev nf0
+```
+
+Router kit is not limited to manual manipulation from the command line. All state (including dynamic state) is mirrored. To wit, running _rkd_ alongside a standard routing daemon, such as XoRP, or Zebra/Quagga, should provide hardware acceleration of the forwarding table without any further configuration (provided the routing software is using the NetFPGA interfaces for forwarding).
+
+#### How it Works
+
+_rkd_ continuously polls the routing table and ARP cache state from `/proc/net/route` and `/proc/net/arp` respectively. When a change in state is detected, `./rkd` writes the updated state to the NetFPGA through the register interface. All traffic not handled by the hardware is DMA'd to software where it is processed by the Linux kernel.
 
 ### Hardware Description
 The division of the hardware into modules was hinted in the previous section. Understanding these modules is essential in making the most of the available designs. The distributed projects in the NFP, including the Router, all follow the same modular structure. This design is a pipeline where each stage is a separate module. Please, refer to the Reference NIC project for more information.
