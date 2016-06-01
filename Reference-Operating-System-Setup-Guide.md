@@ -169,7 +169,7 @@ After the installation, to start Vivado Design Suite, open a command prompt, sou
 
 To test if the Vivado Cable driver works or not, connect NetFPGA-SUME to your PC, turn on the power supply for NetFPGA-SUME board, and click *Open Hardware Manager* in Vivado Welcom Window.
 Click *Open Target* on the green bar in the *Hardware Manager* window, and select *Open New Target...*.
-The *Open New Hardware Target* dialog will appear and click Next until *Sleect Hardware Target* tab.
+The *Open New Hardware Target* dialog will appear and click Next until *Select Hardware Target* tab.
 In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Targets table, and xc7vx690t and xc2c512 device showed up in Hardware Devices table. If you see both of them available, the driver has been successfully installed.
 
 ![NetFPGA-SUME Adept Tools Test](OpenNewHardwareTarget.png)
