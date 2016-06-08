@@ -44,11 +44,12 @@ The **DMA** module serves as a DMA engine for the reference switch design. It  i
 The reference Switch design implements a Xilinx Microblaze subsystem, including also a BRAM memory block
 and its controller. This module is currently used only for clock configuration. For more information, please refer to the Microblaze reference links provided above.
 
+### Simulating Switch with TCAM's
 
 
 ### Testing
 
-* Note that the CAM core must be generated prior to running this project, please follow the instructions of the [CAM wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-TCAM-IPs).
+
 
 1. Make sure you clone the latest version of the NetFPGA package. Please ensure that you have the necessary packages installed. The current testing infrastructure is Python based.
 <pre>
@@ -75,7 +76,10 @@ source /opt/Xilinx/Vivado/2014.4/settings64.sh
 [root@nf-test109 NetFPGA-SUME-live]# make 
 </pre>
 
-4. Program the FPGA with the right bitfile using XMD (Xilinx tool).
+ **Note**: The CAM core must be generated prior to running this project. 
+4. Please follow the instructions in the [CAM wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-TCAM-IPs).
+
+5. Program the FPGA with the right bitfile using XMD (Xilinx tool).
 
  * If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
 <pre>
@@ -92,13 +96,13 @@ source /opt/Xilinx/Vivado/2014.4/settings64.sh
 </pre>
  On the xmd console, use `fpga -f reference_switch.bit` to program the FPGA with the bitfile. Reboot the machine. 
 
-5. Check if the bit file is loaded using the following command. 
+6. Check if the bit file is loaded using the following command. 
 <pre>
 [root@nf-test109 scripts]# lspci –vxx | grep Xilinx
 </pre>
  If you don't see the Xilinx device, you need to reprogram the FPGA and reboot as mentioned earlier.
 
-6. Build the driver for the NetFPGA SUME board.
+7. Build the driver for the NetFPGA SUME board.
 <pre>
 [root@nf-test109 ~]# cd $DRIVER_FOLDER
 [root@nf-test109 sume_riffa_v1_0_0]# make all
@@ -108,7 +112,7 @@ source /opt/Xilinx/Vivado/2014.4/settings64.sh
 
  Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces. 
 
-7. Running the test
+8. Running the test
 
  The top level file <tt>nf_test.py</tt> file can be found inside <tt>NetFPGA-SUME-live/tools/scripts</tt>. Tests are run using the <tt>nf_test.py</tt> command followed by the arguments indicating if it is a hardware or simulation test and what is the specific test that we would like to run. So when running the test, test mode should be specified (<tt>sim</tt> or <tt>hw</tt>). For instance:
 <pre>
