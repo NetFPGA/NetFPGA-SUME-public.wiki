@@ -1,5 +1,3 @@
-## _This wiki page is under construction. Some of the links won't work as expected. It will be updated soon as the live repo is released._
-
 
 ## Blueswitch - Contribute Project
 Blueswitch is a [contrib-project](https://github.com/NetFPGA/NetFPGA-SUME-live/tree/master/contrib-projects) implemented on the NetFPGA-SUME platform. The Blueswitch is a switch implementing multi-table to make it compliant with OpenFlow protocol version 1.1 or later. It also implements with shadow tables to address inconsistent problems in the per-packet forwarding process. The Blueswitch works were originally presented in 2015 ANCS conference[1]. More detailed architecture and experiment results can be found in [1].
