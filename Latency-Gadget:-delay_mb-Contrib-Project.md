@@ -53,5 +53,7 @@ The core clock of NetFPGA-SUME is 200MHz. This provides a potential bandwidth of
 
 3. 100Mbps - RATE_BASE=500, RATE_VALID=1 (RATE_BASE=483, RATE_VALID=1)
    
+# Testing
 
+The delay_mb project uses the standard nf_test.py testing infrastructure. The test supported under the project is taken from the reference_switch simple broadcast (both_simple_broadcast), and is run the same way. The test does not validate timing.
  
