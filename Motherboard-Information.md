@@ -24,7 +24,7 @@ The motherboard selection can be important when using the PCIe interface on the 
     </tr>
     <tr>
         <td><a href="http://www.supermicro.co.uk/products/motherboard/Xeon/C600/X10DAi.cfm">Supermicro X10DAi</a></td>  
-       <td>Intel E5-2643 v3 (Haswell) </td> 
+       <td>Intel E5-2643 v3 (Haswell), E5-2637 v4 </td> 
          <td> </td>    
         <td> </td>
         <td> University of Cambridge </td>
@@ -92,6 +92,15 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td>1202</td>
         <td>University of Cambridge</td>
         <td> </b>
+</td>
+    </tr>
+<tr>
+        <td><a href="https://www.asus.com/uk/Commercial-Servers-Workstations/ESC4000_G3S/">ASUS ESC4000-GS3</a></td> 
+        <td>Intel Xeon E5-2600 v4 Processor</td> 
+        <td>Intel® C612</td>
+        <td></td>
+        <td>University of Cambridge</td>
+        <td>Requires custom made USB cable </b>
 </td>
     </tr>
 </table>
