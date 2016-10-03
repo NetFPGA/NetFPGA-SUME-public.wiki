@@ -1,3 +1,24 @@
+## _NetFPGA SUME v1.4.0_
+
+This release contains:
+
+* Contributed Projects
+  - reference_nic_nfmac10g	: Implementation of the reference_nic based on the open-source 10GbE MAC -- [wiki](https://github.com/forconesi/nfmac10g#nfmac10g-open-source-10gbe-mac-for-fpgas)   
+  - delay_mb			: A latency control gadget that provides latency variation and rate control  -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Latency-Gadget:-delay_mb-Contrib-Project)    
+  - reference_emu		: Includes 3 designs written in C# and translated to Verilog -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference_emu-Contrib-Project)  
+
+* Contributed Cores
+  - nfmac_10ge_interface_shared_v1_0_0	: Open-source version of the Xilinx ten_gig_eth_mac
+  - nfmac_10ge_interface_v1_0_0	        : Open-source version of the Xilinx ten_gig_eth_mac
+  - delay_v1_0_0			: FIFO-based module that control latency based on timestamps -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Delay-Contrib-Core)
+  - rate_limiter_v1_0_0		: FIFO-based module for pacing of data out of the FIFO -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Rate-Limiter-Contrib-Core)
+  - emu_output_port_lookup_v1_0_0	: Output Port Lookup module that supports the reference_emu project
+
+* For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
+  The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
+  The procedure to open new issue tickets can be viewed [here] (https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).  
+
+
 ## _NetFPGA SUME v1.3.0_
 
 This release contains:
