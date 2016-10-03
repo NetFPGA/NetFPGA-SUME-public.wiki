@@ -40,5 +40,11 @@ Before start the emu_reference project, you need to setup the basic configuratio
     `$SUME_FOLDER/tools/scripts/nf_test.py sim --major memcached --minor ascii`  
 
 ## Hardware
-Follow this [guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Projects#getting-started-with-a-project).
+  * emu_icmp_echo    
+    `$SUME_FOLDER/tools/scripts/nf_test.py hw --major icmp --minor echo`   
+  * emu_memcached_binary, emu_memcached_ascii   
+    `$SUME_FOLDER/tools/scripts/nf_test.py hw --major memcached --minor binary`   
+    `$SUME_FOLDER/tools/scripts/nf_test.py hw --major memcached --minor ascii`   
+
+__OR__ follow this [guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Projects#getting-started-with-a-project).
  
