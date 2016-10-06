@@ -82,6 +82,20 @@ As it interferes with the test infrastructure.
 
 https://ubuntuusertips.wordpress.com/2012/09/13/get-rid-of-avahi-service/
 
+## Network Manager configuration
+
+The following procedure is suggested as it helps us to manage and control the network interfaces 
+by ourself instead of Network Manager. 
+
+Please update the MAC address of devices that you don't want to be configured by Network
+Manager by editing `vim /etc/NetworkManager/NetworkManager.conf`. An example configuration 
+is shown below.
+![Network Manager Configuration](network_manager.png)
+
+Update the interface file `vim /etc/network/interfaces` with the right IP address and 
+interface names as shown in the image below.
+
+![Interface Configuration](interfaces.png)
 
 ## Additional Required Packages
 
