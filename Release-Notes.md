@@ -1,3 +1,20 @@
+## _NetFPGA SUME v1.5.0_
+
+This release contains:
+
+* Updates
+   - nf_10ge_attachment_v1_0_0	:  Fix the state machine conditions in tx and rx queue modules to revolve the interface stall issues.         Fix the reset signal connection in tx and rx queue modules
+
+* Bug Fix
+  - reference_switch_lite	: Fix the reset signal which caused negative slack in the reference_switch_lite bitfile
+  - axitools.py		: Fix a typo, an undefined variable was crashing the script 
+
+
+* For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
+  The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
+  The procedure to open new issue tickets can be viewed [here] (https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).  
+
+
 ## _NetFPGA SUME v1.4.0_
 
 This release contains:
