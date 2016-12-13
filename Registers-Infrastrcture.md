@@ -9,6 +9,12 @@ The register generator helps users to generate a register module for their desir
 
 The registers generation is conducted by using these 2 files. To use the generator, a user needs to define his registers in the **module_generation.xlsm** file. After that, he/she presses a button that executes a VBA script (macro). The script creates a python file **regs_gen.py**: it takes the registers parameters from the spreadsheet and writes them into a file in a python format, and following concatenates regs_template.txt to this file. regs_template contains most of the python coding. The result is a python script that can generate the required verilog modules and output files. Then, users can generate his/her desired register interface by running the python script **regs_gen.py**
 
+Updates Log:
+
+- **Version 1.00** - Inital Release. This version is kept before release_1.2.0
+
+- **Version 1.10** - Fix bugs, add indirect access. This version is update since release_1.3.0.
+
 
 # Section II: Register Generation Flow
 
@@ -43,9 +49,9 @@ The registers generation is conducted by using these 2 files. To use the generat
         - RWA - Read/Write by HW and SW
         - RWCR - Read/Write clear on read
         - RWCW - Read/Write clear on write
-        - ROI - Read Only, Indirect
-        - RWSI - Read/Write by SW only, Indirect
-        - RWI - Read/Write by HW and SW, Indirect
+        - ROI - Read Only, Indirect (Version 1.10)
+        - RWSI - Read/Write by SW only, Indirect (Version 1.10)
+        - RWI - Read/Write by HW and SW, Indirect (Version 1.10)
 
     - Valid for sub-modules (Col I) - To be used when multiple sub-modules are included within the same top module (e.g. Rx queue, Tx queue under 10G Interface module). Reserved for Future Use (RFU).
 
@@ -57,7 +63,7 @@ The registers generation is conducted by using these 2 files. To use the generat
 
 - Last: Press "Generate Registers" (B2)
 
-### Indirect Access
+### Indirect Access (Version 1.10)
 
 Indirect access to memories is defined by two parts of the spreadsheet: indirect registers and indirect memories.
 
