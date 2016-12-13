@@ -59,6 +59,8 @@ C_S_AXIS_TUSER_WIDTH: Data width of the slave TUSER bus.
 
 ## Register map
 
+This module uses register infrastructure Ver 1.00, please refer to [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Registers-Infrastrcture) for more details.
+
 0x0 : ID - Block ID
 
 0x4 : VERSION - Block Version
