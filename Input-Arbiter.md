@@ -65,6 +65,8 @@ C_HIGHADDR: High address value of the core.
 
 ## Register map
 
+This module uses register infrastructure Ver 1.00, please refer to [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Registers-Infrastrcture) for more details.
+
 0x0 : ID - Block ID
 
 0x4 : VERSION - Block Version
