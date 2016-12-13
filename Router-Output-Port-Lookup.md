@@ -43,6 +43,8 @@ C_HIGHADDR: High address value of the core.
 
 ## Register map
 
+This module uses register infrastructure Ver 1.10, please refer to [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Registers-Infrastrcture) for more details.
+
 ### Direct Register Access:   
 SUME_OUTPUT_PORT_LOOKUP_0_ID 0x44020000  
 SUME_OUTPUT_PORT_LOOKUP_0_VERSION 0x44020004  
