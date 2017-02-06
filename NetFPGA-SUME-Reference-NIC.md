@@ -139,7 +139,7 @@ To run the test, you need two machines, A and B. Let's say Machine A is equipped
 
 Download the reference_nic bitfile from projects/reference_nic/bitfiles/reference_nic.bit. (Refer to [Hardware Tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Hardware-Tests) if you don't know how to download the bitfile and/or not setup JTAG cable yet.)
 
-Connect Machine A and Machine B using a 10G cable. Assume we use nf0 (the port nearest to the PCI Express) on Machine A and eth1 on Machine B.
+Connect Machine A and Machine B using a 10G cable. Assume we use nf0 (the port farthest from the PCI Express) on Machine A and eth1 on Machine B.
 
 ### Build and Install the NetFPGA-SUME NIC Driver
 
