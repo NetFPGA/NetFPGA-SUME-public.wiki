@@ -217,6 +217,22 @@ largely caused by DMA. For the switch this is caused by 10G port flow control, a
 
 **Status:** Future enhancement
 ***
+**Title:** Direct Attach Cables (DAC) & SFP+ Network Cards
+
+**Type:** Information
+
+**Affected Projects/Modules:** Reference_switch
+
+**Description:** Connecting external SFP+ interfaces to FPGA SUME SFP+ interfaces using DAC may have issues. 
+We had an issue of connecting FPGA SUME SFP+ interfaces to [Solarflare SFN8522](http://www.solarflare.com/Media/Default/PDFs/Platforms/Solarflare_SFN8522_10GbE_Adapter_Brief.pdf) using [SFP-H10GB-CU3M-C cables](http://www.prolabs.com/products/direct-attach-cables/cisco/SFP_Plus/SFP-H10GB-CU3M-C/). The Solarflare's interfaces were DOWN. However, this problem was solved by replacing Solarflare card by [Intel 82599ES card](http://ark.intel.com/products/41282/Intel-82599ES-10-Gigabit-Ethernet-Controller).
+
+we also had an issue with [10GTek DAC cables](http://www.10gtek.com/10G-SFP+-Cable-Series-182) and Solarflare card combination. The SFP+ interfaces were UP but the test was failed 
+because packets were not transmitted.
+
+[Cisco SFP-10AOC3M SFP+ Active Optical Cables](http://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html) work with Solarflare card.
+
+**Status:** Open Issue
+***
 **Title:**
 
 **Type:**
