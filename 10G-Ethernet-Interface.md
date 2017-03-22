@@ -98,3 +98,6 @@ The module also includes a registers module, allowing simple debug and access to
 ## Licenses
 You will need a Xilinx 10G MAC license to generate this core
 
+The part number EF-DI-10GEMAC-SITE while ordering LogiCORE, 10G Ethernet MAC (10GEMAC) license is [obsoleted](http://media.digikey.com/pdf/PCNs/Xilinx/XCN16020(v1.0).pdf).  
+
+You are requested to use part number  EF-DI-25GEMAC-SITE to order your license for the ethernet subsystem. This corresponds to LogiCORE, 10G/25G Ethernet MAC/PCS (25GEMAC). 
