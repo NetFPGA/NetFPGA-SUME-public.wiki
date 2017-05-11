@@ -1,4 +1,6 @@
-These are the people who have helped the NetFPGA project in the last years. We thank them for their efforts in the service of this project.
+These are the people who have helped the NetFPGA project in the last years. We thank them for their efforts in the service of this project.   
+
+If you want to become a contributor, please visit and follow the instructions on this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contributing-Code).
 
 (in alphabetical order by last name):
 
