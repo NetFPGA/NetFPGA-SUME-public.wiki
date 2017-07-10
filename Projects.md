@@ -8,6 +8,7 @@ The following is a list of links to the documentation for each of the reference 
   * [NetFPGA-SUME Reference NIC](NetFPGA-SUME-Reference-NIC)
   * [NetFPGA-SUME Reference Learning Switch](NetFPGA-SUME-Reference-Learning-Switch)
   * [NetFPGA-SUME Reference Learning Switch (Lite)](NetFPGA-SUME-Reference-Learning-Switch-Lite)
+  * [NetFPGA-SUME Reference Router](NetFPGA-SUME-Reference-Router)
 
 ### Contributed Projects
 
