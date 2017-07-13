@@ -28,7 +28,7 @@ This release contains:
    - nic_output_port_lookup_v4_0_0	: used in encap_decap contrib-project
    - lcam_output_port_lookup_v1_0_0	: used in reference_switch_lcam contrib-project
 
-- Limitation
+- Limitation    
    It has been observed that some reference projects fail during the place and route process.    
 This happens in hosts with 32GB of RAM, using Vivado v2016.4
 
