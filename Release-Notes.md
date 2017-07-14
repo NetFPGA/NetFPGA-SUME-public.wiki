@@ -30,7 +30,7 @@ This release contains:
 
 - Limitation    
    It has been observed that some reference projects fail during the place and route process.    
-This happens in hosts with 32GB of RAM, using Vivado v2016.4. A machine with 64Gb will complete place and route without issue.
+This happens in hosts with 32GB of RAM, using Vivado v2016.4. A machine with 64GB will complete place and route without issue.
 
 
 - For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
