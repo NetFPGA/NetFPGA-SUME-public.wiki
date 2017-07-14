@@ -147,6 +147,62 @@ You need change /dev/ttyUSB1 (usually this one) to rw-rw-rw- so that your user w
 
     $ sudo chmod 666 /dev/ttyUSB1
 
+## Install Xilinx Vivado Design Suite 2016.4
+
+Xilinx Vivado Design Suite 2016.4 will work on most of the Linux distributions. You can download Xilinx Vivado Design Suite 2016.4 from [here](http://www.xilinx.com/download). You can use webinstall or download the full installation package. If you download the full package, please check the *MD5 SUM Value* before installation to make sure that the package is not corrupted.
+
+![Vivado Installation Configuration](vivado2016/download-1.png)
+
+If you downloaded webinstall, you can use the following commands:
+
+`$ chmod +x Xilinx_Vivado_SDK_2016.4_0124_1_Lin64.bin`
+
+`$ ./Xilinx_Vivado_SDK_2016.4_0124_1_Lin64.bin`
+
+If you downloaded the full package, follow the next two steps:
+To extract the package, you can use the following command:
+
+`$ tar zxvf Xilinx_Vivado_SDK_2016.4_0124_1.tar.gz`
+
+Get into the extraction directory (usually *Xilinx_Vivado_SDK_2016.4_0124_1*), run xsetup with root previlidge.
+
+`$ sudo ./xsetup`
+
+If you downloaded webinstall, you will see a screen like this. Login and continue.
+![Vivado Installation Configuration](vivado2016/install-2.png)
+
+The following steps are common to all installation modes:
+
+
+Read and Accept License Agreements.
+
+![Vivado Installation Configuration](vivado2016/install-3.png)
+
+Select **Vivado System Edition** in **Select Edition to Install** page.
+In **Vivado System Edition** page, deselect **Vivado High Level Synthesis** (if you are not going to use it), select **Software Development Kit** and **Install Cable Drivers** as shown in the figure below:
+
+![Vivado Installation Configuration](vivado2016/install-4.png)
+![Vivado Installation Configuration](vivado2016/install-5.png)
+
+The installation may takes several minutes to half an hour to finish depending on your computer performance.
+
+After the installation, to start Vivado Design Suite, open a command prompt, source the environment setting script and start vivado:
+
+`$ source /opt/Xilinx/Vivado/2016.4/settings64.sh`
+
+`$ vivado &`
+
+To test if the Vivado Cable driver works or not, connect NetFPGA-SUME to your PC, turn on the power supply for NetFPGA-SUME board, and click *Open Hardware Manager* in Vivado Welcom Window.
+Click *Open Target* on the green bar in the *Hardware Manager* window, and select *Open New Target...*.
+The *Open New Hardware Target* dialog will appear and click Next until *Select Hardware Target* tab.
+
+
+![NetFPGA-SUME Adept Tools Test](vivado2016/hardware-target-1.png)
+
+In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Targets table, and xc7vx690t and xc2c512 device showed up in Hardware Devices table. If you see both of them available, the driver has been successfully installed.
+
+![NetFPGA-SUME Adept Tools Test](vivado2016/hardware-target-2.png)
+
 ## Install Xilinx Vivado Design Suite 2014.4
 
 Xilinx Vivado Design Suite 2014.4 will work on most of the Linux distributions. You can download Xilinx Vivado Design Suite 2014.4 from [here](http://www.xilinx.com/download). You can use webinstall or download the full installation package. If you download the full package, please check the *MD5 SUM Value* before installation to make sure that the package is not corrupted.
