@@ -147,7 +147,8 @@ You need change /dev/ttyUSB1 (usually this one) to rw-rw-rw- so that your user w
 
     $ sudo chmod 666 /dev/ttyUSB1
 
-## Install Xilinx Vivado Design Suite 2016.4
+## Install Xilinx Vivado Design Suite 2016.4    
+( **_for NetFPGA-SUME release_1.6.0 or newer_** )
 
 Xilinx Vivado Design Suite 2016.4 will work on most of the Linux distributions. You can download Xilinx Vivado Design Suite 2016.4 from [here](http://www.xilinx.com/download). You can use webinstall or download the full installation package. If you download the full package, please check the *MD5 SUM Value* before installation to make sure that the package is not corrupted.
 
@@ -204,7 +205,8 @@ In the tab, you should see a Xilinx_tcf type target shows up in the Hardware Tar
 
 ![NetFPGA-SUME Adept Tools Test](vivado2016/hardware-target-2.png)
 
-## Install Xilinx Vivado Design Suite 2014.4
+## Install Xilinx Vivado Design Suite 2014.4    
+( **_for NetFPGA-SUME release_1.5.0 or older_** )
 
 Xilinx Vivado Design Suite 2014.4 will work on most of the Linux distributions. You can download Xilinx Vivado Design Suite 2014.4 from [here](http://www.xilinx.com/download). You can use webinstall or download the full installation package. If you download the full package, please check the *MD5 SUM Value* before installation to make sure that the package is not corrupted.
 
