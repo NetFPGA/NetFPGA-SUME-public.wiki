@@ -188,6 +188,7 @@ The installation may takes several minutes to half an hour to finish depending o
 
 After the installation, to start Vivado Design Suite, open a command prompt, source the environment setting script and start vivado:
 
+`$ export XILINX_PATH=/opt/Xilinx/Vivado/2016.4`
 `$ source /opt/Xilinx/Vivado/2016.4/settings64.sh`
 
 `$ vivado &`
@@ -233,6 +234,7 @@ The installation may takes several minutes to half an hour to finish depending o
 
 After the installation, to start Vivado Design Suite, open a command prompt, source the environment setting script and start vivado:
 
+`$ export XILINX_PATH=/opt/Xilinx/Vivado/2014.4`
 `$ source /opt/Xilinx/Vivado/2014.4/settings64.sh`
 
 `$ vivado &`
