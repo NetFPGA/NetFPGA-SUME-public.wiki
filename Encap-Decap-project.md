@@ -5,7 +5,7 @@ Based on the physical interface in which the packet enters, a VLAN tag may be ad
 removed. 
 
 
-![](Vlan_tags_project.png)
+![](encap_decap_project.png)
 
 ### VLAN Tag Adder operation
 
