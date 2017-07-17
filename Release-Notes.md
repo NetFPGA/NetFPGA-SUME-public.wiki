@@ -28,14 +28,10 @@ This release contains:
    - nic_output_port_lookup_v4_0_0	: used in encap_decap contrib-project
    - lcam_output_port_lookup_v1_0_0	: used in reference_switch_lcam contrib-project
 
-- Limitation    
-   It has been observed that some reference projects fail during the place and route process.    
-This happens in hosts with 32GB of RAM, using Vivado v2016.4. A machine with 64GB will complete place and route without issue.
 
-
-- For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
-  The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
-  The procedure to open new issue tickets can be viewed [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).   
+For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
+The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
+The procedure to open new issue tickets can be viewed [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).   
 
 
 ## _NetFPGA SUME v1.5.0_
@@ -47,12 +43,12 @@ This release contains:
 
 * Bug Fix
   - reference_switch_lite	: Fix the reset signal which caused negative slack in the reference_switch_lite bitfile
-  - axitools.py		: Fix a typo, an undefined variable was crashing the script 
-
-
-* For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
-  The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
-  The procedure to open new issue tickets can be viewed [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).  
+  - axitools.py		: Fix a typo, an undefined variable was crashing the script    
+     
+     
+For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
+The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
+The procedure to open new issue tickets can be viewed [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).  
 
 
 ## _NetFPGA SUME v1.4.0_
