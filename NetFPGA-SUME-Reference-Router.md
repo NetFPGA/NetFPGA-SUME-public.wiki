@@ -16,7 +16,9 @@ projects/reference_router
     * [input_arbiter](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Input-Arbiter)
   * Microblaze Subsystem
 
-## Software  
+## Software 
+
+Note: The CAM core must be generated prior to running this project. Please follow the instructions in the [CAM wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-TCAM-IPs). 
 ---
 ### CLI
 ---
