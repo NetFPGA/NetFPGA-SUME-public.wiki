@@ -23,7 +23,7 @@ Note: The CAM core must be generated prior to running this project. Please follo
 ## Making the project
 
 <pre>
-[root@nf-test109 NetFPGA-SUME-live]# projects/reference_router
+[root@nf-test109 NetFPGA-SUME-live]# cd projects/reference_router
 [root@nf-test109 NetFPGA-SUME-live]# make
 </pre>
 
