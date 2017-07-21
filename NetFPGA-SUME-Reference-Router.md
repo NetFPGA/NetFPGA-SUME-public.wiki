@@ -19,6 +19,14 @@ projects/reference_router
 ## Software 
 
 Note: The CAM core must be generated prior to running this project. Please follow the instructions in the [CAM wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-TCAM-IPs). 
+
+## Making the project
+
+<pre>
+[root@nf-test109 NetFPGA-SUME-live]# projects/reference_router
+[root@nf-test109 NetFPGA-SUME-live]# make
+</pre>
+
 ---
 ### CLI
 ---
