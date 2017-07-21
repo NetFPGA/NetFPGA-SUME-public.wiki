@@ -18,7 +18,7 @@ In principle, any operating system that is supported by the Xilinx Vivado Design
 
 ### Xilinx Tools
 
-To do any development you will need the Xilinx Vivado Design Suite. Please note that (until the SUME project is stable) the NetFPGA team strives to always use the latest version of the tools, and we strongly advise all other developers to do the same. At the time of writing, the version is Xilinx Vivado Design Suite 2014.4.
+To do any development you will need the Xilinx Vivado Design Suite. Please note that (until the SUME project is stable) the NetFPGA team strives to always use the latest version of the tools, and we strongly advise all other developers to do the same. At the time of writing, the version for the latest repo is Xilinx Vivado Design Suite 2016.4.
 
 ### Xilinx IP Core License
 
