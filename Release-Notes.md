@@ -1,3 +1,19 @@
+
+
+## _NetFPGA SUME v1.6.1_
+
+This release contains:
+
+- Hotfixes
+   - Fix the OPL of the reference_router to handle the backpresure and tuser of the modified OQs
+   - Fixed tuser in reference_switch output port lookup 
+   - Fix output queues handling of tuser + changed AXI-S bus to behave as in other modules 
+    
+For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
+The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
+The procedure to open new issue tickets can be viewed [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).   
+
+
 ## _NetFPGA SUME v1.6.0_
 
 This release contains:
