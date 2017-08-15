@@ -112,6 +112,8 @@ If you want to become a contributor, please visit and follow the instructions on
 
 * Ram Subramanian (Xilinx)
 
+* Yuta Tokusashi (Keio University)
+
 * Kees Vissers (Xilinx)
 
 * Steve Wang (Digilent)
