@@ -76,9 +76,10 @@ source /opt/Xilinx/Vivado/2016.4/settings64.sh
 [root@nf-test109 NetFPGA-SUME-live]# make 
 </pre>
 
- **Note**: The CAM core must be generated prior to running this project. 
-4. Please follow the instructions in the [CAM wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-TCAM-IPs).
 
+4. Please follow the instructions in the [CAM wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-TCAM-IPs).     
+ **Note**: The CAM core must be generated prior to running this project.     
+      
 5. Program the FPGA with the right bitfile using XMD (Xilinx tool).
 
  * If you want to run the Hardware tests with the pre-existing bitfile provided in the base repo:
