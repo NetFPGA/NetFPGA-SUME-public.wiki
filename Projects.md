@@ -18,7 +18,7 @@ The following is a list of links to the documentation for each of the reference 
   * [reference_emu](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference_emu-Contrib-Project)
   * [encap_decap](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Encap-Decap-project)
 
-### Getting started with a project: 
+## Getting started with a project: 
 
 Here we consider a reference project (reference_nic) and explain how to build a project from scratch to running the hardware tests.
 
@@ -97,7 +97,7 @@ or
 
 You can find more information related to hardware and simulation tests here: 
 * [Simulation tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Simulations)
-* [HW tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Hardware-Tests). 
+* [HW tests](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Hardware-Tests) 
 
 The test infrastructure is based on the python. You can find the tests inside the <tt>projects/{project_name}/test</tt> folder.
 
