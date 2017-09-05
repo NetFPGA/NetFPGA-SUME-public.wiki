@@ -52,30 +52,78 @@ If you are able to patch the bug or add a new feature or project – fantastic, 
 Please make sure that the _"NETFPGA_LICENSE_HEADER"_ has been appended to the start of every contributed source file.
 
 ____
-` Copyright (c) [Edit_Your_Name]`   
-` All rights reserved.`   
-` `  
-` `  
-` @NETFPGA_LICENSE_HEADER_START@`      
-` `  
-` Licensed to NetFPGA C.I.C. (NetFPGA) under one or more contributor`   
-` license agreements.  See the NOTICE file distributed with this work for`  
-` additional information regarding copyright ownership.  NetFPGA licenses this`  
-` file to you under the NetFPGA Hardware-Software License, Version 1.0 (the`  
-` "License"); you may not use this file except in compliance with the`  
-` License.  You may obtain a copy of the License at:`   
-` `  
-`   http://www.netfpga-cic.org`   
-` `   
-` Unless required by applicable law or agreed to in writing, Work distributed`   
-` under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR`   
-` CONDITIONS OF ANY KIND, either express or implied.  See the License for the`   
-` specific language governing permissions and limitations under the License.`     
-` `   
-` @NETFPGA_LICENSE_HEADER_END@`   
+     Copyright (c) [Your_Name]   
+     All rights reserved.   
+       
+
+	@NETFPGA_LICENSE_HEADER_START@
+
+	Licensed to NetFPGA C.I.C. (NetFPGA) under one or more contributor
+	license agreements.  See the NOTICE file distributed with this work for
+	additional information regarding copyright ownership.  NetFPGA licenses this
+	file to you under the NetFPGA Hardware-Software License, Version 1.0 (the
+	"License"); you may not use this file except in compliance with the
+	License.  You may obtain a copy of the License at:
+
+	http://www.netfpga-cic.org
+
+	Unless required by applicable law or agreed to in writing, Work distributed
+	under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+	CONDITIONS OF ANY KIND, either express or implied.  See the License for the
+	specific language governing permissions and limitations under the License.
+
+	@NETFPGA_LICENSE_HEADER_END@
 ____
 
-Finally, update the wiki's contributed code page with information regarding your contribution or add new pages as required.
+Finally, update the wiki's contributed code page with information regarding your contribution or add new pages as required ([contrib-projects](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Projects#contributed-projects)).   
+
+     
+Don't forget to create the **README** file with important information about your project, a sample is given below:   
+
+____
+  NetFPGA-SUME http://www.netfpga.org     
+      
+    
+  File			: README   
+
+  Project		: project_name     
+
+  Author		: author_name   
+       
+  E-mail		: email_address     
+        
+  NetFPGA-SUME release compatibility	: release_version     
+      
+      
+
+  Licence:
+
+	@NETFPGA_LICENSE_HEADER_START@
+
+	Licensed to NetFPGA C.I.C. (NetFPGA) under one or more contributor
+	license agreements.  See the NOTICE file distributed with this work for
+	additional information regarding copyright ownership.  NetFPGA licenses this
+	file to you under the NetFPGA Hardware-Software License, Version 1.0 (the
+	"License"); you may not use this file except in compliance with the
+	License.  You may obtain a copy of the License at:
+
+	http://www.netfpga-cic.org
+
+	Unless required by applicable law or agreed to in writing, Work distributed
+	under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+	CONDITIONS OF ANY KIND, either express or implied.  See the License for the
+	specific language governing permissions and limitations under the License.
+
+	@NETFPGA_LICENSE_HEADER_END@
+
+
+
+For more information about this project, please visit
+
+https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Projects
+
+and select the correspondent project.
+____   
 
 That's it. The NetFPGA community thanks you!
 
