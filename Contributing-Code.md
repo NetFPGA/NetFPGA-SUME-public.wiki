@@ -92,8 +92,9 @@ ____
        
   E-mail		: email_address     
         
-  NetFPGA-SUME release compatibility	: release_version     
-      
+  NetFPGA-SUME release compatibility	: release_x.y.z    
+       
+  Vivado Version        : Vivado xxxx.xx
       
 
   Licence:
