@@ -49,9 +49,11 @@ If you are able to patch the bug or add a new feature or project – fantastic, 
 * Open a `pull request` to the Development repository and ask for feedback.
 * At this point you're waiting on for the core development team to merge your pull request. They will review all pull requests, and make suggestions and changes if necessary.
 
-Please make sure that the _"NETFPGA_LICENSE_HEADER"_ has been appended to the start of every contributed source file.
-
+Please make sure that the _"NETFPGA_LICENSE_HEADER"_ has been appended to the start of every contributed source file.   
+     
+**NETFPGA_LICENSE_HEADER**    
 ____
+
      Copyright (c) [Your_Name]   
      All rights reserved.   
        
@@ -76,10 +78,11 @@ ____
 ____
 
 Finally, update the wiki's contributed code page with information regarding your contribution or add new pages as required ([contrib-projects](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Projects#contributed-projects)).   
-
-     
-Don't forget to create the **README** file with important information about your project, a sample is given below:   
-
+      
+       
+Don't forget to create the _README_ file with important information about your project, a sample is given below:    
+    
+**README**
 ____
   NetFPGA-SUME http://www.netfpga.org     
       
