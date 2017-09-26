@@ -1,6 +1,6 @@
 ## Introduction
 
-NetFPGA-SUME development should be possible on any Linux distribution which supports the Xilinx Vivado Design Suite. We are currently using Xilinx Vivado Design Suite 2014.4. Xilinx provides a list of officially-supported Linux distributions for Vivado Design Suite 2014.4 under Architecture Support and Requirements section of [UG973](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_4/ug973-vivado-release-notes-install-license.pdf).
+NetFPGA-SUME development should be possible on any Linux distribution which supports the Xilinx Vivado Design Suite. We are currently using Xilinx Vivado Design Suite v2014.4 (NetFPGA-SUME code-base<release_1.6.0) or v2016.4 (release_1.6.0>=NetFPGA-SUME code-base). Xilinx provides a list of officially-supported Linux distributions for Vivado Design Suite 2014.4 under Architecture Support and Requirements section of [UG973](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_4/ug973-vivado-release-notes-install-license.pdf).
 
 In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on Ubuntu 14.04.2 LTS. The screen shot are taken from a machine running Ubuntu 14.04 LTS. 
 
@@ -123,9 +123,9 @@ Here are the list of mandatory packages:
 | libusb-devel | apt-get install libusb-dev | Third-party driver for Xilinx JTAG programming cable |
 | glibc.i686 | apt-get install libc6-i386 |32-bit statically-linked Microblaze compiler and binutils |
 | pySerial | apt-get install python-serial | Python access for the serial port |
-| wxpython | apt-get install python-wxgtk2.8 | Python GUI library |
+| wxpython | apt-get install python-wxgtk3.8 | Python GUI library |
 | scapy | apt-get install python-scapy | Packet generator / receiver |
-| Install ia32-libs| apt-get install lib32z1 lib32ncurses5 lib32bz2-1.0|Otherwise, if you run mb-gcc, it will report: mb-gcc file not found error.|
+| Install ia32-libs | apt-get install lib32z1 lib32ncurses5 lib32bz2-1.0|Otherwise, if you run mb-gcc, it will report: mb-gcc file not found error.|
 |Install 32-bit libstdc++|apt-get install lib32stdc++6|Otherwise, if you run mb-gcc, it will report libstdc++ cannot be found|
 |Install development tools |apt-get install linux-headers-$(uname -r) build-essential | linux headers |
 | git | apt-get install git | for git repository |
@@ -256,7 +256,7 @@ see corresponding section in [Reference Operating System Setup Guide for Vivado 
 
 ## Installation of Digilent Adept Tools
 
-You need to install Digilent Adept Tools to write bitfiles to the Flash. The on-board Flash is divided into 4 sections and you can configure which section to load the bitfile from when the board is powered up (please refer to the FPGA configuration section of [NetFPGA-SUME Reference Manual](https://reference.digilentinc.com/sume:refmanual#fpga_configuration)). Digilent Adept Tools can be downloaded from Software->Adept2 section on [Digilent Website](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2). You need to download and install both Adept 2.16.1 Runtime and Adept 2.2.1 Utilities. Both of them are distributed in three format: DEB package, RPM package or compressed file with installation scripts. You can use DEB package for Ubuntu distribution.
+You need to install Digilent Adept Tools to write bitfiles to the Flash. The on-board Flash is divided into 4 sections and you can configure which section to load the bitfile from when the board is powered up (please refer to the FPGA configuration section of [NetFPGA-SUME Reference Manual](https://reference.digilentinc.com/sume:refmanual#fpga_configuration)). Digilent Adept Tools can be downloaded from [Software->Adept2](https://reference.digilentinc.com/reference/software/adept/start) section on [Digilent Website](http://www.digilentinc.com/Products/Detail.cfm?NavPath=2,66,828&Prod=ADEPT2). You need to download and install both Adept 2.16.1 Runtime and Adept 2.2.1 Utilities. Both of them are distributed in three format: DEB package, RPM package or compressed file with installation scripts. You can use DEB package for Ubuntu distribution.
 
 To install the DEB package in Ubuntu:
 
