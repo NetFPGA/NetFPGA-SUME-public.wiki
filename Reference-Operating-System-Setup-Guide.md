@@ -2,7 +2,7 @@
 
 NetFPGA-SUME development should be possible on any Linux distribution which supports the Xilinx Vivado Design Suite. We are currently using Xilinx Vivado Design Suite v2014.4 (NetFPGA-SUME code-base<release_1.6.0) or v2016.4 (release_1.6.0>=NetFPGA-SUME code-base). Xilinx provides a list of officially-supported Linux distributions for Vivado Design Suite 2014.4 under Architecture Support and Requirements section of [UG973](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_4/ug973-vivado-release-notes-install-license.pdf).
 
-In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on Ubuntu 14.04.2 LTS. The screen shot are taken from a machine running Ubuntu 14.04 LTS. 
+In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on Ubuntu 14.04.2 LTS. The screen shot are taken from a machine running Ubuntu 14.04 LTS. The same procedure can be followed to install Ubuntu 16.04.2 LTS.
 
 
 ## Change host name
@@ -14,8 +14,7 @@ Modifying the following files based to get your desired host name.
 
 `vi /etc/hosts`
 
-
-source : http://ubuntuhandbook.org/index.php/2014/04/change-hostname-ubuntu1404/
+_Note: [source](http://ubuntuhandbook.org/index.php/2014/04/change-hostname-ubuntu1404/)_
 
 ## Enable root login
 
@@ -38,14 +37,7 @@ Then update root password
     passwd root
     {write your password}
 
-source 1 : http://ubuntuforums.org/showthread.php?t=2205637
-
-source 2 : http://jbob.io/wiki/index.php/Ubuntu_14.04
-
-
-## Delete other users 
-
-`deluser username`
+_Note: [source_1](http://ubuntuforums.org/showthread.php?t=2205637) , [source_2](http://jbob.io/wiki/index.php/Ubuntu_14.04)_
 
 ##  Overcoming the error when you login as root.
 
@@ -62,7 +54,13 @@ with:
     mesg n
     fi
 
-source: http://ubuntuforums.org/showthread.php?t=2270923
+_Note: [source](ttp://ubuntuforums.org/showthread.php?t=2270923)_
+
+
+## Delete other users 
+
+`deluser username`    
+
 
 ## Disable ipv6
 
@@ -80,7 +78,7 @@ Append the following into `/etc/sysctl.conf`
 Please follow the suggestions in the following link to disable avahi daemon.
 As it interferes with the test infrastructure.
 
-https://ubuntuusertips.wordpress.com/2012/09/13/get-rid-of-avahi-service/
+_Note: [source](https://ubuntuusertips.wordpress.com/2012/09/13/get-rid-of-avahi-service/)_
 
 ## Network Manager configuration
 
@@ -96,6 +94,11 @@ Update the interface file `vim /etc/network/interfaces` with the right IP addres
 interface names as shown in the image below.
 
 ![Interface Configuration](interfaces.png)
+
+## Network Interface Names (Ubutnu 16.04.2)
+ 
+
+
 
 ## Additional Required Packages
 
@@ -125,7 +128,8 @@ Here are the list of mandatory packages:
 | pySerial | apt-get install python-serial | Python access for the serial port |
 | wxpython | apt-get install python-wxgtk3.8 | Python GUI library |
 | scapy | apt-get install python-scapy | Packet generator / receiver |
-| Install ia32-libs | apt-get install lib32z1 lib32ncurses5 lib32bz2-1.0|Otherwise, if you run mb-gcc, it will report: mb-gcc file not found error.|
+| Install ia32-libs | apt-get install lib32z1 lib32ncurses5 libbz2-1.0|Otherwise, if you run mb-gcc, it will report: mb-gcc file not found error.|
+| Install ia64-libs | apt-get install lib64z1 lib64ncurses5 libbz2-1.0|Otherwise, if you run mb-gcc, it will report: mb-gcc file not found error.|
 |Install 32-bit libstdc++|apt-get install lib32stdc++6|Otherwise, if you run mb-gcc, it will report libstdc++ cannot be found|
 |Install development tools |apt-get install linux-headers-$(uname -r) build-essential | linux headers |
 | git | apt-get install git | for git repository |
@@ -134,7 +138,7 @@ Here are the list of mandatory packages:
 
 ## Patching pySerial 
 
-#### Note : (Please skip this step if you are using release 1.2.0 or newer)
+#### Note : (Please skip this step if you are using the NetFPGA_SUME code-base release_1.2.0 or newer)
 
 Open `/usr/lib/python2.7/dist-packages/serial/tools/list_ports_posix.py` 
 
