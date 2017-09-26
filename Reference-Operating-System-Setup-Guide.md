@@ -54,7 +54,7 @@ with:
     mesg n
     fi
 
-_Note: [source](ttp://ubuntuforums.org/showthread.php?t=2270923)_
+_Note: [source](http://ubuntuforums.org/showthread.php?t=2270923)_
 
 
 ## Delete other users 
