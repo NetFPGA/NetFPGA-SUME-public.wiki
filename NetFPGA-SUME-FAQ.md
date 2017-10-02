@@ -25,7 +25,9 @@ is require to convert between the two.
 A: `sudo apt-get install libstdc++6:i386 libgtk2.0-0:i386 dpkg-dev:i386`   
      
 SDK needs gmake, but Ubuntu contains only make (same binary, different filename). gmake needs to be created as link:     
-`sudo ln -s /usr/bin/make /usr/bin/gmake`
+`sudo ln -s /usr/bin/make /usr/bin/gmake`  
+    
+_Note: [source](https://forums.xilinx.com/t5/Embedded-Development-Tools/Ubuntu-14-04-Xilinx-SDK-2014-4-error-127-libstdc-so-6/td-p/569360)_
         
 * **Q5:  lib/libstdc++.so.6: version `GLIBCXX_3.4.20' not found (required by /usr/lib/x86_64-linux-gnu/libproxy.so.1)
 Failed to load module: /usr/lib/x86_64-linux-gnu/gio/modules/libgiolibproxy.so**   
