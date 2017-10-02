@@ -1,10 +1,10 @@
 # NetFPGA-SUME Frequently Asked Questions
 
-### Part 1 - Operating Systems and Xilinx Tools
+## Part 1 - Operating Systems and Xilinx Tools
 
 * **Q1:  Are there any particular OS and Xilinx packages I should have installed before I get started?**
 
-A: Yes.  We have adopted Ubuntu 14.04 (x86_64) and Xilinx Vivado 2014.4 and Vivado 2016.04. Also, see the [Getting Started Guide](Getting-Started-Guide) for a list of other packages that should be installed.
+A: Yes.  We have adopted Ubuntu 14.04,16.04 (x86_64) and Xilinx Vivado 2014.4, 2016.04. Also, see the [Getting Started Guide](Getting-Started-Guide) for a list of other packages that should be installed.
 
 * **Q2: What about Xilinx licenses?**
 
@@ -19,8 +19,26 @@ A: A good first step is to familiarize yourself with the board by going through 
 A: While ISE supports Virtex-7 devices, code can not be seamlessly ported between the two. 
 You can not use the NetFPGA-SUME codebase with the ISE toolchain, and much effort
 is require to convert between the two.
+
+* **Q5:  mb-gcc: error while loading shared libraries: libstdc++.so.6: wrong ELF class: ELFCLASS64**    
+
+A: `sudo apt-get install libstdc++6:i386 libgtk2.0-0:i386 dpkg-dev:i386`   
+     
+SDK needs gmake, but Ubuntu contains only make (same binary, different filename). gmake needs to be created as link:     
+`sudo ln -s /usr/bin/make /usr/bin/gmake`
+        
+* **Q5:  lib/libstdc++.so.6: version `GLIBCXX_3.4.20' not found (required by /usr/lib/x86_64-linux-gnu/libproxy.so.1)
+Failed to load module: /usr/lib/x86_64-linux-gnu/gio/modules/libgiolibproxy.so**   
+
+A:  This workaround applies for Vivado v2016.04 on Ubuntu 2016.04.2 LTS
+  
+`mv /opt/Xilinx/Vivado/2016.4/lib/lnx64.o/libstdc++.so.6 /opt/Xilinx/Vivado/2016.4/lib/lnx64.o/libstdc++.so.6.orig`   
+`mv /opt/Xilinx/SDK/2016.4/lib/lnx64.o/libstdc++.so.6 /opt/Xilinx/SDK/2016.4/lib/lnx64.o/libstdc++.so.6.orig`   
+`ln -s /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21 /opt/Xilinx/Vivado/2016.4/lib/lnx64.o/libstdc++.so.6`     
+`ln -s /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.21 /opt/Xilinx/SDK/2016.4/lib/lnx64.o/libstdc++.so.6`    
+
 ___
-### Part 2 - NetFPGA-SUME Codebase
+## Part 2 - NetFPGA-SUME Codebase
 
 * **Q1:  NetFPGA-SUME Acceptance Test fails, What should I do?**
 
@@ -62,7 +80,7 @@ acceptance_test, reference_nic, reference_switch, reference_switch_lite and refe
     
 A: The reference_switch and reference_router project make use of the IP CAMs. You will need to create these IPs before starting the synthesis of the particular projects. Refer to the [TCAM IPs guide](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-TCAM-IPs).
 ___
-### Part 3 - NetFPGA-SUME Hardware
+## Part 3 - NetFPGA-SUME Hardware
 
 * **Q1: Does the NetFPGA-SUME have to be installed into a host's PCIe socket for development?**
 
