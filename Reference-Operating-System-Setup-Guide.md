@@ -137,6 +137,8 @@ Here are the list of mandatory packages:
 | Install ia64-libs | apt-get install lib64z1 lib64ncurses5 libbz2-1.0|Otherwise, if you run mb-gcc, it will report: mb-gcc file not found error.|
 |Install 32-bit libstdc++|apt-get install lib32stdc++6|Otherwise, if you run mb-gcc, it will report libstdc++ cannot be found|
 |Install 64-bit libstdc++|apt-get install lib64stdc++6|Otherwise, if you run mb-gcc, it will report libstdc++ cannot be found|
+|Install libgtk|apt-get install libgtk2.0-0:i386| GTK Library|
+|Install libstdc++6|apt-get install libstdc++6:i386|Otherwise, if you run mb-gcc, it will report libstdc++ cannot be found|
 |Install development tools |apt-get install linux-headers-$(uname -r) build-essential | linux headers |
 | git | apt-get install git | for git repository |
 | patch | apt-get install patch | for patching files |
