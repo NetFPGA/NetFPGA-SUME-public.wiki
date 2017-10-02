@@ -104,7 +104,7 @@ The above figure shows the standalone acceptance test along with the loopback bo
 Implementation details of the acceptance test are provided in [a dedicated page](Acceptance-Test-Project-Implementation).
 The implementation page also includes instructions on running the test in non-gui mode.
 
-#Frequently Asked Questions
+# Frequently Asked Questions
 
 **Question**: I am trying to run the acceptance test, but it fails, I get a log with an error of the form:
 <pre>
