@@ -1,7 +1,5 @@
 # Introduction
 
-# 
-
 This page describes how to set up the NetFPGA-SUME board and run the initial Acceptance Test. The Acceptance Test verifies that your board is working correctly. You should **run the Acceptance Test before attempting any development** with a new NetFPGA-SUME board. If the tests indicate a problem with your board, return it immediately to your distributor.
 
 The Acceptance Test is performed by the NetFPGA-SUME’s Virtex7 FPGA. The status of the tests is displayed using a python-based GUI. An Acceptance Test suite, containing the hw design along with supporting software, is provided in the NetFPGA-SUME github repository under the projects/acceptance_test/ subdirectory.
