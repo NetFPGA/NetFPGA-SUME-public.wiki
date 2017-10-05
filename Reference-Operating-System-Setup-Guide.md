@@ -2,7 +2,7 @@
 
 NetFPGA-SUME development should be possible on any Linux distribution which supports the Xilinx Vivado Design Suite. We are currently using:   
 - Xilinx Vivado Design Suite v2014.4 (NetFPGA-SUME code-base<release_1.6.0)    
-- Xilinx Vivado Design Suite v2016.4 (release_1.6.0>=NetFPGA-SUME code-base).   
+- Xilinx Vivado Design Suite v2016.4 (NetFPGA-SUME code-base>=release_1.6.0).   
     
 
 Xilinx provides a list of officially-supported Linux distributions for Vivado Design Suite 2014.4 under Architecture Support and Requirements section of [UG973](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2014_4/ug973-vivado-release-notes-install-license.pdf).
