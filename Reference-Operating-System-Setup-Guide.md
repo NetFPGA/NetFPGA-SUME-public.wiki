@@ -80,8 +80,31 @@ Append the following into `/etc/sysctl.conf` (Ubuntu 14.04) _OR_ `/etc/sysctl.d/
 
 ## Disable Avahi daemon
 
-Please follow the suggestions in the following link to disable avahi daemon.
-As it interferes with the test infrastructure.
+Please follow the instructions below to disable avahi daemon.
+As it interferes with the test infrastructure.     
+    
+Edit the line with “start on” and add “never and”:
+
+       # sudo vi /etc/init/avahi-daemon.conf
+       start on (filesystem and started dbus)  ->  start on (never and filesystem and started dbus)      
+
+Avoid the popup notice:
+
+       # sudo vi /etc/default/avahi-daemon
+       AVAHI_DAEMON_DETECT_LOCAL=0
+     
+Completely deactivate the service at boot time
+
+       # sudo systemctl mask avahi-daemon
+       # sudo systemctl mask avahi-daemon.socket
+       # sudo systemctl stop avahi-daemon
+       # sudo systemctl stop avahi-daemon.socket
+        
+Add under the first line of this sysv init script:
+
+       # vi /etc/init.d/avahi-daemon
+       #!/bin/sh
+       +exit 0
 
 _Note: [source](https://ubuntuusertips.wordpress.com/2012/09/13/get-rid-of-avahi-service/)_
 
