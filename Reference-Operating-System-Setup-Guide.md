@@ -71,9 +71,9 @@ _Note: [source](http://ubuntuforums.org/showthread.php?t=2270923)_
 
 We need to disable ipv6 as interferes with our python testing framework.
  
-Append the following into `/etc/sysctl.conf`
+Append the following into `/etc/sysctl.conf` (Ubuntu 14.04) _OR_ `/etc/sysctl.d/99-sysctl.conf` (Ubuntu 16.04)
 
-       #disable ipv6
+       # Disable ipv6
        net.ipv6.conf.all.disable_ipv6=1
        net.ipv6.conf.default.disable_ipv6=1
        net.ipv6.conf.lo.disable_ipv6=1
