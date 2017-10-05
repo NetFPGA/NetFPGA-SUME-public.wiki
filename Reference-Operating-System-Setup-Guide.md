@@ -230,7 +230,8 @@ The installation may takes several minutes to half an hour to finish depending o
 After the installation, to start Vivado Design Suite, open a command prompt, source the environment setting script and start vivado:
 
 `$ export XILINX_PATH=/opt/Xilinx/Vivado/2016.4`    
-`$ source /opt/Xilinx/Vivado/2016.4/settings64.sh`
+`$ source /opt/Xilinx/Vivado/2016.4/settings64.sh`     
+`$ export SWT_GTK3=0` (Resolve a [SDK bug](https://www.xilinx.com/support/answers/67580.html) in Ubuntu 16.04)
 
 `$ vivado &`
 
