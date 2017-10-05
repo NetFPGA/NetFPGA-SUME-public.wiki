@@ -100,8 +100,13 @@ interface names as shown in the image below.
 
 ![Interface Configuration](interfaces.png)
 
-## Network Interface Names (Ubutnu 16.04.2)
- 
+## Network Interface Names (Ubutnu 16.04)
+    
+Ubuntu 16.04 will automatically assign predictable, stable network interface names for all local Ethernet, WLAN and WWAN interfaces (ex. enp0s31f6). To have the old name assignment you need to edit your `/etc/default/grub`
+   
+`GRUB_CMDLINE_LINUX=""` **->** `GRUB_CMDLINE_LINUX="net.ifnames=0 biosdevname=0"`     
+       
+`sudo update-grub && reboot`   
 
 
 
