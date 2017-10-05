@@ -131,7 +131,7 @@ Here are the list of mandatory packages:
 | libusb-devel | apt-get install libusb-dev | Third-party driver for Xilinx JTAG programming cable |
 | glibc.i686 | apt-get install libc6-i386 |32-bit statically-linked Microblaze compiler and binutils |
 | pySerial | apt-get install python-serial | Python access for the serial port |
-| wxpython | apt-get install python-wxgtk3.8 | Python GUI library |
+| wxpython | apt-get install python-wxgtk3.0 | Python GUI library |
 | scapy | apt-get install python-scapy | Packet generator / receiver |
 | Install ia32-libs | apt-get install lib32z1 lib32ncurses5 libbz2-1.0|Otherwise, if you run mb-gcc, it will report: mb-gcc file not found error.|
 | Install ia64-libs | apt-get install lib64z1 lib64ncurses5 libbz2-1.0|Otherwise, if you run mb-gcc, it will report: mb-gcc file not found error.|
