@@ -1,4 +1,21 @@
+## _NetFPGA SUME v1.7.0_
 
+This release contains:
+
+
+- Update
+   - Ubuntu 16.04 -- Operating System Setup Guide (wiki-page) has been updated
+
+- Cores
+   - nf_10ge_interface_v1_0_0 : Enabled deficit idle count on TX MAC in 10G ports
+   - barrier_v1_0_0 : move the inactivity timeout inside barrier definition
+
+- Contrib Projects
+    - reference_switch_lcam : increase CAM size 982 to 1024 entries
+    
+For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
+The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
+The procedure to open new issue tickets can be viewed [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).   
 
 ## _NetFPGA SUME v1.6.1_
 
