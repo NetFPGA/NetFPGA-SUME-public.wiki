@@ -78,7 +78,7 @@ When building as non-root user you need to append `sudo` to all commands of the 
 [root@nf-test109 sume_riffa_v1_0_0]# make all
 [root@nf-test109 sume_riffa_v1_0_0]# make install
 [root@nf-test109 sume_riffa_v1_0_0]# modprobe sume_riffa
-[root@nf-test109 sume_riffa_v1_0_0]# lsmod sume_riffa
+[root@nf-test109 sume_riffa_v1_0_0]# lsmod | grep sume_riffa
 </pre>
 
  Then run `ifconfig -a` to check if you are able to see the 'nfX' interfaces. 
