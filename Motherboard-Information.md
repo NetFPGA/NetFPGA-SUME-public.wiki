@@ -103,6 +103,14 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td>Requires custom made USB cable </b>
 </td>
     </tr>
+<tr>
+        <td><a href="https://www.supermicro.com/products/motherboard/xeon/c600/x9dai.cfm">SuperMicro X9DAi</a></td> 
+        <td>Intel® Xeon® processor E5-2600 </td> 
+        <td>Intel® C602</td>
+        <td></td>
+        <td>S V National Institute of Technology Surat</td>
+</td>
+    </tr>
 </table>
 
 
