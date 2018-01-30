@@ -94,6 +94,8 @@ If you want to become a contributor, please visit and follow the instructions on
 
 * Ramanan Raghuraman (while at Stanford University)
 
+* Murali Ramanujam (University of Cambridge)
+
 * Paul Rodman (while at Google)
 
 * Charalampos Rotsos (while at University of Cambridge)
