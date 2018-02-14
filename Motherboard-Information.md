@@ -111,6 +111,16 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td>S V National Institute of Technology Surat, India</td>
         <td> </td>
     </tr>
+<tr>
+        <td><a href="https://www.amazon.co.uk/ASUS-1151-PRIME-Z270-P-Motherboard/dp/B01N1WIKVS">ASUS® PRIME Z270-P: ATX, LGA1151</a></td> 
+        <td>Intel® Core™i7 Quad Core Processor i7-7700k (8MB Cache @ 4.2GHz)</td> 
+        <td> </td>
+        <td> </td>
+        <td> Imperial College London </td>
+        <td> </b>
+</td>
+    </tr>
+
 </table>
 
 
