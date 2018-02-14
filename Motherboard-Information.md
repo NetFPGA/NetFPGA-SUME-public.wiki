@@ -108,7 +108,7 @@ The motherboard selection can be important when using the PCIe interface on the 
         <td>Intel® Xeon® processor E5-2600 </td> 
         <td>Intel® C602</td>
         <td></td>
-        <td>S V National Institute of Technology Surat</td>
+        <td>S V National Institute of Technology Surat, India</td>
         <td> </td>
     </tr>
 </table>
