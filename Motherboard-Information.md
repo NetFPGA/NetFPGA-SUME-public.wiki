@@ -121,6 +121,23 @@ The motherboard selection can be important when using the PCIe interface on the 
 </td>
     </tr>
 
+<tr>
+        <td><a href="https://www.asus.com/Motherboards/PRIME-Z270-K">ASUS PRIME Z270-K</a></td> 
+        <td>Intel Core i7 7700K 4.2GHz</td> 
+        <td>Intel Z270</td>
+        <td>1002</td>
+        <td>Karlstad University</td>
+        <td> </td>
+</tr>
+<tr>
+        <td><a href="http://psref.lenovo.com/Product/ThinkCentre/ThinkCentre_M710_Tower">Lenovo ThinkCentre M710t</a></td> 
+        <td>Intel Core i7 7700 3.6GHz</td> 
+        <td></td>
+        <td>M16KT34A</td>
+        <td>Karlstad University</td>
+        <td>Requires setting of PCIe 3.0 version in BIOS after flashing board</td>
+</tr>
+
 </table>
 
 
