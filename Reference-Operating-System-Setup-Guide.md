@@ -131,6 +131,11 @@ Ubuntu 16.04 will automatically assign predictable, stable network interface nam
        
 `sudo update-grub && reboot`   
 
+## Kernel version supported
+    
+Due to an API change, the NIC driver may compile improperly on some versions of the Linux kernel. We have reports of this issue on Ubuntu 16.04.4 x64 with the kernel 4.13.0.
+
+While we work on a new release to address the issue, the recommended fix is to install [(instructions here)](http://ubuntuhandbook.org/index.php/2016/04/install-grub-customizer-ubuntu-16-04-lts/) a different version of the Linux kernel (4.10.0.42-generic). 
 
 
 ## Additional Required Packages
