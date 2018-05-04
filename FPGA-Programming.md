@@ -4,6 +4,6 @@ This page describes how to use the script for programming the FPGA and restoring
 
 Go to the [scripts directory](https://github.com/NetFPGA/NetFPGA-SUME-live/tree/master/tools/scripts) where "run_load_image.sh" can be found. Run the scripts
 
-`$ bash run_load_image.bit <bit file name with path>`
+`$ bash run_load_image.bit <path_to_bitfile>`
 
 Before run this script, the Xilinx Vivado needs to be sourced and the [sume_riffa.ko](https://github.com/NetFPGA/NetFPGA-SUME-live/tree/master/lib/sw/std/driver/sume_riffa_v1_0_0) kernel driver should be compiled. The script tells if the host PC needs to be rebooted. 
