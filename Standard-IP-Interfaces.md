@@ -164,7 +164,7 @@ Where:
 
 Without confusion, ChannelName can be omitted in DAT channel.
 
-Where for NetFPGA-10G:
+Where for the NetFPGA SUME:
 
 * \<Role\> ::= "M" | "S" ;
 * \<ClassName\> ::= "AXIS" ;
