@@ -20,7 +20,7 @@ We hope you are as excited as we are to have this new addition to our growing fa
   * [Frequently Asked Questions](NetFPGA-SUME-FAQ)
   * [System Setup Guide](Reference-Operating-System-Setup-Guide)
   * [Motherboard Information](Motherboard-Information)
-  * [Standard-IP-Interfaces](Standard IP Interfaces)
+  * [Standard IP Interfaces](Standard-IP-Interfaces)
   * [Projects](Projects) 
   * [Acceptance Test](Acceptance-Test-Project)
   * [Contributed Documents](Contributed-Documents)
