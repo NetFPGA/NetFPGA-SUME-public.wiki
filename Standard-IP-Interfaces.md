@@ -8,8 +8,6 @@ Use of interface standards is essential to the platform's goal of enabling rapid
 
 The NetFPGA SUME platform's standard interfaces themselves strictly adhere to a widely used interface standard released originally by ARM called AXI4, and later refined by Xilinx. The language used in this document to describe the platform's standard interfaces is inherited from these documents. Readers are encouraged to read the AMBA AXI4-Stream Protocol Specification which defines the original standard, as well as the Xilinx AXI Streaming Protocol Specification which places some restrictions on the original AMBA AXI4-Stream Specification for Xilinx applications (staying within the bounds of the original AMBA AXI4-Stream Spec).
 
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-
 # Standard Interfaces
 
 We currently specify and support the following set of interfaces:
@@ -106,15 +104,13 @@ The following is a specification for the data path interface: first we show a co
 Notes:
 
 * TSTRB is an "aligned strobe" (see Xilinx AXI spec.). Translation: Within a packet transfer, invalid bytes (indicated by TSTRB LOW) may ONLY be sent contiguously together at the tail end of a packet.
-* Byte order is defined in ARM AXI Stream Spec, _i.e._ the first byte appears in TDATA[7:0], and TSTRB[0] is always a '1'. **Note**: This is **opposite to** what is adopted in NetFPGA-1G.
-* C_[MS]_AXIS_DATA_WIDTH is 8 for 1Gbps transport, 32 for 4Gbps transport, 64 for 10Gbps transport, 256 and 40Gbps transport.
+* Byte order is defined in ARM AXI Stream Spec, _i.e._ the first byte appears in TDATA[7:0], and TSTRB[0] is always a '1'.
+* C_[MS]_AXIS_DATA_WIDTH is 8 for 1Gbps transport, 32 for 4Gbps transport, 64 for 10Gbps transport, and 256 for 40Gbps transport.
 * There should be a C_M_AXIS_DATA_WIDTH parameter if an AXI4 Slave master interface is present, and a separate C_S_AXIS_DATA_WIDTH for any AXI4 Slave interface — even if both constants have the same value (as would usually be the case).
 
 Transport of meta-data through TUSER:
 
 All meta data that is associated with a packet is to be conveyed through the TUSER field in the 1st cycle of data transmission - so completely aligned with the first data word in TDATA.
-
-We differentiate between predefined meta data fields of which there a 3, and user-definable ones.
 
 The TUSER field is allocated in the following way:
 
@@ -137,9 +133,9 @@ Notes:
 |:--------|:--------|:--------|:--------|:--------|:--------|:--------|:--------|
 |MAC0|CPU0|MAC1|CPU1|MAC2|CPU2|MAC3|CPU3|
 
-* On NetFPGA-10G card, Port 0 means the port nearest to the PCIe bus.
+* On NetFPGA SUME card, Port 0 means the port farthest from the PCIe bus.
 
-The "user definable meta data slot" is a 16bit wide field and there can be a maximum of 6 as shown above in the TUSER bit definition.
+Each "user definable meta data slot" is a 16bit wide field and there can be a maximum of 6 as shown above in the TUSER bit definition.
 
 Each 16bit slot consists of a 4bit type and a 12bit value field. The type field specifies what type of meta data is stored in the value field.
 
