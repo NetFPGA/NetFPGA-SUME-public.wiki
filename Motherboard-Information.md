@@ -177,7 +177,7 @@ These motherboards are known to be **incompatible** or have suffered some other 
         <td> </td>
         <td> </td>
         <td> UIUC </td>
-        <td> The board with this server comes with a single PCIe3 slot. The BIOS does not have any PCIe related options. </b>
+        <td> The board with this server comes with a single PCIe3 slot. The BIOS does not have any PCIe related options. The slot does not work. We installed Vivado 2016.4 software under Ubuntu and the hardware was not detected. The lspci output also does not show the Xilinx device. </b>
 </td>
     </tr>
 </table>
