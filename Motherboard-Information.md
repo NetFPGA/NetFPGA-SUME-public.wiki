@@ -170,4 +170,14 @@ These motherboards are known to be **incompatible** or have suffered some other 
         <td> This platform was tested at UCL by members of the Cambridge team, and was ok. However, other members of the community (e.g. Cornell), experienced problems working with this platform, with regards to PCIe. The problem manifests as a (BIOS) link training failure.</b>
 </td>
     </tr>
+
+  <tr>
+        <td><a href="https://www.dell.com/en-us/work/shop/cty/pdp/spd/poweredge-t630">Dell T630</a></td> 
+        <td> </td>
+        <td> </td>
+        <td> </td>
+        <td> UIUC </td>
+        <td> The board with this server comes with a single PCIe3 slot. The BIOS does not have any PCIe related options. </b>
+</td>
+    </tr>
 </table>
