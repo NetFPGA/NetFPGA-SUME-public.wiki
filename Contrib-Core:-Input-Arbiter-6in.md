@@ -54,10 +54,6 @@ C_S_AXIS_TUSER_WIDTH: Data width of the slave TUSER bus 0~4.
 
 C_S_AXIS6_TUSER_WIDTH: Data width of the slave TUSER bus 5.
 
-C_BASEADDR: Base address value of the core.
-
-C_HIGHADDR: High address value of the core.
-
 ## Register map
 
 0x0 : ID - Block ID
