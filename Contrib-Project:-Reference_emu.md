@@ -1,4 +1,4 @@
-## Reference_emu - Contribute Project
+## Reference_emu
 _Reference_emu_ is a [contrib-project](https://github.com/NetFPGA/NetFPGA-SUME-live/tree/master/contrib-projects) implemented on the NetFPGA-SUME platform, using [kiwi](http://www.cl.cam.ac.uk/~djg11/kiwi/).   
 [Kiwi](http://www.cl.cam.ac.uk/~djg11/kiwi/) is a High-Level Synthesis (HLS) system that primarily generates FPGA designs from C# source code. Kiwi was a collaborative project between the University of Cambridge Computer Laboratory and Microsoft Research Limited, headed by David Greaves (UoCCL) and Satnam Singh (MRL).    
 The main idea behind the reference_emu contrib-project, is to replace the Output Port Lookup logic of the NetFPGA's reference datapath with the generated verilog code of the kiwi compiler (kiwic). In other words, you will program in C# and you will have your hardware design. The kiwic has not been officially release yet.     
