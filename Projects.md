@@ -12,11 +12,11 @@ The following is a list of links to the documentation for each of the reference 
 
 ### Contributed Projects
 
-  * [Blueswitch](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Blueswitch---Contrib-Project)
-  * [Latency Gadget](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Latency-Gadget:-delay_mb-Contrib-Project)
+  * [Blueswitch](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib-Project: NetFPGA-SUME-Blueswitch)
+  * [Latency Gadget](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib-Project:-Latency-Gadget:-delay_mb)
   * [reference_nic_nfmac10g](https://github.com/forconesi/nfmac10g#nfmac10g-open-source-10gbe-mac-for-fpgas)
-  * [reference_emu](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference_emu-Contrib-Project)
-  * [encap_decap](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Encap-Decap-project)
+  * [reference_emu](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib-Project: Reference_emu)
+  * [encap_decap](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib-Project: Encap-Decap)
 
 ## Getting started with a project: 
 
