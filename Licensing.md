@@ -1,1 +1,0 @@
-Hello, I've got a NetFPGA SUME board, and I think I need a valid license for for Xilinx 10G MAC. 
