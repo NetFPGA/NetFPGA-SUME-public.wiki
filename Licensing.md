@@ -2,10 +2,10 @@ In order to build bitstreams, you must have a valid license for [Xilinx 10G MAC]
 
 ## Installation
 The free of charge evaluation licenses are usually ”nodelocked”, and time limited. To obtain a license you need the MAC address of a “compatible” ethernet Interface (Linux). Open Vivado License manager `vlm` and get the detected MAC address from there because this one is used for the license checks.
-Due to a Bug in Vivado 2014.4 only the `eth0` and probably some other interfaces are used for license checks. Be careful on machines with multiple NICs. For example interfaces named “eno1, en3p1 etc."  are known to fail (Ubuntu 14.04 / Vivado 2014.4). You can rename your ethernet interfaces in Linux through udev rules. See [Change NIC interface name] (https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Licensing#change-nic-interface-name) below for details.
+Due to a Bug in Vivado 2014.4 only the `eth0` and probably some other interfaces are used for license checks. Be careful on machines with multiple NICs. For example interfaces named “eno1, en3p1 etc.”  are known to fail (Ubuntu 14.04 / Vivado 2014.4). You can rename your ethernet interfaces in Linux through udev rules. See [Change NIC interface name](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Licensing#change-nic-interface-name) below for details.
 
 The process of obtaining a license is documented in [UG973](http://www.xilinx.com/support/documentation/sw_manuals/xilinx2015_1/ug973-vivado-release-notes-install-license.pdf). Additional hints for installation are in this Xilinx [Answer Record](http://www.xilinx.com/support/answers/38293.html).
-To install: put the `.lic`file in your `~/.Xilinx`directory.
+To install: put the `.lic` file in your `~/.Xilinx`directory.
 
 ## Verify License Installation
 Check if your license is detected correctly.
