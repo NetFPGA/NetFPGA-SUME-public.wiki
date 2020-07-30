@@ -12,7 +12,7 @@ The following is a list of links to the documentation for each of the reference 
 
 ### Contributed Projects
 
-  * [Blueswitch](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib-Project:-NetFPGA-SUME-Blueswitch)
+  * [Blueswitch](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib-Project:-Blueswitch)
   * [Latency Gadget](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib-Project:-Latency-Gadget:-delay_mb)
   * [reference_nic_nfmac10g](https://github.com/forconesi/nfmac10g#nfmac10g-open-source-10gbe-mac-for-fpgas)
   * [reference_emu](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib-Project:-Reference_emu)
