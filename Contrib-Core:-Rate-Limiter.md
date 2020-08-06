@@ -68,4 +68,4 @@ C_HIGHADDR: High address value of the core.
 
 ## Description
 
-This module provides constant bit rate limiting. Refer to [delay_mb project](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Latency-Gadget:-delay_mb-Contrib-Project) for more information.
+This module provides constant bit rate limiting. Refer to [delay_mb project](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib-Project:-Latency-Gadget:-delay_mb) for more information.
