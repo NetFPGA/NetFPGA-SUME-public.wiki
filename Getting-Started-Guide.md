@@ -14,11 +14,11 @@ Let's get started...
 
 ### Operating Systems
 
-In principle, any operating system that is supported by the Xilinx Vivado Design Suite should work for composing and synthesizing the IP in the code base. However, please note that the NetFPGA team develops strictly on Linux. While hardware composition and synthesis can be done on any platform which runs the Xilinx tools, software components of the NetFPGA-SUME platform have been and will continue to be developed initially for Linux. The Linux Operating System that NetFPGA team is using for development is Ubuntu 14.04 (x86_64), and releases are tested only on this operating system. Special care is needed for installing the driver on Linux Operating Systems. The [Reference Operating System](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) page will provide you instructions about how to set up the development system.
+In principle, any operating system that is supported by the Xilinx Vivado Design Suite should work for composing and synthesizing the IP in the code base. However, please note that the NetFPGA team develops strictly on Linux. While hardware composition and synthesis can be done on any platform which runs the Xilinx tools, software components of the NetFPGA-SUME platform have been and will continue to be developed initially for Linux. Special care is needed for installing the driver on Linux Operating Systems. The [Reference Operating System](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) page will provide you instructions about how to set up the development system.
 
 ### Xilinx Tools
 
-To do any development you will need the Xilinx Vivado Design Suite. Please note that (until the SUME project is stable) the NetFPGA team strives to always use the latest version of the tools, and we strongly advise all other developers to do the same. At the time of writing, the version for the latest repo is Xilinx Vivado Design Suite 2016.4.
+To do any development you will need the Xilinx Vivado Design Suite. Please note that (until the SUME project is stable) the NetFPGA team strives to always use the latest version of the tools, and we strongly advise all other developers to do the same. At the time of writing, the version for the latest repo is Xilinx Vivado Design Suite 2020.1.
 
 ### Xilinx IP Core License
 
