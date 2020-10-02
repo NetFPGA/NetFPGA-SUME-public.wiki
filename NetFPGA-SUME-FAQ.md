@@ -4,7 +4,7 @@
 
 * **Q1:  Are there any particular OS and Xilinx packages I should have installed before I get started?**
 
-A: Yes.  We have adopted Ubuntu 14.04,16.04 (x86_64) and Xilinx Vivado 2014.4, 2016.04. Also, see the [Getting Started Guide](Getting-Started-Guide) for a list of other packages that should be installed.
+A: Yes.  We have adopted Ubuntu 14.04,16.04,20.04 (x86_64) and Xilinx Vivado 2014.4, 2016.04, 2020.1. Also, see the [Getting Started Guide](Getting-Started-Guide) for a list of other packages that should be installed.
 
 * **Q2: What about Xilinx licenses?**
 
