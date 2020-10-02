@@ -1,5 +1,16 @@
 ## Known Issues
 
+**Title: Reference NIC**
+
+**Type:** Bug
+
+**Affected Projects/Modules:** Reference NIC
+
+**Description:** DMA hangs after iperf testing with specific tool versions and devices. Details [here](Reference-NIC-iperf-tests) 
+
+**Status:** No plans for further investigations. 
+
+***
 
 **Title: Design Flow**
 
