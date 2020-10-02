@@ -19,6 +19,10 @@ This release contains:
 3. Driver
     - new SUME riffa driver for FreeBSD. 
 
+For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
+The open issues can also be seen on this [link](https://github.com/NetFPGA/NetFPGA-SUME-live/issues).   
+The procedure to open new issue tickets can be viewed [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Before-opening-issues).   
+
 ## _NetFPGA SUME v1.9.0_
 
 This release contains:
