@@ -25,6 +25,6 @@ We hope you are as excited as we are to have this new addition to our growing fa
   * [Acceptance Test](Acceptance-Test-Project)
   * [Contributed Documents](Contributed-Documents)
   * [Running NetFPGA SUME Simulations](NetFPGA-SUME-Simulations)
-  * [Running NetFPGA SUME Hardware Tests](Hardware-Tests)
+  * [Running NetFPGA SUME Hardware Tests](Hardware-Tests) ([Ubuntu 2020.4 and Vivado 2020.1](Hardware-Tests-Vivado-2020.1-and-Ubuntu-2020.4))
   * [Release Notes](Release-Notes)
   * [The NetFPGA Contributors](The-NetFPGA-Contributors)
