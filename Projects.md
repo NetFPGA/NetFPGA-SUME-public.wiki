@@ -2,6 +2,13 @@ The NetFPGA-SUME code base comes with a small set of projects to be used as mode
 
 The following is a list of links to the documentation for each of the reference projects in the code base, along with the Acceptance Test:   
 
+### Reference Projects for Ubuntu 2020.4 and Vivado 2020.1
+  * [NetFPGA-SUME Acceptance Test](Acceptance-Test-Project-Vivado-2020.1-and-Ubuntu-2020.4)
+  * [NetFPGA-SUME Reference NIC](NetFPGA-SUME-Reference-NIC-Vivado-2020.1-and-Ubuntu-2020.4)
+  * [NetFPGA-SUME Reference Learning Switch](NetFPGA-SUME-Reference-Learning-Switch-Vivado-2020.1-Ubuntu-2020.4)
+  * [NetFPGA-SUME Reference Learning Switch (Lite)](NetFPGA-SUME-Reference-Learning-Switch-Lite-Vivado-2020.1-and-Ubuntu-2020.4)
+  * [NetFPGA-SUME Reference Router](NetFPGA-SUME-Reference-Router-Vivado-2020.4-and-Ubuntu-2020.1)
+
 ### Reference Projects
 
   * [NetFPGA-SUME Acceptance Test](Acceptance-Test-Project)
