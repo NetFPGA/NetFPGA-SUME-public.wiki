@@ -10,7 +10,7 @@ Xilinx provides a list of officially-supported Linux distributions for Vivado De
 
 In this guide, we will provide instructions on setting up Vivado Design Suite, and programming solutions for NetFPGA-SUME board on Ubuntu 14.04.2 LTS. The screen shot are taken from a machine running Ubuntu 14.04 LTS. The same procedure can be followed to install Ubuntu 16.04 LTS.
 
-Instructions on setting up Vivado Design Suite 2020.1 and Ubuntu 2020.4 LTS can be find here.
+Instructions on setting up Vivado Design Suite 2020.1 and Ubuntu 2020.4 LTS can be find under [Installation of Vivado and Vitis 2020.1 on Ubuntu 2020.4 LTS](Installation-of-Vivado-and-Vitis-2020.1-on-Ubuntu-2020.4-LTS) and [Network-Setup: Ubuntu 2020.4 LTS](Network-Setup:-Ubuntu-2020.4-LTS).
 
 ## Change host name
 
