@@ -1,6 +1,6 @@
 ## Configure Netplan 
 
-Netplan is he network configuration abstraction renderer utility for a linux system. In order to name the interfaces based on their MAC addresses edit the following configuration file: `/etc/netplan/01-network-manager-all.yaml` and apply changes `sudo netplan apply` (might require system reboot). Follow the `01-network-manager-all.yaml` configuration example below and make the necessary changes based on your MAC addresses. 
+Netplan is the network configuration abstraction renderer utility for a linux system. In order to name the interfaces based on their MAC addresses edit the following configuration file: `/etc/netplan/01-network-manager-all.yaml` and apply changes `sudo netplan apply` (might require system reboot). Follow the `01-network-manager-all.yaml` configuration example below and make the necessary changes based on your MAC addresses. 
 
 ```
 network:
@@ -56,14 +56,24 @@ then run the following command to restart the service:
 
 ## Disable IPv6
 
-To temporary disable IPv6 run the following command:
+To temporary disable IPv6 run the following commands:
 ```
 [user@nf-test109]# sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
+[user@nf-test109]# sudo sysctl -w net.ipv6.conf.default.disable_ipv6=1
+[user@nf-test109]# sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
 ```
+For the `reference_router` hardware testing, it is recommended 
+to disable IPv6 at boot time by editing `/etc/default/grub`, 
+adding/extending the following lines to the file:
+```
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash ipv6.disable=1"
+GRUB_CMDLINE_LINUX="ipv6.disable=1" 
+```
+and updating GRUB `sudo update-grub`. 
 
 ## IGMP traffic 
 
-Occasionally a multicast traffic can also be seen on the interfaces, i.e., `igmp.mcast.net: igmp v3 report` and interferes with the testing traffic set. Most likely IGMP is a chrome-based browser origin. 
+Occasionally multicast traffic can also be seen on the interfaces, i.e., `igmp.mcast.net: igmp v3 report` and interferes with the testing traffic set. Most likely IGMP is a chrome-based browser origin. 
 
 ## Console access to microblaze in reference designs 
 
