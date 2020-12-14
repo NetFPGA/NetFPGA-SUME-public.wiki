@@ -22,10 +22,12 @@ sudo apt install iperf
 
 ### Installation of Vivado/Vitis
 
-Vivado/Vitis 2020.1 is not officially supported on Ubuntu 2020.4 LTS (yet). It works well on 2020.4, however there are some issue with the installer. 
+Vivado/Vitis 2020.2 is now officially supported on Ubuntu 2020.4 LTS. Follow the official installation guide from Xilinx. 
+
+Vivado/Vitis 2020.1 is not officially supported on Ubuntu 2020.4 LTS. It works well on 2020.4, however, there are some issues with the installer. 
 As Xilinx SDK is now a part of Vitis, the former is also required. 
 
-1. Issue with java exception after running installation script in GUI mode. 
+1. Issue with java exception after running the installation script in GUI mode. 
 
 ```
 ./Xilinx_Unified_2020.1_0602_1208_Lin64.bin
