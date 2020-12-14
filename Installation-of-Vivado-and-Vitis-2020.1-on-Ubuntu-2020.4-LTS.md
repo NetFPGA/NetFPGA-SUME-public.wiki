@@ -20,12 +20,13 @@ sudo apt install libnet1-dev
 sudo apt install iperf 
 ```
 
-### Installation of Vivado/Vitis
+### Installation of Vivado/Vitis 2020.2  
 
 Vivado/Vitis 2020.2 is now officially supported on Ubuntu 2020.4 LTS. Follow the official installation guide from Xilinx. 
 
-Vivado/Vitis 2020.1 is not officially supported on Ubuntu 2020.4 LTS. It works well on 2020.4, however, there are some issues with the installer. 
-As Xilinx SDK is now a part of Vitis, the former is also required. 
+### Installation of Vivado/Vitis 2020.1 
+
+Vivado/Vitis 2020.1 is not officially supported on Ubuntu 2020.4 LTS. It should work on Ubuntu 2020.4 LTS, however, there are some issues with the installer. As Xilinx SDK is now a part of Vitis, the former is also required. 
 
 1. Issue with java exception after running the installation script in GUI mode. 
 
