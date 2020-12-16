@@ -3,11 +3,11 @@
 ```
 pip3 install scapy
 ```
-2. Minicom for a console access to microblaze 
+2. Minicom for console access to MicroBlaze 
 ```
 sudo apt install minicom
 ```
-3. Scone - only for reference router project
+3. Scone - only for the reference router project
 
 This reference router tool requires the following libraries:
 
@@ -24,7 +24,17 @@ sudo apt install iperf
 
 Vivado/Vitis 2020.2 is now officially supported on Ubuntu 2020.4 LTS. Follow the official installation guide from Xilinx. 
 
+Select Vitis from the top of the choices. Vitis includes Vivado Design Suite by default and is needed for a software part for MicroBlaze. Select also at least Virtex-7 family in the devices menu. 
+
+Vivado requires installation of cable drives as `sudo`. After installing Vivado run the following: 
+
+```
+sudo ./Xilinx/Vivado/2020.2/data/xicom/cable_drivers/lin64/install_script/install_drivers/install_drivers
+```
+
 ### Installation of Vivado/Vitis 2020.1 
+
+Vivado/Vitis 2020.1 is intended for release 1.10.0 only. 
 
 Vivado/Vitis 2020.1 is not officially supported on Ubuntu 2020.4 LTS. It should work on Ubuntu 2020.4 LTS, however, there are some issues with the installer. As Xilinx SDK is now a part of Vitis, the former is also required. 
 
