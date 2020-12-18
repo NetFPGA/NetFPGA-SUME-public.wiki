@@ -31,9 +31,9 @@ git clone https://github.com/NetFPGA/NetFPGA-SUME-live.git
 </pre>
 **Note**: Update your settings with the ~/tools/settings.sh file provided in your clone. You will also need to configure and disable the following: 
 
-* configure interface names with [netplan](https://github.com/marcinwoj/NetFPGA-SUME-dev/wiki/Network-Setup:-Ubuntu-2020.4-LTS#configure-netplan)
-* disable [Avahi daemon](https://github.com/marcinwoj/NetFPGA-SUME-dev/wiki/Network-Setup:-Ubuntu-2020.4-LTS#disable-avahi-daemon)
-* disable [IPv6](https://github.com/marcinwoj/NetFPGA-SUME-dev/wiki/Network-Setup:-Ubuntu-2020.4-LTS#disable-ipv6)
+* configure interface names with [netplan](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Network-Setup:-Ubuntu-2020.4-LTS#configure-netplan)
+* disable [Avahi daemon](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Network-Setup:-Ubuntu-2020.4-LTS#disable-avahi-daemon)
+* disable [IPv6](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Network-Setup:-Ubuntu-2020.4-LTS#disable-ipv6)
 
 This will stop the interference of traffic from the above application with the test traffic generated through scapy.
 To set up the environment variables, source both relevant settings files, e.g.:
