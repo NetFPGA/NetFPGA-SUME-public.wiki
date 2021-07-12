@@ -1,6 +1,6 @@
 ## Name
 
-Output Queues
+output_queues
 
 ## Version
 
