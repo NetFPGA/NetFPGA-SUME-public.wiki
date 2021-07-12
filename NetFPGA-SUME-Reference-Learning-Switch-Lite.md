@@ -11,9 +11,9 @@ projects/reference_switch_lite
   * NetFPGA-SUME Specific cores
     * [nf_10g_interface](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/10G-Ethernet-Interface)
     * [DMA](RIFFA-DMA-Engine)
-    * [switch_lite_output_port_lookup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Switch-Lite-Output-Port-Lookup)
-    * [output_queues](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Output-Queues)
-    * [input_arbiter](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Input-Arbiter)
+    * [switch_lite_output_port_lookup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-Output-Port-Lookup-(Learning-Switch))
+    * [output_queues](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-Output-Queues)
+    * [input_arbiter](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-Input-Arbiter)
   * Microblaze Subsystem
     
 
