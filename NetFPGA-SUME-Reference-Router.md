@@ -9,11 +9,11 @@ projects/reference_router
 ## IP Cores  
 
   * NetFPGA-SUME Specific cores
-    * [nf_10g_interface](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/10G-Ethernet-Interface)
+    * [nf_10g_interface](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-10G-Ethernet-Interface)
     * [DMA](RIFFA-DMA-Engine)
-    * [router_output_port_lookup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Router-Output-Port-Lookup)
-    * [output_queues](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Output-Queues)
-    * [input_arbiter](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Input-Arbiter)
+    * [router_output_port_lookup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-Output-Port-Lookup-(Router))
+    * [output_queues](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-Output-Queues)
+    * [input_arbiter](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-Input-Arbiter)
   * Microblaze Subsystem
 
 ## Software 
