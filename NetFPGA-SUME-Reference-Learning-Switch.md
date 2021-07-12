@@ -9,7 +9,7 @@ projects/reference_switch
 ## IP Cores
 
   * NetFPGA-SUME Specific cores
-    * [nf_10g_interface](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/10G-Ethernet-Interface)
+    * [nf_10g_interface](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-10G-Ethernet-Interface)
     * [DMA](RIFFA-DMA-Engine)
     * [switch_output_port_lookup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Learning-Switch-Output-Port-Lookup)
     * [output_queues](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Output-Queues)
