@@ -9,11 +9,11 @@ projects/reference_nic
 ## IP Cores
 
   * NetFPGA-SUME Specific cores
-    * [nf_10g_interface](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/10G-Ethernet-Interface)
+    * [nf_10g_interface](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-10G-Ethernet-Interface)
     * [DMA](RIFFA-DMA-Engine)
-    * [nic_output_port_lookup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NIC-Output-Port-Lookup)
-    * [output_queues](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Output-Queues)
-    * [input_arbiter](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Input-Arbiter)
+    * [nic_output_port_lookup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-Output-Port-Lookup-(NIC))
+    * [output_queues](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-Output-Queues)
+    * [input_arbiter](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Std.-Core:-Input-Arbiter)
   * Microblaze Subsystem
     
 
