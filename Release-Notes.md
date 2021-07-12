@@ -178,14 +178,14 @@ This release contains:
 
 * Contributed Projects
   - reference_nic_nfmac10g	: Implementation of the reference_nic based on the open-source 10GbE MAC -- [wiki](https://github.com/forconesi/nfmac10g#nfmac10g-open-source-10gbe-mac-for-fpgas)   
-  - delay_mb			: A latency control gadget that provides latency variation and rate control  -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Latency-Gadget:-delay_mb-Contrib-Project)    
-  - reference_emu		: Includes 3 designs written in C# and translated to Verilog -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference_emu-Contrib-Project)  
+  - delay_mb			: A latency control gadget that provides latency variation and rate control  -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib.-Project:-Latency-Gadget:-delay_mb)    
+  - reference_emu		: Includes 3 designs written in C# and translated to Verilog -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib.-Project:-Reference_emu)  
 
 * Contributed Cores
   - nfmac_10ge_interface_shared_v1_0_0	: Open-source version of the Xilinx ten_gig_eth_mac
   - nfmac_10ge_interface_v1_0_0	        : Open-source version of the Xilinx ten_gig_eth_mac
-  - delay_v1_0_0			: FIFO-based module that control latency based on timestamps -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Delay-Contrib-Core)
-  - rate_limiter_v1_0_0		: FIFO-based module for pacing of data out of the FIFO -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Rate-Limiter-Contrib-Core)
+  - delay_v1_0_0			: FIFO-based module that control latency based on timestamps -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib.-Core:-Delay)
+  - rate_limiter_v1_0_0		: FIFO-based module for pacing of data out of the FIFO -- [wiki](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib.-Core:-Rate-Limiter)
   - emu_output_port_lookup_v1_0_0	: Output Port Lookup module that supports the reference_emu project
 
 * For known issues please visit this [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Known-issues).   
@@ -208,8 +208,8 @@ This release contains:
    
 * Contributed cores
   - nf_endianess_manager_v1_0_0 :  Data conversion between Little <-> Big endianess
-  - nf_sume_blueswitch_v1_0_0   :  Switch implementing multi-table, compliant with OpenFlow protocol -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Blueswitch---Contrib-Project)
-  - nf_sume_crossbar_v1_0_0     :  Part of the BlueSwitch project -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Blueswitch---Contrib-Project)
+  - nf_sume_blueswitch_v1_0_0   :  Switch implementing multi-table, compliant with OpenFlow protocol -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib.-Project:-Blueswitch)
+  - nf_sume_crossbar_v1_0_0     :  Part of the BlueSwitch project -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-live/tree/master/lib/hw/contrib/cores/nf_sume_crossbar_v1_0_0)
 
 * Tools
   - Registers generation infrastructure: Updated version 2, support of indirect register access -- [wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Registers-Infrastrcture)
@@ -299,7 +299,7 @@ This release contains:
     - switch_lite_output_port_lookup_v1_0_0: learning switch output port lookup, with registers-based lookup table, with registers
 
 * DMA
-    - RIFFA DMA Engine: https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/RIFFA-DMA-Engine
+    - [RIFFA DMA Engine](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/RIFFA-DMA-Engine)
   Operates over PCIe gen.2 x8
     - SUME-RIFFA DMA driver v1.0.0
     - rwaxi: application for registers access using SUME-RIFFA DMA driver
