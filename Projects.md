@@ -17,7 +17,7 @@ The following is a list of links to the documentation for each of the reference 
   * [NetFPGA-SUME Reference Learning Switch (Lite)](NetFPGA-SUME-Reference-Learning-Switch-Lite)
   * [NetFPGA-SUME Reference Router](NetFPGA-SUME-Reference-Router)
 
-### Contributed Projects
+### Contributed Projects (Contrib. Projects)
 
   * [Blueswitch](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib.-Project:-Blueswitch)
   * [Latency Gadget](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Contrib.-Project:-Latency-Gadget:-delay_mb)
