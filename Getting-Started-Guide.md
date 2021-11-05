@@ -39,7 +39,7 @@ You need a micro-USB cable to access the JTAG chain or serial port of the refere
 
 ## Section II: Register to the Beta Program
 
-Prior to accessing code, we need you to register [here](http://netfpga.org/site/#SUME_reg_form). We do this to understand who is using NetFPGA-SUME, so please give as complete answers as you can. The better usage we can show, the more support we can motivate our sponsors to provide.
+Prior to accessing code, we need you to register [here](TODO). We do this to understand who is using NetFPGA-SUME, so please give as complete answers as you can. The better usage we can show, the more support we can motivate our sponsors to provide.
 Feel free to explore the wiki, it is publicly readable.
 
 Continue on from here once you have registered.
