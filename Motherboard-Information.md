@@ -180,4 +180,14 @@ These motherboards are known to be **incompatible** or have suffered some other 
         <td> The board with this server comes with a single PCIe3 slot. The BIOS does not have any PCIe related options. The slot does not work. We installed Vivado 2016.4 software under Ubuntu and the hardware was not detected. The lspci output also does not show the Xilinx device. </b>
 </td>
     </tr>
+
+  <tr>
+        <td><a href="https://www.dell.com/en-us/work/shop/cty/pdp/spd/poweredge-t630">Dell Precision 3630 Tower</a></td> 
+        <td> </td>
+        <td> </td>
+        <td> </td>
+        <td> University of Nebraska-Lincoln </td>
+        <td> BIOS does not detect NetFPGA SUME board. The lspci output also does not show the Xilinx device. </b>
+</td>
+    </tr>
 </table>
