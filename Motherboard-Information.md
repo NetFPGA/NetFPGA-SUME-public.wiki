@@ -181,13 +181,4 @@ These motherboards are known to be **incompatible** or have suffered some other 
 </td>
     </tr>
 
-  <tr>
-        <td><a href="https://www.dell.com/en-us/work/shop/cty/pdp/spd/poweredge-t630">Dell Precision 3630 Tower</a></td> 
-        <td> </td>
-        <td> </td>
-        <td> </td>
-        <td> University of Nebraska-Lincoln </td>
-        <td> BIOS does not detect NetFPGA SUME board. The lspci output also does not show the Xilinx device. </b>
-</td>
-    </tr>
 </table>
