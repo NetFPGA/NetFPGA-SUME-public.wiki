@@ -178,6 +178,7 @@ sudo apt install iperf
 Setup iperf server on Machine A.
 ```    
 iperf -s
+```    
 
 Setup iperf client on Machine B.
 ```    
