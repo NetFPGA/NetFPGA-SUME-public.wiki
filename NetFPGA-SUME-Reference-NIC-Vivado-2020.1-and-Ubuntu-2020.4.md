@@ -181,6 +181,7 @@ iperf -s
 ```    
 
 Setup iperf client on Machine B.
+
 ```    
     [user@machine_B ~]$ iperf -c 192.168.0.1    
     ------------------------------------------------------------ 
