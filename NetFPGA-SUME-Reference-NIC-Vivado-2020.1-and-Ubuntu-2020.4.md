@@ -83,7 +83,7 @@ source $XILINX_PATH/settings64.sh
 cd $NF_DESIGN_DIR/bitfiles
 [user@nf-test109 bitfiles]# xsct
 </pre>
-On the `xsct` console, use `connect` and then `fpga -f reference_switch_lite.bit` to program the FPGA with the bitfile and `exit` to close `xsct` console. **Reboot** the machine.
+On the `xsct` console, use `connect` and then `fpga -f reference_nic_lite.bit` to program the FPGA with the bitfile and `exit` to close `xsct` console. **Reboot** the machine.
 
  * If you want to create your own bitfile and run the Hardware tests:
 <pre>
@@ -93,7 +93,7 @@ cd $NF_DESIGN_DIR
 [user@nf-test109 bitfiles]# xsct
 </pre>
 
-On the `xsct` console, use connect and then `fpga -f reference_switch_lite.bit` to program the FPGA with the bitfile and exit to close `xsct` console. **Reboot** the machine.
+On the `xsct` console, use connect and then `fpga -f reference_nic_lite.bit` to program the FPGA with the bitfile and exit to close `xsct` console. **Reboot** the machine.
 
 5. Check if the bit file is loaded using the following command. 
 <pre>
